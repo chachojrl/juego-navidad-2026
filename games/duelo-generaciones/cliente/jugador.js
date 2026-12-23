@@ -1,6 +1,6 @@
 import { h } from '/js/dom.js';
 import { icono } from '/js/iconos.js';
-import { EQ, LISTA, COMODIN, SORPRESA, LETRAS, plural, pct, marcador, cuadricula, opcionesFijas, resumen, recuento, premiosLista, etiquetas } from './comun.js';
+import { EQ, LISTA, COMODIN, SORPRESA, LETRAS, plural, pct, marcador, cuadricula, opcionesFijas, resumen, recuento, premiosLista, etiquetas, enJuego, meta } from './comun.js';
 import { glifo } from './dibujos.js';
 
 export function crearVista(api) {
@@ -11,11 +11,12 @@ export function crearVista(api) {
   function tutorial(p, y) {
     if (y.hecho) return espera('¡Listo! Esperando al resto.', p);
     const paso = local.paso || 0; const sig = (d) => poner({ ...d, paso: paso + 1 });
-    const marco = (t, cuerpo, k) => h('section', { class: 'tutorial', 'data-k': `t${k}` }, h('p', { class: 'nota' }, `Paso ${k + 1} de 4`), h('h2', null, t), cuerpo);
-    if (paso === 0) return marco('Conquistad el pueblo casilla a casilla. Toca la que está pegada a tu casa.', h('div', { class: 'tuto-casillas' }, h('span', { class: `tuto-c eq-${y.equipo}` }, icono(EQ[y.equipo].icono), 'Tu casa'), h('button', { type: 'button', class: 'tuto-c puede', onclick: sig({}) }, 'Horno', h('strong', null, '100')), h('span', { class: 'tuto-c' }, 'Molino', h('strong', null, '300'))), 0);
-    if (paso === 1) return marco('Para quedárosla, superad una prueba. Si falláis, el rival puede robarla. ¿Qué se toma con las campanadas?', h('div', null, h('div', { class: 'opciones' }, ['Uvas', 'Macarrones'].map((o, i) => h('button', { type: 'button', class: 'opcion-b', onclick: i ? poner({ mal: true }) : sig({}) }, h('span', { class: 'letra' }, LETRAS[i]), o))), local.mal && h('p', { role: 'status' }, 'Casi. Ahora el rival intentaría robar. Prueba otra vez.')), 1);
-    if (paso === 2) return marco('Antes de algunas pruebas votáis una apuesta: si acertáis la ganáis, si falláis la perdéis. Elige una.', h('div', { class: 'apuestas' }, [0, 100, 200].map((n) => h('button', { type: 'button', class: 'boton claro', onclick: sig({ ap: n }) }, String(n)))), 2);
-    return marco('Tenéis tres comodines. Se activan cuando los vota más de la mitad del equipo.', h('div', null, h('ul', { class: 'tuto-lista' }, Object.keys(COMODIN).map((c) => h('li', null, glifo(c), h('strong', null, COMODIN[c].nombre), ` ${COMODIN[c].que}.`))), h('button', { type: 'button', class: 'boton grande', onclick: () => enviar('listo') }, 'Entendido, a jugar')), 3);
+    const marco = (t, cuerpo, k) => h('section', { class: 'tutorial', 'data-k': `t${k}` }, h('p', { class: 'nota' }, `Paso ${k + 1} de 5`), h('h2', null, t), cuerpo);
+    if (paso === 0) return marco(`El objetivo: acabar con más puntos que los ${EQ[LISTA.find((e) => e !== y.equipo)].nombre}.`, h('div', { class: 'tuto-meta' }, h('p', null, `Sois los ${EQ[y.equipo].nombre}. Ganáis puntos conquistando casillas del pueblo, de 100 a 300 cada una, y en una ronda final de cinco preguntas.`), h('button', { type: 'button', class: 'boton grande', onclick: sig({}) }, 'Vale, ¿cómo se conquista?')), 0);
+    if (paso === 1) return marco('Conquistad el pueblo casilla a casilla. Toca la que está pegada a tu casa.', h('div', { class: 'tuto-casillas' }, h('span', { class: `tuto-c eq-${y.equipo}` }, icono(EQ[y.equipo].icono), 'Tu casa'), h('button', { type: 'button', class: 'tuto-c puede', onclick: sig({}) }, 'Horno', h('strong', null, '100')), h('span', { class: 'tuto-c' }, 'Molino', h('strong', null, '300'))), 1);
+    if (paso === 2) return marco('Para quedárosla, superad una prueba. Si falláis, el rival puede robarla. ¿Qué se toma con las campanadas?', h('div', null, h('div', { class: 'opciones' }, ['Uvas', 'Macarrones'].map((o, i) => h('button', { type: 'button', class: 'opcion-b', onclick: i ? poner({ mal: true }) : sig({}) }, h('span', { class: 'letra' }, LETRAS[i]), o))), local.mal && h('p', { role: 'status' }, 'Casi. Ahora el rival intentaría robar. Prueba otra vez.')), 2);
+    if (paso === 3) return marco('Antes de algunas pruebas votáis una apuesta: si acertáis la ganáis, si falláis la perdéis. Elige una.', h('div', { class: 'apuestas' }, [0, 100, 200].map((n) => h('button', { type: 'button', class: 'boton claro', onclick: sig({ ap: n }) }, String(n)))), 3);
+    return marco('Tenéis tres comodines. Se activan cuando los vota más de la mitad del equipo.', h('div', null, h('ul', { class: 'tuto-lista' }, Object.keys(COMODIN).map((c) => h('li', null, glifo(c), h('strong', null, COMODIN[c].nombre), ` ${COMODIN[c].que}.`))), h('button', { type: 'button', class: 'boton grande', onclick: () => enviar('listo') }, 'Entendido, a jugar')), 4);
   }
   const espera = (t, p) => h('div', { class: 'espera', 'data-k': 'espera', role: 'status' }, h('p', null, t), p.progreso && h('p', { class: 'nota' }, `${p.progreso.hechos} de ${p.progreso.total} listos`));
 
@@ -61,14 +62,14 @@ export function crearVista(api) {
   function elegir(p, y) {
     const escudo = y.comodines && y.comodines[2]; const escudando = local.escudando && y.escudables.length;
     return h('section', { class: 'prueba', 'data-k': 'elegir' }, escudando && h('p', { class: 'explica', role: 'status' }, 'Toca la casilla vuestra que quieres proteger.'), cuadricula(p, y.puede ? { atacante: y.equipo, activas: escudando ? y.escudables : p.atacables, elegida: escudando ? escudo.mio : y.voto, elegir: (i) => { if (escudando) { local.escudando = false; enviar('comodin', { tipo: 'escudo', casilla: i }); } else enviar('votar', { valor: i }); } } : {}),
-      y.puede && y.voto !== null && h('p', { class: 'nota', role: 'status' }, `Has votado ${p.tablero[y.voto].lugar}. Puedes cambiar hasta que voten todos.`), comodines(y, p));
+      y.puede && y.voto !== null && h('p', { class: 'nota', role: 'status' }, `Has votado ${p.tablero[y.voto].lugar}. Puedes cambiar hasta que voten todos.`), comodines(y, p), meta(p, y.equipo));
   }
   const apuesta = (p, y) => h('section', { class: 'prueba', 'data-k': 'apuesta' }, y.puede ? h('div', { class: 'apuestas' }, [0, 100, 200].map((n) => h('button', { type: 'button', 'data-k': String(n), class: `boton ${y.voto === n ? '' : 'claro'}`, 'aria-pressed': String(y.voto === n), disabled: n > p.puntos[y.equipo], onclick: () => enviar('votar', { valor: n }) }, n ? String(n) : 'Nada', p.votos[n] ? h('span', { class: 'votos' }, plural(p.votos[n], 'voto', 'votos')) : null))) : espera('El otro equipo está apostando.', p));
   function prediccion(p, y) {
     const d = p.duelo; const cara = (e) => [icono(EQ[e].icono), h('strong', null, d.nombres[e]), h('span', null, EQ[e].nombre)];
     return h('section', { class: 'prueba', 'data-k': 'pred' }, h('div', { class: 'equipos' }, LISTA.map((e) => (y.puede ? h('button', { type: 'button', 'data-k': e, class: `equipo eq-${e} ${y.voto === e ? 'elegido' : ''}`, 'aria-pressed': String(y.voto === e), onclick: () => enviar('votar', { valor: e }) }, cara(e)) : h('div', { 'data-k': `${e}f`, class: `equipo eq-${e}` }, cara(e))))));
   }
-  const anuncio = (p) => { const a = p.ataque, c = p.tablero[a.casilla]; return h('section', { class: 'prueba anuncio', 'data-k': 'anuncio' }, h('p', { class: 'palabra' }, c.lugar), h('p', null, `${p.categorias[c.categoria]}, ${a.valor} puntos`), a.sorpresa && h('p', { class: 'sorpresa' }, glifo(a.sorpresa), `¡Sorpresa! ${SORPRESA[a.sorpresa]}`)); };
+  const anuncio = (p) => { const a = p.ataque, c = p.tablero[a.casilla]; return h('section', { class: 'prueba anuncio', 'data-k': 'anuncio' }, h('p', { class: 'palabra' }, c.lugar), h('p', null, `${p.categorias[c.categoria]}, ${a.valor} puntos`), enJuego(p), a.sorpresa && h('p', { class: 'sorpresa' }, glifo(a.sorpresa), `¡Sorpresa! ${SORPRESA[a.sorpresa]}`)); };
   const podio = (p, estado) => { const yo = p.podio.personas.find((x) => x.id === estado.yo.id); return h('section', { class: 'prueba', 'data-k': 'podio' }, yo && h('div', { class: `tuya-final eq-${yo.equipo}` }, h('strong', null, `${yo.nombre}, ${yo.puntos} puntos`), h('p', null, yo.frase)), premiosLista(p), h('ol', { class: 'personas' }, p.podio.personas.map((x) => h('li', { 'data-k': x.id }, h('span', null, icono(EQ[x.equipo].icono, `tinta-${x.equipo}`), h('strong', null, x.nombre), ` ${x.puntos}`), h('span', { class: 'nota' }, x.frase))))); };
 
   function cuerpo(p, y, estado) {

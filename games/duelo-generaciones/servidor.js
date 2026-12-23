@@ -14,6 +14,10 @@ export const PRUEBAS = { pregunta, diccionario, linea, duelo, pistas };
 export const APUESTAS = [0, 100, 200];
 const COMODINES = ['cincuenta', 'tiempo', 'escudo'];
 const NOMBRES = { jovenes: 'Jóvenes', mayores: 'Mayores' };
+/** Pantallas de lectura: con avance «mano», esperan a que el anfitrión pulse Continuar. */
+const LECTURA = ['anuncio', 'relampagoFin', 'dueloFin', 'resultado', 'campanadaFin', 'recuento', 'subitaFin'];
+const FASES_FINALES = ['campanada', 'campanadaFin', 'recuento', 'subita', 'subitaFin', 'podio'];
+const MAX_TURNOS = 30;
 const RONDAS_FINAL = 5, MAX_SUBITA = 5;
 
 /** Qué fase puede seguir a cuál. Cualquier otro salto es un error de programación. */
@@ -39,7 +43,7 @@ const FASES = {
     participan: todos, hecho: haVotado,
     acciones: { listo(j, p) { j.S.votos[p.id] = true; } },
     fin: (j) => j.nuevoTurno(),
-    instruccion: () => 'Haz el tutorial en tu móvil: cuatro toques y listo.',
+    instruccion: () => 'Haz el tutorial en tu móvil: unos toques y listo.',
   },
   elegir: {
     participan: (j) => j.conectados(j.S.atacante),
@@ -158,7 +162,7 @@ export class Duelo {
   init() {
     const { contenido, azar, opciones } = this.ctx;
     this.S = {
-      fase: 'inicio', nFase: 0, turno: 0, totalTurnos: opciones.turnos === 6 ? 6 : 12,
+      fase: 'inicio', nFase: 0, turno: 0, totalTurnos: opciones.turnos === 6 ? 6 : 12, ritmo: Number(opciones.ritmo) || 1,
       primero: this.unoDe(EQUIPOS), atacante: null, tablero: crearTablero(contenido.ajustes, azar),
       puntos: { jovenes: 0, mayores: 0 },
       comodines: Object.fromEntries(EQUIPOS.map((e) => [e, { cincuenta: 1, tiempo: 1, escudo: 1 }])),
@@ -181,6 +185,39 @@ export class Duelo {
     if (error) return { error };
     this.ctx.cambio(); this.comprobar();
     return { ok: true };
+  }
+  // ---------- Controles del anfitrión (opcionales en el contrato) ----------
+  hasPending() { return this.participantes().some((id) => !this.hecho(id)); }
+  turnosAlAcortar() { return Math.max(2, this.S.turno + (this.S.turno % 2)); }
+  getHostControls() {
+    const S = this.S, enJuego = !FASES_FINALES.includes(S.fase); const r = this.ritmo;
+    return [this.#otra() && 'cambiar', S.fase !== 'podio' && r < 2 && 'calma', S.fase !== 'podio' && r > 0.5 && 'prisa',
+      enJuego && S.totalTurnos + 2 <= MAX_TURNOS && 'alargar', enJuego && this.turnosAlAcortar() < S.totalTurnos && 'acortar'].filter(Boolean);
+  }
+  onHostAction(id) {
+    const S = this.S;
+    switch (id) {
+      case 'cambiar': {
+        // Un 50/50 gastado en la pregunta descartada se devuelve.
+        if (S.q?.ocultas.length) S.comodines[S.q.equipo].cincuenta++;
+        this.#otra()();
+        S.nFase++; S.votos = {}; S.votosComodin = {}; this.ctx.iniciarTiempo(this.duracion(S.fase));
+        return { ok: true, aviso: 'El anfitrión cambia la pregunta. Se empieza de cero.' };
+      }
+      case 'calma': S.ritmo = Math.min(2, this.ritmo + 0.25); return { ok: true, aviso: 'El anfitrión da más tiempo a partir de la próxima fase.' };
+      case 'prisa': S.ritmo = Math.max(0.5, this.ritmo - 0.25); return { ok: true, aviso: 'El anfitrión acelera a partir de la próxima fase.' };
+      case 'alargar': S.totalTurnos += 2; return { ok: true, aviso: `Dos turnos más: ahora son ${S.totalTurnos}.` };
+      case 'acortar': S.totalTurnos = this.turnosAlAcortar(); return { ok: true, aviso: `La partida se acorta: la Última campanada llega tras el turno ${S.totalTurnos}.` };
+      default: return { error: 'Ese control no existe.' };
+    }
+  }
+  /** Función que cambia el contenido de la fase actual por otro, o null si no hay nada que cambiar. */
+  #otra() {
+    const S = this.S, f = S.fase;
+    const propia = FASES[f]?.otra;
+    if (propia) return () => propia(this);
+    if (!['relampago', 'pregunta', 'roboPregunta', 'dueloPregunta', 'campanada', 'subita'].includes(f)) return null;
+    return () => { const q = S.q; S.q = this.nuevaPregunta(this.mazo.pregunta(q.generacion, { nivel: q.nivel, categoria: q.categoria }), { equipo: q.equipo, ids: q.ids }); };
   }
   onTimeout() { FASES[this.S.fase]?.fin?.(this); }
   onPlayerJoin() { this.ctx.cambio(); }
@@ -216,13 +253,14 @@ export class Duelo {
     return (this.S.est[id] ??= { puntos: 0, respuestas: 0, aciertos: 0, ms: 0, trolas: 0, enganados: 0, escritas: 0, picadas: 0, duelos: 0, duelosGanados: 0, predicciones: 0, prediccionesOk: 0, posiciones: 0, lineas: 0, pistasOk: 0, votos: 0, cambios: 0 });
   }
   get mazo() { return new Mazo(this.ctx.contenido, this.ctx.memoria, this.ctx.azar); }
-  duracion(fase) { return this.ctx.contenido.ajustes.tiempos[fase] * 1000 * (Number(this.ctx.opciones.ritmo) || 1); }
+  duracion(fase) { return this.ctx.contenido.ajustes.tiempos[fase] * 1000 * this.ritmo; }
+  get ritmo() { return this.S.ritmo ?? (Number(this.ctx.opciones.ritmo) || 1); }
 
   ir(fase) {
     const S = this.S;
     if (!TRANSICIONES[S.fase]?.includes(fase)) throw new Error(`Transición no permitida: ${S.fase} -> ${fase}`);
     S.fase = fase; S.nFase++; S.votos = {}; S.votosComodin = {};
-    if (fase === 'podio') this.ctx.pararTiempo(); else this.ctx.iniciarTiempo(this.duracion(fase));
+    if (fase === 'podio' || (this.ctx.opciones.avance === 'mano' && LECTURA.includes(fase))) this.ctx.pararTiempo(); else this.ctx.iniciarTiempo(this.duracion(fase));
     this.ctx.cambio();
   }
   participantes() { return (FASES[this.S.fase].participan?.(this) || []).map((p) => p.id ?? p); }
@@ -250,11 +288,12 @@ export class Duelo {
     const min = Math.min(...posibles.map(nivel));
     return this.unoDe(posibles.filter((i) => nivel(i) === min));
   }
-  /** Bolsa barajada con las cinco pruebas: se alternan y nunca sale la misma dos veces seguidas. */
+  /** Bolsa barajada con las pruebas elegidas: se alternan y nunca sale la misma dos veces seguidas. */
   siguienteTipo() {
     const S = this.S;
     if (!S.bolsa.length) {
-      S.bolsa = barajar(Object.keys(PRUEBAS), this.ctx.azar);
+      const elegidas = Object.keys(PRUEBAS).filter((t) => this.ctx.opciones.pruebas?.includes(t));
+      S.bolsa = barajar(elegidas.length > 1 ? elegidas : Object.keys(PRUEBAS), this.ctx.azar);
       if (S.bolsa[0] === S.ultimoTipo) S.bolsa.push(S.bolsa.shift());
     }
     return (S.ultimoTipo = S.bolsa.shift());
@@ -270,7 +309,7 @@ export class Duelo {
   }
   apuestaOPrueba() {
     const a = this.S.ataque;
-    if (PRUEBAS[a.tipo].conRobo && this.S.puntos[a.equipo] >= 100 && this.conectados(a.equipo).length) this.ir('apuesta');
+    if (this.ctx.opciones.apuestas !== false && PRUEBAS[a.tipo].conRobo && this.S.puntos[a.equipo] >= 100 && this.conectados(a.equipo).length) this.ir('apuesta');
     else this.iniciarPrueba();
   }
   iniciarPrueba() { PRUEBAS[this.S.ataque.tipo].iniciar(this); }
@@ -441,7 +480,7 @@ export class Duelo {
       tablero: S.tablero.map(({ sorpresa, vista, ...c }) => ({ ...c, sorpresa: vista ? sorpresa : null })),
       atacables: f === 'elegir' ? atacables(S.tablero, S.atacante) : [],
       votos: f === 'elegir' || f === 'apuesta' ? cuenta(this.deEquipo(S.votos, S.atacante)) : f === 'dueloPrediccion' ? cuenta(Object.entries(S.votos)) : null,
-      ataque: S.ataque && { ...S.ataque, nombrePrueba: PRUEBAS[S.ataque.tipo].nombre, explicacion: PRUEBAS[S.ataque.tipo].explicacion },
+      ataque: S.ataque && { ...S.ataque, nombrePrueba: PRUEBAS[S.ataque.tipo].nombre, explicacion: PRUEBAS[S.ataque.tipo].explicacion, conRobo: PRUEBAS[S.ataque.tipo].conRobo },
       q: conPregunta && q ? {
         texto: q.texto, palabra: q.palabra, opciones: q.opciones, ocultas: q.ocultas, categoria: q.categoria, generacion: q.generacion, nivel: q.nivel, equipo: q.equipo, ids: q.ids,
         ...(q.revelada && { revelada: true, correcta: q.correcta, explicacion: q.explicacion, respondieron: Object.fromEntries(Object.entries(q.respuestas).map(([id, r]) => [id, r.op])) }),

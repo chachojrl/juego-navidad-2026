@@ -73,3 +73,18 @@ export const premio = (t, x) => x && h('li', { 'data-k': t, class: `premio eq-${
 export const premiosLista = (p) => h('ul', { class: 'premios', 'data-k': 'premios' }, premio('Mejor jugador', p.podio.premios.jugador), premio('Más rápido', p.podio.premios.rapido), premio('Mejor mentiroso', p.podio.premios.mentiroso));
 export const GENERACION = { jovenes: 'De ahora', mayores: 'Años 70, 80 y 90' };
 export const etiquetas = (p, q) => h('p', { class: 'etiquetas', 'data-k': 'etq' }, h('span', null, glifo(q.categoria), p.categorias[q.categoria]), h('span', null, GENERACION[q.generacion]));
+
+const otroEquipo = (e) => LISTA.find((x) => x !== e);
+/** Qué se juega cada equipo en la prueba que viene. */
+export function enJuego(p) {
+  const a = p.ataque, r = EQ[otroEquipo(a.equipo)].nombre;
+  return h('ul', { class: 'en-juego', 'data-k': 'ej' }, a.conRobo
+    ? [h('li', null, `Si los ${EQ[a.equipo].nombre} la superan, ganan la casilla y ${a.valor} puntos.`), h('li', null, `Si fallan, los ${r} pueden robarla por ${Math.floor(a.valor / 2)}.`)]
+    : [h('li', null, 'Compiten los dos equipos y no hay robo.'), h('li', null, a.tipo === 'pistas' ? `Quien gane se queda la casilla y hasta ${a.valor} puntos: menos cuantas más pistas salgan.` : `Quien gane se queda la casilla y ${a.valor} puntos.`)]);
+}
+/** Recuerda el objetivo y cómo va la partida. */
+export function meta(p, e) {
+  const quedan = p.totalTurnos - p.turno; const resto = quedan ? `Después de este, ${quedan === 1 ? 'queda 1 turno' : `quedan ${quedan} turnos`} y la Última campanada.` : 'Es el último turno antes de la Última campanada.';
+  const d = e && p.puntos[e] - p.puntos[otroEquipo(e)];
+  return h('p', { class: 'meta', 'data-k': 'meta' }, h('strong', null, 'Objetivo: acabar con más puntos que el rival. '), !e ? '' : d > 0 ? `Vais ganando por ${d}. ` : d < 0 ? `Vais perdiendo por ${-d}. ` : 'Vais empatados. ', resto);
+}

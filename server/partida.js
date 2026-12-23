@@ -46,6 +46,11 @@ export class Partida {
   cambiaEquipo(id) { if (this.logica.onTeamChange) this.#llamar('onTeamChange', id); }
   publico() { return this.#llamar('getPublicState'); }
   privado(id) { return this.#llamar('getPlayerState', id); }
+  /** ¿Queda gente por jugar en esta fase? (opcional en el contrato) */
+  pendientes() { return !!this.logica.hasPending && !!this.#llamar('hasPending'); }
+  /** Controles propios del juego que el anfitrión puede usar ahora (opcional). */
+  controles() { return (!this.terminada && this.logica.getHostControls && this.#llamar('getHostControls')) || []; }
+  control(id) { return this.controles().includes(id) ? this.#llamar('onHostAction', id) : { error: 'Ahora no se puede hacer eso.' }; }
   resultados() { return this.#llamar('getResults') || { jugadores: [] }; }
   pausar(motivo) { this.motivoPausa = motivo; this.tiempo.pausar(); }
   reanudar() { this.motivoPausa = null; this.tiempo.reanudar(); }

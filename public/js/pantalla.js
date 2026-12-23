@@ -14,6 +14,7 @@ const { socket } = (() => {
 })();
 socket.on('estado', (e) => { estado = e; ponerTiempo(e.sala.tiempo); ver(); });
 socket.on('efecto', (e) => { if (vista && vista.efecto) vista.efecto(e); });
+socket.on('aviso', (t) => { const n = h('p', { class: 'aviso' }, t); document.getElementById('avisos').appendChild(n); setTimeout(() => n.remove(), 6000); });
 socket.on('fuera', () => { cerrada = true; socket.disconnect(); ver(); });
 socket.on('disconnect', () => { cortado = true; ver(); });
 alUltimosSegundos(() => sonidos.tocar('tic'));
@@ -35,7 +36,7 @@ function vestibulo() {
   const nombres = (l) => h('ul', { class: 'tele-nombres' }, l.map((j) => h('li', { 'data-k': j.id, class: j.conectado ? '' : 'ausente' }, j.nombre)));
   return h('main', { class: 'tele-vestibulo', 'data-k': 'v' },
     h('section', { class: 'tele-entrada' }, h('h1', null, m ? m.nombre : 'Nochebuena 2026'), h('img', { class: 'qr', src: `/qr/${codigo}.svg`, alt: `Código QR para entrar en la sala ${codigo}` }), h('p', { class: 'codigo enorme' }, codigo), h('p', null, `Escanead el código o abrid ${url.replace(/^https?:\/\//, '')}`)),
-    h('section', { class: 'tele-gente' }, eq.map((e) => h('div', { 'data-k': e.id, class: `tele-equipo eq-${e.id}` }, h('h2', null, icono(e.icono), e.nombre), nombres(s.jugadores.filter((j) => j.equipo === e.id)))),
+    h('section', { class: 'tele-gente' }, m && m.ayuda && h('div', { class: 'tele-objetivo', 'data-k': 'obj' }, h('h2', null, 'Objetivo'), h('p', null, m.ayuda.objetivo), h('ol', { class: 'pasos' }, m.ayuda.resumen.map((t) => h('li', null, t)))), eq.map((e) => h('div', { 'data-k': e.id, class: `tele-equipo eq-${e.id}` }, h('h2', null, icono(e.icono), e.nombre), nombres(s.jugadores.filter((j) => j.equipo === e.id)))),
       s.jugadores.some((j) => !eq.some((e) => e.id === j.equipo)) && h('div', { 'data-k': 'sin', class: 'tele-equipo' }, h('h2', null, eq.length ? 'Eligiendo equipo' : 'En la sala'), nombres(s.jugadores.filter((j) => !eq.some((e) => e.id === j.equipo)))),
       s.jugadas > 0 && h('div', { 'data-k': 'rk', class: 'tele-equipo' }, h('h2', null, 'Ranking de la noche'), h('ol', { class: 'ranking' }, [...s.jugadores].sort((a, b) => b.puntos - a.puntos).slice(0, 5).map((j) => h('li', { 'data-k': j.id }, h('span', null, j.nombre), h('strong', null, String(j.puntos))))))));
 }

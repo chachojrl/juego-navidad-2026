@@ -29,6 +29,9 @@ Solo la carpeta `cliente/` es accesible desde el navegador. No pongas ahí respu
 ## manifest.json
 
 - `opciones`: cada una con `id`, `etiqueta`, `defecto` y `valores` (`[{ "valor", "etiqueta" }]`). El valor elegido llega en `ctx.opciones.<id>`.
+  - Con `"tipo": "varias"` se pueden marcar varios valores: `defecto` es una lista y `minimo` fija cuántos deben quedar.
+- `ayuda` (muy recomendable): `{ "objetivo": "...", "resumen": ["..."], "secciones": [{ "titulo": "...", "puntos": ["..."] }] }`. Sale en la sala, en la tele antes de empezar y en el botón **?**.
+- `controles` (opcional): botones propios para el anfitrión, `[{ "id", "etiqueta", "ayuda" }]`. Necesitan los métodos `getHostControls` y `onHostAction`.
 - `equipos` (opcional): `[{ "id", "nombre", "icono" }]`. Si existe, la sala muestra el selector de equipo y el anfitrión puede mover gente. `minPorEquipo` fija el mínimo por equipo. Los iconos están en `public/js/iconos.js`.
 
 ## Contrato del servidor
@@ -50,7 +53,16 @@ Solo la carpeta `cliente/` es accesible desde el navegador. No pongas ahí respu
 | `restore(datos)` | Recupera ese estado tras un reinicio |
 | `getResults()` | Al terminar: `{ jugadores: [{ id, puntos, gana }] }` para el ranking |
 
-Es opcional `onTeamChange(id)`, para juegos con equipos. También se puede exportar `validarContenido(contenido)`, que lanza un error si los JSON están mal.
+Métodos opcionales:
+
+- `onTeamChange(id)`: el anfitrión ha cambiado a alguien de equipo.
+- `hasPending()`: `true` si queda gente por jugar en la fase. Entonces, al saltar, el núcleo deja 5 segundos.
+- `getHostControls()`: lista de `id` de `controles` que se pueden usar ahora.
+- `onHostAction(id)`: ejecuta uno y devuelve `{ ok: true, aviso: 'Texto que verá toda la sala' }`.
+
+Si una fase no tiene reloj, el anfitrión ve un botón **Continuar** que llama a `onTimeout()`.
+
+También se puede exportar `validarContenido(contenido)`, que lanza un error si los JSON están mal.
 
 ### Lo que ofrece `ctx`
 

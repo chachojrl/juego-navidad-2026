@@ -40,7 +40,11 @@ Verás un QR y varias direcciones. **No cierres esa ventana** en toda la noche.
 3. En la tele, abre `/pantalla/CODIGO` (hay un enlace en la sala). Vale un portátil por HDMI o el navegador de la tele.
 4. Cada uno elige equipo y el anfitrión pulsa **Empezar la partida**.
 
-El botón de la corona abre los controles del anfitrión: pausar, saltar fase, mover o expulsar jugadores y cerrar la sala. El sonido empieza apagado; se activa con el altavoz.
+El botón **?** explica el objetivo y las reglas en cualquier momento.
+
+El botón de la corona abre los controles del anfitrión: pausar, saltar fase, dar 30 segundos, cambiar la pregunta, ir más despacio o más rápido, añadir turnos, ir hacia el final, mover o expulsar jugadores, dar el mando a otra persona y cerrar la sala. El anfitrión juega sin ventaja: no ve nada oculto, sus cambios se anuncian a todos y, si salta una fase en la que alguien está jugando, quedan 5 segundos para terminar.
+
+Antes de empezar también elige la duración, el tiempo para pensar, qué pruebas salen, si hay apuestas y el **paso entre pruebas**: automático o «Cuando diga el anfitrión», que deja las respuestas en pantalla hasta que pulse **Continuar**. El sonido empieza apagado; se activa con el altavoz.
 
 Para apagar: `Ctrl + C` en la terminal. Las salas se guardan en `data/`. Si el servidor se reinicia, la partida vuelve **en pausa** y el anfitrión pulsa **Reanudar**.
 
@@ -112,6 +116,10 @@ Detalles que decidimos por sencillez:
 - En el robo del Diccionario trampa se usa **otra palabra**, porque los rivales ya conocían la primera.
 - En Pista a pista gana el equipo con mayor porcentaje de aciertos en la pista; si empatan, el más rápido.
 - **Línea temporal:** con cinco hechos es imposible acertar exactamente cuatro posiciones (si cuatro están bien, la quinta también). «4 de 5» equivale, por tanto, a acertarlo todo. Si os parece duro, elige «Amable, 3 de 5» en los ajustes de la partida.
+
+### ¿Se repiten las preguntas?
+
+Dentro de la **misma sala**, no hasta que se agotan: hay para unas seis partidas completas. Para jugar otra, pulsa **Volver a la sala** y empieza de nuevo. Una **sala nueva** no recuerda lo que salió en las anteriores, así que puede repetir. Las salas se borran tras 6 horas sin actividad.
 
 ### Cambiar preguntas y tiempos
 

@@ -28,6 +28,11 @@ function preguntar(j, palabra, equipo, trolas) {
   };
 }
 
+function nuevaPalabraRobo(j) {
+  const a = j.S.ataque;
+  preguntar(j, j.mazo.palabra(a.equipo, { nivel: a.nivel }), rival(a.equipo), []);
+}
+
 /** El equipo responde con su opción más votada. También reparte los puntos de mentirosos. */
 function resolver(j) {
   const q = j.S.q; const votos = j.deEquipo(q.respuestas, q.equipo);
@@ -52,12 +57,15 @@ export default {
   },
   robar(j) {
     // Los rivales ya conocían la palabra, así que roban con una nueva de la otra generación.
-    const p = j.mazo.palabra(j.S.ataque.equipo, { nivel: j.S.ataque.nivel });
-    preguntar(j, p, rival(j.S.ataque.equipo), []);
+    nuevaPalabraRobo(j);
     j.ir('roboDiccionario');
   },
   fases: {
     diccEscribir: {
+      otra(j) {
+        const d = j.S.dicc; for (const id of Object.keys(d.textos)) j.est(id).escritas--;
+        Object.assign(d, { palabra: j.mazo.palabra(d.escritores, { nivel: d.palabra.dificultad, categoria: d.palabra.categoria }), textos: {} });
+      },
       participan: (j) => j.conectados(j.S.dicc.escritores), hecho: (j, id) => id in j.S.dicc.textos,
       acciones: {
         escribir(j, p, d) {
@@ -82,6 +90,7 @@ export default {
       instruccion: (j, p) => (p?.equipo === j.S.q.equipo ? 'Busca la definición verdadera. Cuenta la opción más votada del equipo.' : 'Poned cara de póker: están buscando la definición verdadera.'),
     },
     roboDiccionario: {
+      otra: nuevaPalabraRobo,
       participan: (j) => j.conectados(j.S.q.equipo), acciones: ['responder', 'comodin'],
       fin(j) { const r = resolver(j); j.finRobo(r.ok, null); },
       instruccion: (j, p) => (p?.equipo === j.S.q.equipo ? '¡Podéis robar! Encontrad el significado de esta otra palabra.' : `${j.los(j.S.q.equipo)} intentan robar con otra palabra.`),

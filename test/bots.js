@@ -12,7 +12,7 @@ export async function hasta(cond, que = 'condición', ms = 8000) {
 }
 export const carpeta = () => fs.mkdtempSync(path.join(os.tmpdir(), 'nochebuena-'));
 export async function servidor(extra = {}) {
-  const a = await crearApp({ puerto: 0, host: '127.0.0.1', dirDatos: carpeta(), msGraciaDesconexion: 150, msRelevoAnfitrion: 400, accionesPorSegundo: 1000, rafagaAcciones: 1000, maxSalasPorIp: 100, forzarHttps: false, urlPublica: '', ...extra });
+  const a = await crearApp({ puerto: 0, host: '127.0.0.1', dirDatos: carpeta(), msGraciaDesconexion: 150, msRelevoAnfitrion: 400, msAvisoSalto: 100, accionesPorSegundo: 1000, rafagaAcciones: 1000, maxSalasPorIp: 100, forzarHttps: false, urlPublica: '', ...extra });
   const puerto = await a.escuchar();
   return Object.assign(a, { url: `http://127.0.0.1:${puerto}`, puertoReal: puerto });
 }

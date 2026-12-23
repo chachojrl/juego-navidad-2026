@@ -2,16 +2,21 @@
 import { EQUIPOS } from '../tablero.js';
 import { FACTOR_PISTAS, aciertaTexto, porcentaje } from '../reglas.js';
 
+function nuevaSerie(j) {
+  const x = j.mazo.pista({ nivel: j.S.ataque.nivel, categoria: j.S.tablero[j.S.ataque.casilla].categoria });
+  j.S.pista = { x, n: 1, intentos: {} };
+}
+
 export default {
   tipo: 'pistas', nombre: 'Pista a pista', conRobo: false,
   explicacion: 'Cinco pistas, de difícil a fácil. Un intento por pista. Cuantas menos hagan falta, más puntos.',
   iniciar(j) {
-    const x = j.mazo.pista({ nivel: j.S.ataque.nivel, categoria: j.S.tablero[j.S.ataque.casilla].categoria });
-    j.S.pista = { x, n: 1, intentos: {} };
+    nuevaSerie(j);
     j.ir('pista');
   },
   fases: {
     pista: {
+      otra: nuevaSerie,
       participan: (j) => j.activos().map((p) => p.id), hecho: (j, id) => id in j.S.pista.intentos,
       acciones: {
         intentar(j, p, d) {

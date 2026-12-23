@@ -28,29 +28,34 @@ const ficha = (j) => {
   return { tipo: 'linea', titulo: l.titulo, solucion: l.bueno.map((id) => ({ id, texto: l.hechos.find((h) => h.id === id).texto, anio: l.anios[id] })), intentos: l.intentos };
 };
 
+function repartirHechos(j, equipo) {
+  const { nivel, casilla } = j.S.ataque;
+  const l = j.mazo.linea({ nivel, categoria: j.S.tablero[casilla].categoria });
+  // Los identificadores se asignan después de barajar para que no delaten el orden.
+  const hechos = barajar(l.hechos, j.ctx.azar).map((h, id) => ({ id, ...h }));
+  j.S.linea = {
+    titulo: l.titulo, categoria: l.categoria, hechos: hechos.map(({ id, texto }) => ({ id, texto })), anios: hechos.map((h) => h.anio),
+    bueno: [...hechos].sort((a, b) => a.anio - b.anio).map((h) => h.id), equipo, ordenes: {}, intentos: [],
+  };
+}
+const otra = (j) => repartirHechos(j, j.S.linea.equipo);
+
 export default {
   tipo: 'linea', nombre: 'Línea temporal', conRobo: true, ficha,
   explicacion: 'Ordenad cinco hechos del más antiguo al más reciente. Se combina el orden de todo el equipo.',
   iniciar(j) {
-    const { equipo, nivel, casilla } = j.S.ataque;
-    const l = j.mazo.linea({ nivel, categoria: j.S.tablero[casilla].categoria });
-    // Los identificadores se asignan después de barajar para que no delaten el orden.
-    const hechos = barajar(l.hechos, j.ctx.azar).map((h, id) => ({ id, ...h }));
-    j.S.linea = {
-      titulo: l.titulo, categoria: l.categoria, hechos: hechos.map(({ id, texto }) => ({ id, texto })), anios: hechos.map((h) => h.anio),
-      bueno: [...hechos].sort((a, b) => a.anio - b.anio).map((h) => h.id), equipo, ordenes: {}, intentos: [],
-    };
+    repartirHechos(j, j.S.ataque.equipo);
     j.ir('linea');
   },
   robar(j) { Object.assign(j.S.linea, { equipo: rival(j.S.ataque.equipo), ordenes: {} }); j.ir('roboLinea'); },
   fases: {
     linea: {
-      participan, hecho, acciones,
+      participan, hecho, acciones, otra,
       fin(j) { const r = resolver(j); j.finAtaque(r.ok, r.detalle); },
       instruccion: (j, p) => (p?.equipo === j.S.linea.equipo ? 'Toca los hechos en orden, del más antiguo al más reciente.' : `${j.los(j.S.linea.equipo)} están ordenando la historia. Si fallan, os toca.`),
     },
     roboLinea: {
-      participan, hecho, acciones,
+      participan, hecho, acciones, otra,
       fin(j) { const r = resolver(j); j.revelar(ficha(j)); j.finRobo(r.ok, r.detalle); },
       instruccion: (j, p) => (p?.equipo === j.S.linea.equipo ? '¡Podéis robar! Ordena los mismos hechos, del más antiguo al más reciente.' : `${j.los(j.S.linea.equipo)} intentan robar la casilla.`),
     },

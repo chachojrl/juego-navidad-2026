@@ -1,9 +1,9 @@
 {
   "_ayuda": "Segundos que dura cada fase como máximo (con ritmo normal). Si todos responden antes, la fase se cierra antes.",
   "tiempos": {
-    "tutorial": 60,
+    "tutorial": 70,
     "elegir": 45,
-    "anuncio": 10,
+    "anuncio": 13,
     "relampago": 15,
     "relampagoFin": 10,
     "apuesta": 25,

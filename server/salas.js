@@ -134,15 +134,45 @@ export class Sala {
       case 'opcion': {
         exigir(!p, 'Las opciones se cambian antes de empezar.');
         const o = this.juego?.manifiesto.opciones.find((x) => x.id === d.id);
-        exigir(o && o.valores.some((v) => v.valor === d.valor), 'Esa opción no es válida.');
+        const vale = (x) => o.valores.some((v) => v.valor === x);
+        if (o?.tipo === 'varias') {
+          exigir(Array.isArray(d.valor) && d.valor.every(vale), 'Esa opción no es válida.');
+          exigir(new Set(d.valor).size >= o.minimo, `Deja al menos ${o.minimo}.`);
+          this.opciones[o.id] = o.valores.map((v) => v.valor).filter((v) => d.valor.includes(v)); break;
+        }
+        exigir(o && vale(d.valor), 'Esa opción no es válida.');
         this.opciones[o.id] = d.valor; break;
       }
       case 'empezar': this.empezar(); break;
       case 'pausar': exigir(p && !p.terminada && !p.motivoPausa, 'No hay nada que pausar.'); p.pausar('anfitrion'); break;
       case 'reanudar': exigir(p?.motivoPausa, 'La partida no está en pausa.'); p.reanudar(); break;
-      case 'saltar': exigir(p && !p.terminada && !p.motivoPausa, 'Ahora no se puede saltar.'); p.tiempo.parar(); p.agotar(); break;
+      case 'saltar': exigir(p && !p.terminada && !p.motivoPausa, 'Ahora no se puede saltar.');
+        // Si alguien está jugando, se avisa y se da un margen: saltar no puede servir para dejar sin respuesta al rival.
+        if (p.tiempo.activo && p.pendientes()) {
+          exigir(p.tiempo.restante() > this.cfg.msAvisoSalto, 'La fase ya está a punto de cerrarse.');
+          p.tiempo.recortar(this.cfg.msAvisoSalto);
+          this.#anunciar('El anfitrión cierra esta fase: quedan 5 segundos.');
+        } else { p.tiempo.parar(); p.agotar(); }
+        break;
+      case 'tiempo':
+        exigir(p && !p.terminada && p.tiempo.activo, 'Ahora no hay ningún reloj en marcha.');
+        p.tiempo.ampliar(30_000); this.#anunciar('El anfitrión da 30 segundos más.'); break;
+      case 'control': {
+        exigir(p && !p.motivoPausa, 'Ahora no se puede hacer eso.');
+        const r = p.control(d.id) || { error: 'Ahora no se puede hacer eso.' };
+        exigir(!r.error, r.error); this.#anunciar(r.aviso); break;
+      }
+      case 'ceder': {
+        const j = this.jugadores.get(d.jugador);
+        exigir(j?.conectado, 'Esa persona no está conectada.'); exigir(j.id !== quien, 'Ya eres el anfitrión.');
+        this.propietarioId = j.id; this.anfitrionId = j.id; clearTimeout(this.relevo); this.relevo = null;
+        this.#anunciar(`Ahora el anfitrión es ${j.nombre}.`); break;
+      }
       case 'vestibulo': exigir(p, 'Ya estáis en la sala.'); p.destruir(); this.partida = null; break;
-      case 'mover': this.elegirEquipo(d.jugador, d.equipo, { porAnfitrion: true }); break;
+      case 'mover':
+        this.elegirEquipo(d.jugador, d.equipo, { porAnfitrion: true });
+        if (p) this.#anunciar(`El anfitrión pasa a ${this.jugadores.get(d.jugador).nombre} a ${this.juego.manifiesto.equipos.find((e) => e.id === d.equipo).nombre}.`);
+        break;
       case 'expulsar': {
         exigir(this.jugadores.has(d.jugador), 'Ese jugador ya no está en la sala.');
         exigir(d.jugador !== quien, 'No puedes expulsarte: usa «Salir de la sala».');
@@ -154,11 +184,13 @@ export class Sala {
     }
     this.cambio();
   }
+  /** Lo que toca el anfitrión lo ve toda la sala: así juega sin ventaja. */
+  #anunciar(texto) { if (texto) this.gestor.alAvisar(this, texto); }
   fijarJuego(id) {
     if (this.juegoId === id) return;
     this.juegoId = id;
     const m = this.juego.manifiesto;
-    this.opciones = Object.fromEntries(m.opciones.map((o) => [o.id, o.defecto]));
+    this.opciones = Object.fromEntries(m.opciones.map((o) => [o.id, structuredClone(o.defecto)]));
     for (const j of this.jugadores.values()) if (!m.equipos?.some((e) => e.id === j.equipo)) j.equipo = null;
   }
   /** Motivo por el que aún no se puede empezar, o null. */
@@ -211,7 +243,7 @@ export class Sala {
       codigo: this.codigo, estado: this.estado, anfitrionId: this.anfitrionId, juegoId: this.juegoId, opciones: this.opciones,
       impedimento: p ? null : this.impedimento(), jugadas: this.jugadas,
       jugadores: [...this.jugadores.values()].map(({ id, nombre, equipo, puntos, victorias, conectado }) => ({ id, nombre, equipo, puntos, victorias, conectado })),
-      pausa: p?.motivoPausa || null, tiempo: p ? p.tiempo.estado() : null,
+      pausa: p?.motivoPausa || null, tiempo: p ? p.tiempo.estado() : null, controles: p ? p.controles() : [],
     };
   }
   serializar() {
@@ -225,7 +257,7 @@ export class Sala {
   restaurar(d) {
     Object.assign(this, { creada: d.creada, actividad: d.actividad, propietarioId: d.propietarioId, anfitrionId: d.anfitrionId, memoria: d.memoria || {}, jugadas: d.jugadas || 0 });
     for (const j of d.jugadores) this.jugadores.set(j.id, { ...j, conectado: false, presente: false, gracia: null });
-    if (this.gestor.juegos.has(d.juegoId)) { this.juegoId = d.juegoId; this.opciones = d.opciones; }
+    if (this.gestor.juegos.has(d.juegoId)) { this.fijarJuego(d.juegoId); Object.assign(this.opciones, d.opciones); }
     if (d.partida && this.juego) {
       try { const p = this.#nuevaPartida(); p.restaurar(d.partida); this.partida = p; }
       catch (e) { this.partida = null; console.error(`Sala ${this.codigo}: la partida no se pudo recuperar (${e.message}). Se conserva la sala.`); }

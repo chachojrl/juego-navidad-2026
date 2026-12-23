@@ -82,3 +82,14 @@ input, textarea { width: 100%; min-height: 54px; padding: 10px 14px; border: 2px
 
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; } }
 @media (forced-colors: active) { .elegido, .elegida, .equipo.elegido { outline: 4px solid Highlight; } }
+
+/* Ayuda, objetivo y controles del anfitrión */
+.objetivo { display: grid; gap: 10px; padding: 14px 16px; border-radius: 12px; border: 2px solid var(--luz); } .objetivo h3 { color: var(--luz); } .objetivo .boton { justify-self: start; }
+.pasos { display: grid; gap: 10px; padding-left: 1.5em; list-style: decimal; } .pasos li::marker { font-weight: 700; color: var(--luz); }
+.ayuda section { display: grid; gap: 8px; } .ayuda section ul { display: grid; gap: 8px; padding-left: 1.2em; list-style: disc; }
+.boton.doble { flex-direction: column; gap: 2px; padding: 8px 10px; } .menor { font-size: 0.85rem; font-weight: 400; }
+.pestana.varias.elegido::before { content: '✓ '; }
+.continuar { position: sticky; bottom: 0; z-index: 9; padding: 12px 14px; background: var(--noche); text-align: center; }
+.avisos-tele { bottom: 70px !important; } .avisos-tele .aviso { max-width: 900px; font-size: 1.5rem; }
+.tele-objetivo { display: grid; gap: 12px; } .tele-objetivo h2 { font-size: 1.8rem; color: var(--luz); } .tele-objetivo p { font-size: 1.25rem; font-weight: 700; } .tele-objetivo .pasos { font-size: 1.1rem; gap: 6px; }
+@media (max-width: 400px) { .barra { gap: 7px; padding: 8px 10px; } .barra .redondo { width: 42px; height: 42px; } }

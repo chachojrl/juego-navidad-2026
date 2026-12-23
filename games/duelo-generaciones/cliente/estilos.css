@@ -40,3 +40,7 @@
 @media (max-width: 899px) { .tele-cab .marca-eq { flex-wrap: wrap; font-size: 1rem; } .tele-cab .marcador { flex-basis: 100%; } .marca-comodines { margin: 0; } .cartel strong { font-size: 1.6rem; } .tele-lado .palabra { font-size: 2rem; } }
 @keyframes caer { from { transform: translateY(-14px); opacity: 0; } } @keyframes brote { from { scale: 0.3; opacity: 0; } } @keyframes deslizar { from { translate: 60vw 0; } } @keyframes crecer { from { transform: scaleY(0); } } @keyframes latir { 50% { box-shadow: 0 0 0 6px rgba(255, 216, 102, 0.35); } } @keyframes correr { to { stroke-dashoffset: -25; } }
 @keyframes levantar { from { opacity: 0; } 40% { opacity: 1; } } @keyframes parpadeo { 50% { opacity: 0.2; } } @keyframes temblar { 25% { translate: -5px 0; } 75% { translate: 5px 0; } }
+
+.meta { padding: 10px 12px; border-left: 4px solid var(--luz); background: var(--noche); font-size: 0.95rem; } .tele-lado .meta { font-size: 1.15rem; }
+.en-juego { display: grid; gap: 8px; } .en-juego li { padding: 10px 12px; border: 2px solid var(--linea); border-radius: 10px; }
+.tuto-meta { display: grid; gap: 18px; }

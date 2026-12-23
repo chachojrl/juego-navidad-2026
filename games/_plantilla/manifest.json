@@ -4,6 +4,10 @@
   "descripcion": "Una frase que explique de qué va.",
   "minJugadores": 2,
   "duracion": "5 minutos",
+  "ayuda": {
+    "objetivo": "Coincidir con lo que elija la mayoría.",
+    "resumen": ["Sale una pregunta con dos opciones.", "Vota la que creas que elegirá más gente.", "Si coincides con la mayoría, ganas 100 puntos."]
+  },
   "opciones": [
     { "id": "rondas", "etiqueta": "Rondas", "defecto": 3, "valores": [
       { "valor": 3, "etiqueta": "3 rondas" }, { "valor": 5, "etiqueta": "5 rondas" } ] }

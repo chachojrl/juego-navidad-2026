@@ -1,6 +1,6 @@
 import { h } from '/js/dom.js';
 import { icono } from '/js/iconos.js';
-import { EQ, LISTA, COMODIN, SORPRESA, plural, pct, marcador, pueblo, opcionesFijas, resumen, recuento, premiosLista, etiquetas } from './comun.js';
+import { EQ, LISTA, COMODIN, SORPRESA, plural, pct, marcador, pueblo, opcionesFijas, resumen, recuento, premiosLista, etiquetas, enJuego, meta } from './comun.js';
 import { glifo } from './dibujos.js';
 
 export function crearVista(api) {
@@ -15,9 +15,9 @@ export function crearVista(api) {
         opcionesFijas(q), q.revelada && h('p', { class: 'explica', 'data-k': 'ex' }, q.explicacion), p.final && p.final.pct && h('div', { class: 'barras', 'data-k': 'ba' }, LISTA.map((e) => h('p', { 'data-k': e, class: `eq-${e}`, vars: { '--p': String(p.final.pct[e]) } }, h('span', null, `${EQ[e].nombre}: ${pct(p.final.pct[e])} de acierto`), h('strong', null, `+${p.final.reparto[e]}`)))), progreso(p)];
     }
     switch (p.fase) {
-      case 'tutorial': return [h('p', { class: 'palabra' }, 'Tutorial en el móvil'), h('ol', { class: 'pistas' }, ['Votad una casilla pegada a vuestro territorio.', 'Superad la prueba para encenderla. Si falláis, el rival puede robarla.', 'Apostad si os veis fuertes y usad bien los comodines.', 'Gana quien tenga más puntos tras la Última campanada.'].map((t) => h('li', null, t))), progreso(p)];
-      case 'elegir': return [h('p', { class: 'palabra' }, `Turno de los ${EQ[p.atacante].nombre}`), h('p', null, 'Las casillas con borde brillante se pueden atacar. Las rivales suben un nivel.'), h('ul', { class: 'leyenda' }, Object.keys(p.categorias).map((c) => h('li', null, glifo(c), p.categorias[c]))), progreso(p)];
-      case 'anuncio': { const a = p.ataque, c = p.tablero[a.casilla]; return [h('p', { class: 'palabra' }, a.nombrePrueba), h('p', null, `${c.lugar}, ${a.valor} puntos.`), a.sorpresa && h('p', { class: 'sorpresa' }, glifo(a.sorpresa), `¡Sorpresa! ${SORPRESA[a.sorpresa]}`)]; }
+      case 'tutorial': return [h('p', { class: 'palabra' }, 'Tutorial en el móvil'), h('ol', { class: 'pistas' }, ['El objetivo es acabar con más puntos que el otro equipo.', 'Votad una casilla pegada a vuestro territorio.', 'Superad la prueba para encenderla. Si falláis, el rival puede robarla.', 'Apostad si os veis fuertes y usad bien los comodines.', 'Gana quien tenga más puntos tras la Última campanada.'].map((t) => h('li', null, t))), progreso(p)];
+      case 'elegir': return [h('p', { class: 'palabra' }, `Turno de los ${EQ[p.atacante].nombre}`), h('p', null, 'Las casillas con borde brillante se pueden atacar. Las rivales suben un nivel.'), meta(p), h('ul', { class: 'leyenda' }, Object.keys(p.categorias).map((c) => h('li', null, glifo(c), p.categorias[c]))), progreso(p)];
+      case 'anuncio': { const a = p.ataque, c = p.tablero[a.casilla]; return [h('p', { class: 'palabra' }, a.nombrePrueba), h('p', null, `${c.lugar}, ${a.valor} puntos.`), enJuego(p), a.sorpresa && h('p', { class: 'sorpresa' }, glifo(a.sorpresa), `¡Sorpresa! ${SORPRESA[a.sorpresa]}`)]; }
       case 'apuesta': return [h('p', { class: 'palabra' }, '¿Cuánto apostáis?'), h('div', { class: 'apuestas' }, [0, 100, 200].map((n) => h('div', { class: 'ficha-apuesta', 'data-k': String(n) }, h('strong', null, n ? String(n) : 'Nada'), h('span', null, plural(p.votos[n] || 0, 'voto', 'votos'))))), progreso(p)];
       case 'diccEscribir': return [h('p', { class: 'palabra' }, p.dicc.palabra), h('p', null, `Una palabra de los ${EQ[p.dicc.escritores].nombre}.`), progreso(p)];
       case 'linea': case 'roboLinea': return [h('p', { class: 'palabra' }, p.linea.titulo), h('ul', { class: 'hechos' }, p.linea.hechos.map((x) => h('li', { class: 'hecho fijo' }, x.texto))), progreso(p)];

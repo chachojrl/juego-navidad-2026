@@ -18,7 +18,17 @@ export function validarManifiesto(m, carpeta) {
   for (const o of m.opciones) {
     exigir(ID.test(o.id || '') && typeof o.etiqueta === 'string', 'cada opción necesita "id" y "etiqueta"');
     exigir(Array.isArray(o.valores) && o.valores.length > 1, `la opción "${o.id}" necesita "valores"`);
-    exigir(o.valores.some((v) => v.valor === o.defecto), `el "defecto" de "${o.id}" no está entre sus valores`);
+    const vale = (x) => o.valores.some((v) => v.valor === x);
+    if (o.tipo === 'varias') { o.minimo ??= 1; exigir(Array.isArray(o.defecto) && o.defecto.length >= o.minimo && o.defecto.every(vale), `el "defecto" de "${o.id}" debe ser una lista de sus valores`); }
+    else exigir(vale(o.defecto), `el "defecto" de "${o.id}" no está entre sus valores`);
+  }
+  m.controles ??= [];
+  exigir(Array.isArray(m.controles) && m.controles.every((c) => ID.test(c.id || '') && c.etiqueta), '"controles" necesita "id" y "etiqueta" en cada uno');
+  if (m.ayuda) {
+    const textos = (l) => Array.isArray(l) && l.every((t) => typeof t === 'string');
+    exigir(typeof m.ayuda.objetivo === 'string', '"ayuda" necesita "objetivo"');
+    m.ayuda.resumen ??= []; m.ayuda.secciones ??= [];
+    exigir(textos(m.ayuda.resumen) && m.ayuda.secciones.every((x) => x.titulo && textos(x.puntos)), '"ayuda": revisa "resumen" y "secciones"');
   }
   if (m.equipos) {
     exigir(Array.isArray(m.equipos) && m.equipos.length >= 2, '"equipos" necesita al menos dos');
@@ -67,6 +77,7 @@ export async function cargarJuegos(dir, registrar = console) {
       const prueba = mod.crear(ctxVacio(contenido));
       const faltan = METODOS.filter((k) => typeof prueba?.[k] !== 'function');
       exigir(!faltan.length, `faltan métodos del contrato: ${faltan.join(', ')}`);
+      if (manifiesto.controles.length) for (const k of ['getHostControls', 'onHostAction']) exigir(typeof prueba[k] === 'function', `hay "controles" pero falta ${k}`);
       juegos.set(id, { id, manifiesto, contenido, crear: mod.crear, dirCliente: path.join(base, 'cliente') });
     } catch (e) {
       fallidos.push({ id, error: e.message });

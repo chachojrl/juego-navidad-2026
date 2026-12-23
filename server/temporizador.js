@@ -44,6 +44,14 @@ export class Temporizador {
     this.queda = this.restante() + extra; this.total += extra;
     if (!this.pausado) { clearTimeout(this.reloj); this.#armar(); }
   }
+  /** Deja como mucho `ms` reales, sin alterar el tiempo ya consumido. */
+  recortar(ms) {
+    if (!this.activo) return;
+    const sobra = this.restante() - ms;
+    if (sobra <= 0) return;
+    this.queda = ms; this.total -= sobra;
+    if (!this.pausado) { clearTimeout(this.reloj); this.#armar(); }
+  }
   estado() {
     return { activo: this.activo, pausado: this.pausado, restante: Math.round(this.restante()), total: Math.round(this.total) };
   }

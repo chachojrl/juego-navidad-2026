@@ -34,7 +34,7 @@ test('límite de frecuencia de acciones', con({ accionesPorSegundo: 1, rafagaAcc
 }));
 test('permisos del anfitrión: los demás no mandan', con({}, async (a, nuevo) => {
   const h = nuevo(); const { codigo } = await h.crear('Ana'); const c = nuevo(); await c.unirse(codigo, 'Leo'); const d = nuevo(); await d.unirse(codigo, 'Eva');
-  for (const o of ['juego', 'opcion', 'empezar', 'pausar', 'saltar', 'mover', 'expulsar', 'cerrar', 'vestibulo', 'loquesea']) assert.equal((await c.mandar(o, { jugador: d.id, equipo: 'mayores' })).ok, false, o);
+  for (const o of ['juego', 'opcion', 'empezar', 'pausar', 'saltar', 'mover', 'expulsar', 'cerrar', 'vestibulo', 'tiempo', 'control', 'ceder', 'loquesea']) assert.equal((await c.mandar(o, { jugador: d.id, equipo: 'mayores' })).ok, false, o);
   assert.equal((await h.mandar('empezar')).ok, false);
   assert.equal((await h.mandar('mover', { jugador: c.id, equipo: 'mayores' })).ok, true); assert.equal((await h.mandar('mover', { jugador: c.id, equipo: 'x' })).ok, false);
   await hasta(() => c.estado.sala.jugadores.find((j) => j.id === c.id).equipo === 'mayores');

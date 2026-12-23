@@ -34,6 +34,7 @@ export function crearConfig(extra = {}) {
     // Reglas de sala
     msGraciaDesconexion: 6_000,        // recargar la página no te saca de la ronda
     msRelevoAnfitrion: 60_000,
+    msAvisoSalto: 5_000,        // margen al cerrar una fase con gente jugando
     msInactividad: 6 * 3600_000,
     maxSalas: 100,
     // Límites contra abusos

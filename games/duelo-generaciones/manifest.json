@@ -6,17 +6,227 @@
   "minPorEquipo": 1,
   "duracion": "35 a 45 minutos (la mitad en modo corto)",
   "equipos": [
-    { "id": "jovenes", "nombre": "Jóvenes", "icono": "cometa" },
-    { "id": "mayores", "nombre": "Mayores", "icono": "campana" }
+    {
+      "id": "jovenes",
+      "nombre": "Jóvenes",
+      "icono": "cometa"
+    },
+    {
+      "id": "mayores",
+      "nombre": "Mayores",
+      "icono": "campana"
+    }
   ],
   "opciones": [
-    { "id": "turnos", "etiqueta": "Duración", "defecto": 12, "valores": [
-      { "valor": 12, "etiqueta": "Completa, 12 turnos" }, { "valor": 6, "etiqueta": "Corta, 6 turnos" } ] },
-    { "id": "ritmo", "etiqueta": "Tiempo para pensar", "defecto": 1, "valores": [
-      { "valor": 0.7, "etiqueta": "Rápido" }, { "valor": 1, "etiqueta": "Normal" }, { "valor": 1.5, "etiqueta": "Tranquilo" } ] },
-    { "id": "linea", "etiqueta": "Línea temporal", "defecto": 4, "valores": [
-      { "valor": 4, "etiqueta": "Exigente, 4 de 5" }, { "valor": 3, "etiqueta": "Amable, 3 de 5" } ] },
-    { "id": "tutorial", "etiqueta": "Tutorial de un minuto", "defecto": true, "valores": [
-      { "valor": true, "etiqueta": "Sí" }, { "valor": false, "etiqueta": "No" } ] }
+    {
+      "id": "turnos",
+      "etiqueta": "Duración",
+      "defecto": 12,
+      "valores": [
+        {
+          "valor": 12,
+          "etiqueta": "Completa, 12 turnos"
+        },
+        {
+          "valor": 6,
+          "etiqueta": "Corta, 6 turnos"
+        }
+      ]
+    },
+    {
+      "id": "ritmo",
+      "etiqueta": "Tiempo para pensar",
+      "defecto": 1,
+      "valores": [
+        {
+          "valor": 0.7,
+          "etiqueta": "Rápido"
+        },
+        {
+          "valor": 1,
+          "etiqueta": "Normal"
+        },
+        {
+          "valor": 1.5,
+          "etiqueta": "Tranquilo"
+        }
+      ]
+    },
+    {
+      "id": "avance",
+      "etiqueta": "Paso entre pruebas",
+      "defecto": "auto",
+      "valores": [
+        {
+          "valor": "auto",
+          "etiqueta": "Automático"
+        },
+        {
+          "valor": "mano",
+          "etiqueta": "Cuando diga el anfitrión"
+        }
+      ]
+    },
+    {
+      "id": "pruebas",
+      "etiqueta": "Pruebas que pueden salir",
+      "tipo": "varias",
+      "minimo": 2,
+      "defecto": [
+        "pregunta",
+        "diccionario",
+        "linea",
+        "duelo",
+        "pistas"
+      ],
+      "valores": [
+        {
+          "valor": "pregunta",
+          "etiqueta": "Pregunta cruzada"
+        },
+        {
+          "valor": "diccionario",
+          "etiqueta": "Diccionario trampa"
+        },
+        {
+          "valor": "linea",
+          "etiqueta": "Línea temporal"
+        },
+        {
+          "valor": "duelo",
+          "etiqueta": "Duelo 1 contra 1"
+        },
+        {
+          "valor": "pistas",
+          "etiqueta": "Pista a pista"
+        }
+      ]
+    },
+    {
+      "id": "apuestas",
+      "etiqueta": "Apuestas",
+      "defecto": true,
+      "valores": [
+        {
+          "valor": true,
+          "etiqueta": "Sí"
+        },
+        {
+          "valor": false,
+          "etiqueta": "No"
+        }
+      ]
+    },
+    {
+      "id": "linea",
+      "etiqueta": "Línea temporal",
+      "defecto": 4,
+      "valores": [
+        {
+          "valor": 4,
+          "etiqueta": "Exigente, 4 de 5"
+        },
+        {
+          "valor": 3,
+          "etiqueta": "Amable, 3 de 5"
+        }
+      ]
+    },
+    {
+      "id": "tutorial",
+      "etiqueta": "Tutorial de un minuto",
+      "defecto": true,
+      "valores": [
+        {
+          "valor": true,
+          "etiqueta": "Sí"
+        },
+        {
+          "valor": false,
+          "etiqueta": "No"
+        }
+      ]
+    }
+  ],
+  "ayuda": {
+    "objetivo": "Acabar la partida con más puntos que el otro equipo. Se ganan conquistando casillas del pueblo y contestando bien la ronda final.",
+    "resumen": [
+      "Por turnos, un equipo vota qué casilla ataca. Tiene que estar pegada a las suyas.",
+      "Para quedársela debe superar una prueba. Si falla, el rival puede robársela.",
+      "Una casilla da 100, 200 o 300 puntos. Cuanto más difícil, más da.",
+      "Al final hay cinco preguntas para todos y se cuenta el pueblo. Gana quien tenga más puntos."
+    ],
+    "secciones": [
+      {
+        "titulo": "Vuestro turno",
+        "puntos": [
+          "Votad una casilla que toque vuestro territorio. Gana la más votada.",
+          "Si la casilla es del rival, la prueba sube un nivel de dificultad (y de puntos).",
+          "Antes de algunas pruebas podéis apostar hasta 200 puntos: si la superáis los ganáis; si no, los perdéis."
+        ]
+      },
+      {
+        "titulo": "Las cinco pruebas",
+        "puntos": [
+          "Pregunta cruzada: cada uno responde en su móvil sobre la otra generación. Vale con que acierte la mitad del equipo.",
+          "Diccionario trampa: los rivales inventan definiciones falsas de una palabra. Encontrad la verdadera.",
+          "Línea temporal: ordenad cinco hechos del más antiguo al más reciente.",
+          "Duelo 1 contra 1: una persona por equipo, al mejor de tres preguntas. El resto predice quién gana.",
+          "Pista a pista: adivinad de qué se trata. Cuantas menos pistas hagan falta, más puntos."
+        ]
+      },
+      {
+        "titulo": "Si falláis",
+        "puntos": [
+          "En las tres primeras pruebas, el rival tiene un intento de robo: si acierta, se queda la casilla y la mitad de los puntos.",
+          "En el Duelo y en Pista a pista compiten los dos equipos y no hay robo."
+        ]
+      },
+      {
+        "titulo": "Comodines",
+        "puntos": [
+          "Cada equipo tiene tres, de un solo uso. Se activan cuando los vota más de la mitad del equipo.",
+          "50/50 quita la mitad de las opciones falsas.",
+          "Tiempo extra suma 15 segundos.",
+          "Escudo protege una casilla durante dos turnos rivales.",
+          "Si vais perdiendo por más de 500 puntos, recibís otro, una sola vez."
+        ]
+      },
+      {
+        "titulo": "El final",
+        "puntos": [
+          "Última campanada: cinco preguntas para todos. En cada una se reparten 200 puntos según el porcentaje de acierto de cada equipo.",
+          "Recuento: 150 puntos por fila o columna completa y 50 por casilla de vuestra mayor zona unida.",
+          "Si hay empate, muerte súbita."
+        ]
+      }
+    ]
+  },
+  "controles": [
+    {
+      "id": "cambiar",
+      "etiqueta": "Cambiar la pregunta",
+      "ayuda": "Sale otra y se empieza de cero"
+    },
+    {
+      "id": "calma",
+      "etiqueta": "Ir más despacio",
+      "ayuda": "Más tiempo en las próximas fases"
+    },
+    {
+      "id": "prisa",
+      "etiqueta": "Ir más rápido",
+      "ayuda": "Menos tiempo en las próximas fases"
+    },
+    {
+      "id": "alargar",
+      "etiqueta": "Añadir 2 turnos",
+      "ayuda": "Uno para cada equipo"
+    },
+    {
+      "id": "acortar",
+      "etiqueta": "Ir hacia el final",
+      "ayuda": "Los dos equipos acaban con los mismos turnos"
+    }
   ]
 }
