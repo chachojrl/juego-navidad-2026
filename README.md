@@ -158,7 +158,7 @@ Con más de 12 personas, elige 20 o 30 respuestas para que salga más gente. Las
 ## Cómo se juega a Código Nochebuena
 
 - Hay 25 palabras a la vista: 9 del equipo que empieza, 8 del otro, 7 de nadie y una de **carbón**. Solo los capitanes ven en su móvil de quién es cada una.
-- El capitán escribe una pista: **una sola palabra y un número** («mar, 3»). No vale una palabra del tablero ni una muy parecida.
+- El capitán escribe una pista: **una sola palabra y un número** («mar, 3»). No vale una palabra del tablero ni una muy parecida. Piensa sin reloj: el tiempo para adivinar empieza cuando la da.
 - Su equipo toca una palabra y pulsa **Votar**. Se destapa cuando la vota más de la mitad. Pueden destapar una más que el número, o **Plantarse**.
 - Si la palabra es suya, siguen. Si es de nadie o del rival, se acaba el turno. Si es el carbón, pierden el tablero.
 - Gana quien destapa antes todas las suyas. Se puede jugar un tablero o al mejor de tres, con capitanes distintos.

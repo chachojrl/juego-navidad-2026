@@ -118,7 +118,7 @@ function hojaAyuda() {
 }
 /** Pantallas sin reloj: el anfitrión marca el paso. */
 function continuar() {
-  const s = estado.sala; if (s.estado !== 'jugando' || s.pausa || s.tiempo.activo) return null;
+  const s = estado.sala; if (s.estado !== 'jugando' || s.pausa || s.tiempo.activo || estado.juego.sinReloj) return null; // sinReloj: se espera a un jugador, no al anfitrión
   return mando() ? h('div', { class: 'continuar', 'data-k': 'continuar' }, h('button', { class: 'boton grande', type: 'button', onclick: () => orden('saltar') }, 'Continuar')) : h('p', { class: 'continuar nota', 'data-k': 'continuar', role: 'status' }, 'Seguimos cuando lo diga el anfitrión.');
 }
 function hoja() {

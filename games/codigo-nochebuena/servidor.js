@@ -46,7 +46,7 @@ export class Codigo {
   onTimeout() {
     const S = this.S;
     if (S.fase === 'capitanes') this.#repartir();
-    else if (S.fase === 'pista') this.#pasarTurno({ tipo: 'tiempo', equipo: S.equipo });
+    else if (S.fase === 'pista') this.#pasarTurno({ tipo: 'salto', equipo: S.equipo }); // sin reloj: solo si el anfitrión salta
     else if (S.fase === 'adivinar') this.#pasarTurno({ tipo: 'tiempo', equipo: S.equipo });
     else if (S.fase === 'finTablero') { if (this.#ultimoTablero()) this.#acabar(); else this.#nuevoTablero(); }
   }
@@ -70,10 +70,10 @@ export class Codigo {
   onHostAction(id) {
     const S = this.S;
     switch (id) {
-      case 'anular': S.pistas.pop(); S.pista = null; S.votos = {}; S.ultima = null; S.fase = 'pista'; S.nFase++; S.n++; this.ctx.iniciarTiempo(S.segundos * 1000); this.ctx.cambio(); return { ok: true, aviso: 'El anfitrión anula la pista. El capitán tiene que dar otra.' };
+      case 'anular': S.pistas.pop(); S.pista = null; S.votos = {}; S.ultima = null; S.fase = 'pista'; S.nFase++; S.n++; this.ctx.pararTiempo(); this.ctx.cambio(); return { ok: true, aviso: 'El anfitrión anula la pista. El capitán tiene que dar otra.' };
       case 'relevo': this.#nombrar(S.equipo); S.votos = {}; this.ctx.cambio(); return { ok: true, aviso: `Ahora el capitán de ${NOMBRES[S.equipo]} es ${this.#nombre(S.capitan[S.equipo])}.` };
-      case 'calma': S.segundos += 30; this.ctx.cambio(); return { ok: true, aviso: `Las próximas fases durarán ${S.segundos} segundos.` };
-      case 'prisa': S.segundos -= 30; this.ctx.cambio(); return { ok: true, aviso: `Las próximas fases durarán ${S.segundos} segundos.` };
+      case 'calma': S.segundos += 30; this.ctx.cambio(); return { ok: true, aviso: `Desde la próxima pista habrá ${S.segundos} segundos para adivinar.` };
+      case 'prisa': S.segundos -= 30; this.ctx.cambio(); return { ok: true, aviso: `Desde la próxima pista habrá ${S.segundos} segundos para adivinar.` };
       default: return { error: 'Ese control no existe.' };
     }
   }
@@ -118,7 +118,8 @@ export class Codigo {
   #ir(fase) {
     const S = this.S; if (!TRANSICIONES[S.fase].includes(fase)) throw new Error(`Transición no permitida: ${S.fase} -> ${fase}`);
     S.fase = fase; S.nFase++; S.n++; S.votos = {};
-    if (fase === 'podio') this.ctx.pararTiempo(); else this.ctx.iniciarTiempo(({ capitanes: 40, finTablero: 25 }[fase] || S.segundos) * 1000);
+    if (fase === 'podio' || fase === 'pista') this.ctx.pararTiempo(); // el capitán piensa sin prisa; el reloj arranca con la pista
+    else this.ctx.iniciarTiempo(({ capitanes: 40, finTablero: 25 }[fase] || S.segundos) * 1000);
     this.ctx.cambio();
   }
   #nuevoTablero() {
@@ -189,6 +190,7 @@ export class Codigo {
   #relato() {
     const u = this.S.ultima; if (!u) return null; const e = NOMBRES[u.equipo];
     if (u.tipo === 'tiempo') return `A ${e} se le ha acabado el tiempo.`;
+    if (u.tipo === 'salto') return `El anfitrión salta el turno de ${e}.`;
     if (u.tipo === 'plantarse') return `${e} se planta.`;
     if (u.tipo === 'nadie') return `«${u.texto}» no era de nadie.`;
     if (u.tipo === 'carbon') return `«${u.texto}» era el carbón.`;
@@ -208,7 +210,7 @@ export class Codigo {
   getPublicState() {
     const S = this.S; const todo = ['finTablero', 'podio'].includes(S.fase); const votos = S.fase === 'adivinar' ? this.#adivinan(S.equipo).map((p) => S.votos[p.id]) : [];
     return {
-      fase: S.fase, nFase: S.nFase, n: S.n, instruccion: this.#instruccion(null), relato: this.#relato(), tablero: S.tablero, maxTableros: S.maxTableros, equipo: ['pista', 'adivinar'].includes(S.fase) ? S.equipo : null,
+      fase: S.fase, nFase: S.nFase, n: S.n, sinReloj: S.fase === 'pista', instruccion: this.#instruccion(null), relato: this.#relato(), tablero: S.tablero, maxTableros: S.maxTableros, equipo: ['pista', 'adivinar'].includes(S.fase) ? S.equipo : null,
       casillas: S.casillas.map((c, i) => ({ texto: c.texto, vista: c.vista, tipo: c.vista || todo ? c.tipo : null, votos: votos.filter((v) => v === i).length })),
       faltan: S.casillas.length ? { estrellas: this.#faltan('estrellas'), abetos: this.#faltan('abetos') } : null, ganados: S.ganados,
       capitanes: Object.fromEntries(EQUIPOS.map((e) => [e, S.capitan[e] ? this.#nombre(S.capitan[e]) : null])),

@@ -39,7 +39,7 @@ export class Cliente {
 const uno = (l) => l[Math.floor(Math.random() * l.length)];
 /** Bot que juega como una persona: vota, responde, inventa, ordena y a veces usa comodines. */
 export function automatizar(c, { retraso = 25 } = {}) {
-  let ultima = null; c.errores = [];
+  let ultima = null, cortes = 0; c.errores = [];
   // En «El saco de palabras» quien explica va cantando aciertos hasta que se le acaba el turno.
   const explicar = async (clave) => {
     for (;;) {
@@ -51,6 +51,7 @@ export function automatizar(c, { retraso = 25 } = {}) {
     }
   };
   const actuar = async (e) => {
+    if (cortes !== (c.cortes || 0)) { cortes = c.cortes; ultima = null; } // tras volver, repite lo que quedó a medias
     const p = e.juego, y = e.yo?.juego;
     if (!p || !y?.puede || y.hecho || e.sala.pausa) return;
     const clave = p.casillas ? `${p.nFase}:${p.n}` : `${p.fase}:${p.nFase}`; if (ultima === clave) return;

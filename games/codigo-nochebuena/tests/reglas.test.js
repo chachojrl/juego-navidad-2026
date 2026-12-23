@@ -47,7 +47,7 @@ test('se destapa por mayoría; el voto se puede cambiar; el capitán y el rival 
 });
 test('acertar sigue hasta número más uno; fallar o plantarse pasa el turno', () => {
   const m = montar(); const e = m.S().equipo; m.pista('Zepelín', 1); m.todos(m.de(e)); assert.equal(m.S().fase, 'adivinar'); m.todos(m.de(e)); assert.equal(m.S().fase, 'pista'); assert.notEqual(m.S().equipo, e);
-  m.pista(); m.todos(m.de('nadie')); assert.equal(m.S().equipo, e); assert.match(m.j.getPublicState().relato, /de nadie/); m.pista(); const antes = m.S().palabras[m.rival()]; const r = m.rival(); m.todos(m.de(r)); assert.equal(m.S().palabras[r], antes + 1); assert.equal(m.S().equipo, r); m.pista(); m.todos('plantarse'); assert.equal(m.S().equipo, e); m.j.onTimeout(); assert.equal(m.S().equipo, r); assert.match(m.j.getPublicState().relato, /tiempo/);
+  m.pista(); m.todos(m.de('nadie')); assert.equal(m.S().equipo, e); assert.match(m.j.getPublicState().relato, /de nadie/); m.pista(); const antes = m.S().palabras[m.rival()]; const r = m.rival(); m.todos(m.de(r)); assert.equal(m.S().palabras[r], antes + 1); assert.equal(m.S().equipo, r); m.pista(); m.todos('plantarse'); assert.equal(m.S().equipo, e); m.pista(); m.j.onTimeout(); assert.equal(m.S().equipo, r); assert.match(m.j.getPublicState().relato, /tiempo/);
 });
 test('el carbón regala el tablero al rival', () => { const m = montar(); const r = m.rival(); m.pista(); m.todos(m.de('carbon')); assert.equal(m.S().fase, 'finTablero'); assert.deepEqual(m.S().fin, { gana: r, motivo: 'carbon' }); assert.ok(m.j.getPublicState().casillas.every((c) => c.tipo)); m.j.onTimeout(); assert.equal(m.S().ganador, r); assert.equal(m.terminado, 1); assert.ok(m.j.getResults().jugadores.every((j) => j.gana === (m.gente.find((p) => p.id === j.id).equipo === r))); });
 test('gana quien destapa las suyas, aunque la última la destape el rival', () => {
@@ -69,4 +69,8 @@ test('controles del anfitrión', () => {
   const c = m.cap(); const r = m.j.onHostAction('relevo'); assert.notEqual(m.cap(), c); assert.match(r.aviso, /capitán/); m.j.onHostAction('prisa'); assert.equal(m.S().segundos, 90); m.j.onHostAction('calma'); assert.equal(m.S().segundos, 120); assert.ok(m.j.hasPending()); assert.ok(m.j.onHostAction('x').error);
 });
 test('no repite palabras entre partidas', () => { const historial = {}; const v = new Set(); for (let i = 0; i < 20; i++) for (const c of montar({ historial, azar: semilla(i + 1) }).S().casillas) { assert.ok(!v.has(c.texto)); v.add(c.texto); } });
+test('el reloj solo corre desde que se da la pista', () => {
+  const m = montar(); assert.equal(m.tiempo, null); assert.equal(m.j.getPublicState().sinReloj, true); m.pista(); assert.equal(m.tiempo, 120000); assert.equal(m.j.getPublicState().sinReloj, false);
+  m.j.onHostAction('anular'); assert.equal(m.tiempo, null); m.pista(); m.todos('plantarse'); assert.equal(m.S().fase, 'pista'); assert.equal(m.tiempo, null); m.j.onTimeout(); assert.match(m.j.getPublicState().relato, /salta/);
+});
 test('guardar y recuperar', () => { const m = montar(); m.pista(); const d = JSON.parse(JSON.stringify(m.j.serialize())); const x = montar(); x.j.restore(d); assert.deepEqual(x.j.getPublicState(), m.j.getPublicState()); x.todos(x.de(x.S().equipo)); assert.throws(() => x.j.restore({ fase: 'y' })); });

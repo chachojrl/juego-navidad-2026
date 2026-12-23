@@ -15,7 +15,7 @@
     "resumen": ["Hay 25 palabras a la vista. Solo los dos capitanes saben de quién es cada una.", "El capitán escribe una pista: una sola palabra y un número. «Mar, 3» quiere decir que tres de vuestras palabras tienen que ver con el mar.", "Su equipo lo habla y vota qué palabra destapar.", "Si aciertan, siguen. Si fallan, le toca al otro equipo."],
     "secciones": [
       { "titulo": "Qué hay en el tablero", "puntos": ["El equipo que empieza tiene 9 palabras y el otro, 8.", "Hay 7 palabras de nadie: si destapáis una, se acaba el turno.", "Hay una de carbón: quien la destapa pierde el tablero en el acto."] },
-      { "titulo": "Si eres capitán", "puntos": ["Tu pista tiene que ser una sola palabra y no puede estar en el tablero.", "Pon cara de póquer: no digas nada más ni hagas gestos.", "No dejes que nadie vea tu móvil."] },
+      { "titulo": "Si eres capitán", "puntos": ["Piensa sin prisa: el reloj empieza cuando das la pista.", "Tu pista tiene que ser una sola palabra y no puede estar en el tablero.", "Pon cara de póquer: no digas nada más ni hagas gestos.", "No dejes que nadie vea tu móvil."] },
       { "titulo": "Si adivinas", "puntos": ["Toca una palabra y pulsa «Votar». Se destapa cuando la vota más de la mitad del equipo.", "Podéis destapar una más que el número de la pista, por si quedó alguna de antes.", "Si no lo veis claro, votad «Plantarse»."] },
       { "titulo": "Final", "puntos": ["Gana el tablero quien destapa todas las suyas o si el rival destapa el carbón.", "Podéis jugar un tablero o al mejor de tres. En cada uno se cambia de capitán."] }
     ]
@@ -23,11 +23,11 @@
   "controles": [
     { "id": "anular", "etiqueta": "Anular la pista", "ayuda": "El capitán tendrá que dar otra" },
     { "id": "relevo", "etiqueta": "Cambiar de capitán", "ayuda": "En el equipo que está jugando" },
-    { "id": "calma", "etiqueta": "Más tiempo", "ayuda": "30 segundos más en cada fase" },
-    { "id": "prisa", "etiqueta": "Menos tiempo", "ayuda": "30 segundos menos en cada fase" }
+    { "id": "calma", "etiqueta": "Más tiempo", "ayuda": "30 segundos más para adivinar" },
+    { "id": "prisa", "etiqueta": "Menos tiempo", "ayuda": "30 segundos menos para adivinar" }
   ],
   "opciones": [
     { "id": "tableros", "etiqueta": "Cuántos tableros", "defecto": 1, "valores": [ { "valor": 1, "etiqueta": "Uno" }, { "valor": 3, "etiqueta": "Al mejor de tres" } ] },
-    { "id": "segundos", "etiqueta": "Tiempo para pensar", "defecto": 120, "valores": [ { "valor": 60, "etiqueta": "1 minuto" }, { "valor": 120, "etiqueta": "2 minutos" }, { "valor": 180, "etiqueta": "3 minutos" } ] }
+    { "id": "segundos", "etiqueta": "Tiempo para adivinar", "defecto": 120, "valores": [ { "valor": 60, "etiqueta": "1 minuto" }, { "valor": 120, "etiqueta": "2 minutos" }, { "valor": 180, "etiqueta": "3 minutos" } ] }
   ]
 }
