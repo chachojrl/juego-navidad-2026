@@ -134,7 +134,8 @@ Todo está en `games/duelo-generaciones/contenido/`, en JSON que se edita con el
 
 ## Cómo se juega a El saco de palabras
 
-- Dos equipos mezclados, Estrellas y Abetos. Por turnos, una persona ve palabras en su móvil y su equipo las adivina **en voz alta** antes de que acabe el tiempo.
+- Dos equipos mezclados, Estrellas y Abetos. Por turnos, una persona ve palabras en su móvil y su equipo las adivina **en voz alta** antes de que acabe el tiempo. El reloj empieza cuando esa persona pulsa **Estoy listo**.
+- Entre turnos y entre rondas el juego espera a que el anfitrión pulse el botón para seguir.
 - Hay tres rondas: con frases, con **una sola palabra** y con **mímica**. Cada ronda acaba al vaciar el saco.
 - Cada ronda trae palabras nuevas. En los ajustes se puede elegir «Las mismas en las tres»: la mímica es más fácil, porque ya las conocéis.
 - Quien explica pulsa **¡Acertada!**, **Pasar** o **Deshacer**. Cada acierto es un punto para el equipo.
@@ -148,7 +149,7 @@ Las palabras están en `games/saco-de-palabras/contenido/palabras.json`. Tampoco
 
 - Cada persona contesta en secreto entre una y cinco preguntas. Si una no le gusta, pulsa **Cambiar pregunta**.
 - Sale una respuesta sin nombre y cada uno vota de quién es, entre seis personas como mucho. Se puede hablar con el equipo. El autor no vota y disimula.
-- Al descubrirse, el autor cuenta la historia y el anfitrión pulsa **Continuar**. En los ajustes se puede poner un reloj de 20 o 40 segundos.
+- Al descubrirse, el autor cuenta la historia y el anfitrión pulsa **Siguiente respuesta**. En los ajustes se puede poner un reloj de 20 o 40 segundos.
 - Cada equipo gana hasta 100 puntos según qué parte acierte. Si nadie del equipo rival descubre al autor, su equipo suma 50.
 - En el ranking de la noche, cada persona suma 50 puntos por acierto y 150 si gana su equipo.
 - El anfitrión puede quitar una respuesta que no venga a cuento: no se dice de quién era.

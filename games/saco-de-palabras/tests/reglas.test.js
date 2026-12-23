@@ -102,6 +102,12 @@ test('no se repiten palabras entre partidas ni entre salas hasta agotarlas', () 
   for (let i = 0; i < veces; i++) for (const c of montar({ opciones: { cartas: 42 }, historial, azar: semilla(i + 1) }).S().cartas) { assert.ok(!vistas.has(c.texto), c.texto); vistas.add(c.texto); }
   const h = {}; heredar({ usadas: ['a', 'b'] }, h); assert.deepEqual(h.vistas, ['a', 'b']); assert.equal(montar({ opciones: { cartas: 42 }, historial }).S().cartas.length, 42);
 });
+test('entre turnos no hay reloj: el anfitrión da paso y quien explica dice cuándo está listo', () => {
+  const m = montar({ n: 6 }); const ver = () => m.j.getPublicState(); assert.equal(m.S().fase, 'ronda'); assert.equal(m.tiempo, null); assert.equal(ver().continuar, 'Empezar la ronda');
+  m.j.onTimeout(); assert.equal(m.S().fase, 'preparar'); assert.equal(m.tiempo, null); assert.equal(ver().sinReloj, true); assert.equal(ver().continuar, null); m.j.onHostAction('relevo'); assert.equal(m.tiempo, null);
+  assert.ok(m.j.onAction(m.actor(), 'listo', {}).ok); assert.equal(m.tiempo, 45000); m.j.onTimeout(); assert.equal(m.S().fase, 'finTurno'); assert.equal(m.tiempo, null); assert.match(ver().continuar, /^Pasar el turno a /);
+  vaciar(m); assert.equal(m.S().ronda, 1); m.j.onHostAction('acortar'); while (m.S().fase !== 'finTurno' || !ver().finDeRonda) { if (m.S().fase === 'turno') m.tocar('acertada'); else m.j.onTimeout(); } assert.equal(ver().continuar, 'Ver el resultado');
+});
 test('controles del anfitrión', () => {
   const m = montar({ n: 6 }); while (m.S().fase !== 'preparar') m.j.onTimeout(); const a = m.actor(); assert.ok(m.j.getHostControls().includes('relevo')); m.j.onHostAction('relevo'); assert.notEqual(m.actor(), a);
   m.j.onHostAction('calma'); assert.equal(m.S().segundos, 60); m.j.onHostAction('prisa'); m.j.onHostAction('prisa'); assert.equal(m.S().segundos, 30); assert.ok(!m.j.getHostControls().includes('prisa'));

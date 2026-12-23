@@ -194,7 +194,7 @@ export class QuienLoDijo {
   getPublicState() {
     const S = this.S, c = S.carta, r = S.resultado; const listos = S.fase === 'secretos' ? this.#activos() : S.fase === 'votar' ? this.#votantes() : null;
     return {
-      fase: S.fase, nFase: S.nFase, instruccion: this.#instruccion(null), n: S.n, total: S.total, puntos: S.puntos,
+      fase: S.fase, nFase: S.nFase, continuar: S.fase !== 'revelar' ? null : S.n < S.total ? 'Siguiente respuesta' : 'Ver el resultado', instruccion: this.#instruccion(null), n: S.n, total: S.total, puntos: S.puntos,
       progreso: listos && { hechos: listos.filter((p) => (S.fase === 'votar' ? S.votos[p.id] : S.hojas[p.id]?.every((x) => x.texto))).length, total: listos.length },
       carta: c && { pregunta: this.#texto(c.pregunta), texto: c.texto, opciones: c.opciones.map((id) => ({ id, nombre: this.#nombre(id) })) },
       resultado: r && { autor: { id: c.autor, nombre: this.#nombre(c.autor), equipo: this.ctx.jugador(c.autor)?.equipo || null }, puntos: r.puntos, bono: r.bono, aciertan: r.aciertan.map((id) => this.#nombre(id)), recuento: c.opciones.map((id) => Object.values(S.votos).filter((v) => v === id).length) },

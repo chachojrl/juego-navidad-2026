@@ -8,7 +8,6 @@ export const RONDAS = [
   { nombre: 'Una sola palabra', regla: 'Solo puedes decir una palabra por tarjeta.' },
   { nombre: 'Mímica', regla: 'Solo gestos: sin hablar ni hacer ruidos.' },
 ];
-const SEGUNDOS = { ronda: 20, preparar: 40, finTurno: 10 };
 const MAX_TURNOS_RONDA = 16; // si el saco no se vacía, la ronda acaba igualmente
 const LARGO = 32;
 const MIMABLES = ['acciones', 'animales', 'oficios', 'casa', 'deportes', 'personajes', 'navidad']; // lo que mejor se hace con gestos
@@ -105,7 +104,7 @@ export class Saco {
         if (!S.saco.length) this.#cerrarTurno(); else this.ctx.cambio();
         return { ok: true, aviso: 'El anfitrión quita una palabra del saco.' };
       }
-      case 'relevo': this.#elegirActor(S.actor); this.ctx.iniciarTiempo(SEGUNDOS.preparar * 1000); this.ctx.cambio(); return { ok: true, aviso: `Ahora explica ${this.#nombre(S.actor)}.` };
+      case 'relevo': this.#elegirActor(S.actor); this.ctx.cambio(); return { ok: true, aviso: `Ahora explica ${this.#nombre(S.actor)}.` };
       case 'calma': S.segundos += 15; this.ctx.cambio(); return { ok: true, aviso: `Los próximos turnos durarán ${S.segundos} segundos.` };
       case 'prisa': S.segundos -= 15; this.ctx.cambio(); return { ok: true, aviso: `Los próximos turnos durarán ${S.segundos} segundos.` };
       case 'acortar': S.totalRondas = S.ronda + 1; this.ctx.cambio(); return { ok: true, aviso: 'Esta será la última ronda.' };
@@ -165,7 +164,8 @@ export class Saco {
   #ir(fase) {
     const S = this.S; if (!TRANSICIONES[S.fase].includes(fase)) throw new Error(`Transición no permitida: ${S.fase} -> ${fase}`);
     S.fase = fase; S.nFase++;
-    if (fase === 'podio') this.ctx.pararTiempo(); else this.ctx.iniciarTiempo((fase === 'turno' ? S.segundos : fase === 'escribir' ? 40 + 20 * S.porPersona : SEGUNDOS[fase]) * 1000);
+    // Solo hay reloj al escribir y al explicar. Entre turnos se espera al anfitrión y, en «preparar», a que quien explica esté listo.
+    const s = { escribir: 40 + 20 * S.porPersona, turno: S.segundos }[fase]; if (s) this.ctx.iniciarTiempo(s * 1000); else this.ctx.pararTiempo();
     this.ctx.cambio();
   }
   /** Alguien ya no puede seguir con lo que hacía: se ha ido o ha cambiado de equipo. */
@@ -173,7 +173,7 @@ export class Saco {
     const S = this.S;
     if (S.fase === 'escribir') this.#comprobarEscritura();
     if (id === S.actor && this.ctx.jugador(id)?.equipo === S.equipo && this.ctx.jugador(id).conectado) { this.ctx.cambio(); return; }
-    if (S.fase === 'preparar' && id === S.actor) { this.#elegirActor(id); this.ctx.iniciarTiempo(SEGUNDOS.preparar * 1000); }
+    if (S.fase === 'preparar' && id === S.actor) this.#elegirActor(id);
     else if (S.fase === 'turno' && id === S.actor) this.#cerrarTurno();
     else if (S.fase === 'turno') this.#comprobarFalta();
     this.ctx.cambio();
@@ -272,10 +272,15 @@ export class Saco {
       default: return '';
     }
   }
+  /** Texto del botón con el que el anfitrión da paso. */
+  #continuar() {
+    const S = this.S; if (S.fase === 'ronda') return 'Empezar la ronda'; if (S.fase !== 'finTurno') return null;
+    return !this.finDeRonda ? `Pasar el turno a ${NOMBRES[rival(S.equipo)]}` : S.ronda + 1 >= S.totalRondas ? 'Ver el resultado' : 'Siguiente ronda';
+  }
   getPublicState() {
     const S = this.S, t = S.turno; const activos = S.fase === 'escribir' ? this.#activos() : [];
     return {
-      fase: S.fase, nFase: S.nFase, instruccion: this.#instruccion(null), ronda: S.ronda, totalRondas: S.totalRondas, regla: RONDAS[S.ronda], reglas: RONDAS,
+      fase: S.fase, nFase: S.nFase, sinReloj: S.fase === 'preparar', continuar: this.#continuar(), instruccion: this.#instruccion(null), ronda: S.ronda, totalRondas: S.totalRondas, regla: RONDAS[S.ronda], reglas: RONDAS,
       equipo: ['preparar', 'turno', 'finTurno'].includes(S.fase) ? S.equipo : null, actor: ['preparar', 'turno', 'finTurno'].includes(S.fase) ? { id: S.actor, nombre: this.#nombre(S.actor) } : null,
       puntos: S.fase === 'turno' ? { ...S.puntos, [S.equipo]: S.puntos[S.equipo] + t.aciertos.length } : S.puntos, porRonda: S.porRonda, segundos: S.segundos,
       quedan: S.saco.length, total: this.#deRonda().length, distintas: !!S.distintas, progreso: activos.length ? { hechos: activos.filter((p) => S.escritas[p.id]).length, total: activos.length } : null,
