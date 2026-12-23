@@ -838,5 +838,845 @@
       "Rafael Alberti"
     ],
     "explicacion": "Aleixandre lo había ganado en 1977."
+  },
+  {
+    "id": "p-m61",
+    "generacion": "mayores",
+    "categoria": "musica",
+    "dificultad": 1,
+    "pregunta": "¿Quién cantaba «Como una ola»?",
+    "correcta": "Rocío Jurado",
+    "incorrectas": [
+      "Isabel Pantoja",
+      "Lola Flores",
+      "Paloma San Basilio"
+    ],
+    "explicacion": "La publicó en 1981 y la escribieron Manuel Alejandro y Ana Magdalena."
+  },
+  {
+    "id": "p-m62",
+    "generacion": "mayores",
+    "categoria": "musica",
+    "dificultad": 1,
+    "pregunta": "¿Qué grupo británico publicó «Bohemian Rhapsody» en 1975?",
+    "correcta": "Queen",
+    "incorrectas": [
+      "The Rolling Stones",
+      "Pink Floyd",
+      "The Police"
+    ],
+    "explicacion": "Cantaba Freddie Mercury y la canción dura casi seis minutos."
+  },
+  {
+    "id": "p-m63",
+    "generacion": "mayores",
+    "categoria": "musica",
+    "dificultad": 1,
+    "pregunta": "¿Qué cantante publicó el disco «Thriller» en 1982?",
+    "correcta": "Michael Jackson",
+    "incorrectas": [
+      "Prince",
+      "Stevie Wonder",
+      "Lionel Richie"
+    ],
+    "explicacion": "Es uno de los discos más vendidos de la historia."
+  },
+  {
+    "id": "p-m64",
+    "generacion": "mayores",
+    "categoria": "musica",
+    "dificultad": 1,
+    "pregunta": "¿Qué dúo grabó «Resistiré» en 1988?",
+    "correcta": "Dúo Dinámico",
+    "incorrectas": [
+      "Los Pecos",
+      "Azúcar Moreno",
+      "Amistades Peligrosas"
+    ],
+    "explicacion": "Volvió a sonar en los balcones durante el confinamiento de 2020."
+  },
+  {
+    "id": "p-m65",
+    "generacion": "mayores",
+    "categoria": "musica",
+    "dificultad": 2,
+    "pregunta": "¿Qué grupo infantil de los 80 vestía con los colores de las fichas de un juego de mesa?",
+    "correcta": "Parchís",
+    "incorrectas": [
+      "Enrique y Ana",
+      "Regaliz",
+      "Los payasos de la tele"
+    ],
+    "explicacion": "Eran Tino, Gemma, Yolanda, David y Óscar, luego sustituido por Frank."
+  },
+  {
+    "id": "p-m66",
+    "generacion": "mayores",
+    "categoria": "musica",
+    "dificultad": 2,
+    "pregunta": "¿Quiénes hicieron bailar a medio mundo con «Bamboléo»?",
+    "correcta": "Gipsy Kings",
+    "incorrectas": [
+      "Los Chunguitos",
+      "Ketama",
+      "Los Chichos"
+    ],
+    "explicacion": "Es un grupo de familias gitanas del sur de Francia."
+  },
+  {
+    "id": "p-m67",
+    "generacion": "mayores",
+    "categoria": "musica",
+    "dificultad": 2,
+    "pregunta": "¿Quién publicó «Corazón partío» en 1997?",
+    "correcta": "Alejandro Sanz",
+    "incorrectas": [
+      "Antonio Flores",
+      "Rosario",
+      "Manolo Tena"
+    ],
+    "explicacion": "Está en «Más», uno de los discos más vendidos en España."
+  },
+  {
+    "id": "p-m68",
+    "generacion": "mayores",
+    "categoria": "musica",
+    "dificultad": 2,
+    "pregunta": "¿Qué grupo donostiarra cantaba «Cien gaviotas»?",
+    "correcta": "Duncan Dhu",
+    "incorrectas": [
+      "La Oreja de Van Gogh",
+      "Danza Invisible",
+      "Los Secretos"
+    ],
+    "explicacion": "Lo formaban Mikel Erentxun, Diego Vasallo y Juan Ramón Viles."
+  },
+  {
+    "id": "p-m69",
+    "generacion": "mayores",
+    "categoria": "musica",
+    "dificultad": 3,
+    "pregunta": "¿Qué dúo fue a Eurovisión 1990 con «Bandido»?",
+    "correcta": "Azúcar Moreno",
+    "incorrectas": [
+      "Baccara",
+      "Las Grecas",
+      "Ella Baila Sola"
+    ],
+    "explicacion": "Tuvieron que empezar dos veces por un fallo con la música grabada."
+  },
+  {
+    "id": "p-m70",
+    "generacion": "mayores",
+    "categoria": "musica",
+    "dificultad": 3,
+    "pregunta": "¿Quién quedó segunda en Eurovisión 1979 con «Su canción»?",
+    "correcta": "Betty Missiego",
+    "incorrectas": [
+      "Massiel",
+      "Micky",
+      "Remedios Amaya"
+    ],
+    "explicacion": "Actuó con un coro de niños que dio las gracias en varios idiomas."
+  },
+  {
+    "id": "p-m71",
+    "generacion": "mayores",
+    "categoria": "musica",
+    "dificultad": 3,
+    "pregunta": "¿Qué grupo cantaba «Lobo-hombre en París»?",
+    "correcta": "La Unión",
+    "incorrectas": [
+      "Golpes Bajos",
+      "El Último de la Fila",
+      "Gabinete Caligari"
+    ],
+    "explicacion": "Salió en 1984 y se inspira en un cuento de Boris Vian."
+  },
+  {
+    "id": "p-m72",
+    "generacion": "mayores",
+    "categoria": "musica",
+    "dificultad": 3,
+    "pregunta": "¿Quién publicó el disco «19 días y 500 noches» en 1999?",
+    "correcta": "Joaquín Sabina",
+    "incorrectas": [
+      "Luis Eduardo Aute",
+      "Javier Krahe",
+      "Quique González"
+    ],
+    "explicacion": "Lo produjo Alejo Stivel, de Tequila."
+  },
+  {
+    "id": "p-m73",
+    "generacion": "mayores",
+    "categoria": "pantalla",
+    "dificultad": 1,
+    "pregunta": "¿Quién presentaba «El hombre y la Tierra»?",
+    "correcta": "Félix Rodríguez de la Fuente",
+    "incorrectas": [
+      "Jacques Cousteau",
+      "Miguel de la Quadra-Salcedo",
+      "Luis Miguel Domínguez"
+    ],
+    "explicacion": "Se emitió en los años 70 y los lobos fueron sus grandes protagonistas."
+  },
+  {
+    "id": "p-m74",
+    "generacion": "mayores",
+    "categoria": "pantalla",
+    "dificultad": 1,
+    "pregunta": "¿Qué niño viajaba con el mono Amedio en busca de su madre?",
+    "correcta": "Marco",
+    "incorrectas": [
+      "Pedro",
+      "Vickie",
+      "Oliver"
+    ],
+    "explicacion": "Salía «de los Apeninos a los Andes»."
+  },
+  {
+    "id": "p-m75",
+    "generacion": "mayores",
+    "categoria": "pantalla",
+    "dificultad": 1,
+    "pregunta": "¿Qué presentador gritaba «¡A jugar!» en «El precio justo»?",
+    "correcta": "Joaquín Prat",
+    "incorrectas": [
+      "Constantino Romero",
+      "Jordi Hurtado",
+      "José María Íñigo"
+    ],
+    "explicacion": "El concurso llegó a TVE en 1988."
+  },
+  {
+    "id": "p-m76",
+    "generacion": "mayores",
+    "categoria": "pantalla",
+    "dificultad": 1,
+    "pregunta": "¿Qué actor era Nacho Martín, el protagonista de «Médico de familia»?",
+    "correcta": "Emilio Aragón",
+    "incorrectas": [
+      "Imanol Arias",
+      "Carlos Larrañaga",
+      "Jorge Sanz"
+    ],
+    "explicacion": "La serie se estrenó en 1995 en Telecinco."
+  },
+  {
+    "id": "p-m77",
+    "generacion": "mayores",
+    "categoria": "pantalla",
+    "dificultad": 2,
+    "pregunta": "¿Qué dúo hizo famoso el sketch de «la empanadilla de Móstoles»?",
+    "correcta": "Martes y Trece",
+    "incorrectas": [
+      "Faemino y Cansado",
+      "Los Morancos",
+      "Cruz y Raya"
+    ],
+    "explicacion": "Se emitió en el especial de Nochevieja de 1985."
+  },
+  {
+    "id": "p-m78",
+    "generacion": "mayores",
+    "categoria": "pantalla",
+    "dificultad": 2,
+    "pregunta": "¿Quién dirigió «Mujeres al borde de un ataque de nervios»?",
+    "correcta": "Pedro Almodóvar",
+    "incorrectas": [
+      "Fernando Colomo",
+      "Pilar Miró",
+      "Bigas Luna"
+    ],
+    "explicacion": "Se estrenó en 1988 y fue candidata al Óscar."
+  },
+  {
+    "id": "p-m79",
+    "generacion": "mayores",
+    "categoria": "pantalla",
+    "dificultad": 2,
+    "pregunta": "¿Qué actriz era Lourdes Cano, la farmacéutica de «Farmacia de guardia»?",
+    "correcta": "Concha Cuetos",
+    "incorrectas": [
+      "Lydia Bosch",
+      "Verónica Forqué",
+      "Amparo Larrañaga"
+    ],
+    "explicacion": "La serie de Antonio Mercero empezó en 1991."
+  },
+  {
+    "id": "p-m80",
+    "generacion": "mayores",
+    "categoria": "pantalla",
+    "dificultad": 2,
+    "pregunta": "¿Qué actor interpretó al boxeador Rocky Balboa?",
+    "correcta": "Sylvester Stallone",
+    "incorrectas": [
+      "Arnold Schwarzenegger",
+      "Kurt Russell",
+      "Bruce Willis"
+    ],
+    "explicacion": "También escribió el guion de la primera película, de 1976."
+  },
+  {
+    "id": "p-m81",
+    "generacion": "mayores",
+    "categoria": "pantalla",
+    "dificultad": 3,
+    "pregunta": "¿Quién fue el primer presentador de «Un, dos, tres...» en 1972?",
+    "correcta": "Kiko Ledgard",
+    "incorrectas": [
+      "Mayra Gómez Kemp",
+      "Joaquín Prat",
+      "José Luis Uribarri"
+    ],
+    "explicacion": "Era peruano y presentó el concurso hasta 1978."
+  },
+  {
+    "id": "p-m82",
+    "generacion": "mayores",
+    "categoria": "pantalla",
+    "dificultad": 3,
+    "pregunta": "¿Cuál fue el primer largometraje de Alejandro Amenábar?",
+    "correcta": "Tesis",
+    "incorrectas": [
+      "Abre los ojos",
+      "Los otros",
+      "El día de la bestia"
+    ],
+    "explicacion": "Se estrenó en 1996 y ganó siete premios Goya."
+  },
+  {
+    "id": "p-m83",
+    "generacion": "mayores",
+    "categoria": "pantalla",
+    "dificultad": 3,
+    "pregunta": "¿Quién dirigió «La vaquilla» (1985)?",
+    "correcta": "Luis García Berlanga",
+    "incorrectas": [
+      "Mario Camus",
+      "José Luis Cuerda",
+      "Carlos Saura"
+    ],
+    "explicacion": "Es una comedia ambientada en la Guerra Civil."
+  },
+  {
+    "id": "p-m84",
+    "generacion": "mayores",
+    "categoria": "pantalla",
+    "dificultad": 3,
+    "pregunta": "¿Qué actor fue don Quijote en la serie de TVE de 1992?",
+    "correcta": "Fernando Rey",
+    "incorrectas": [
+      "Fernando Fernán Gómez",
+      "Paco Rabal",
+      "José Sacristán"
+    ],
+    "explicacion": "Alfredo Landa era Sancho Panza."
+  },
+  {
+    "id": "p-m85",
+    "generacion": "mayores",
+    "categoria": "vida",
+    "dificultad": 1,
+    "pregunta": "¿Cómo se llamaban los pantalones muy anchos por abajo?",
+    "correcta": "De campana",
+    "incorrectas": [
+      "De pitillo",
+      "Bombachos",
+      "De pinzas"
+    ],
+    "explicacion": "Fueron la gran moda de los 70."
+  },
+  {
+    "id": "p-m86",
+    "generacion": "mayores",
+    "categoria": "vida",
+    "dificultad": 1,
+    "pregunta": "¿Qué juego consiste en saltar a la pata coja por casillas pintadas en el suelo?",
+    "correcta": "La rayuela",
+    "incorrectas": [
+      "El escondite inglés",
+      "La comba",
+      "La goma"
+    ],
+    "explicacion": "Según la zona también se llama tejo, avión o truquemé."
+  },
+  {
+    "id": "p-m87",
+    "generacion": "mayores",
+    "categoria": "vida",
+    "dificultad": 1,
+    "pregunta": "¿Qué muñeca de Famosa tenía un armario lleno de vestidos?",
+    "correcta": "Nancy",
+    "incorrectas": [
+      "Mariquita Pérez",
+      "Barbie",
+      "Sindy"
+    ],
+    "explicacion": "Se empezó a vender en 1968."
+  },
+  {
+    "id": "p-m88",
+    "generacion": "mayores",
+    "categoria": "vida",
+    "dificultad": 1,
+    "pregunta": "¿Qué se hacía en el recreo con los cromos repetidos?",
+    "correcta": "Cambiarlos",
+    "incorrectas": [
+      "Mandarlos por correo",
+      "Venderlos al quiosco",
+      "Romperlos"
+    ],
+    "explicacion": "El «sile, nole» servía para repasar el taco."
+  },
+  {
+    "id": "p-m89",
+    "generacion": "mayores",
+    "categoria": "vida",
+    "dificultad": 2,
+    "pregunta": "¿Qué era un Cinexin?",
+    "correcta": "Un proyector de cine de juguete",
+    "incorrectas": [
+      "Una cámara de fotos",
+      "Una consola",
+      "Un cine de barrio"
+    ],
+    "explicacion": "Se movía con una manivela, a la velocidad que quisieras."
+  },
+  {
+    "id": "p-m90",
+    "generacion": "mayores",
+    "categoria": "vida",
+    "dificultad": 2,
+    "pregunta": "¿Qué era «el Seiscientos»?",
+    "correcta": "Un coche pequeño de SEAT",
+    "incorrectas": [
+      "Un billete de pesetas",
+      "Un tren nocturno",
+      "Un programa de radio"
+    ],
+    "explicacion": "Fue el primer coche de muchísimas familias; dejó de fabricarse en 1973."
+  },
+  {
+    "id": "p-m91",
+    "generacion": "mayores",
+    "categoria": "vida",
+    "dificultad": 2,
+    "pregunta": "¿Qué curso se hacía justo antes de la Selectividad?",
+    "correcta": "COU",
+    "incorrectas": [
+      "BUP",
+      "EGB",
+      "FP"
+    ],
+    "explicacion": "Eran las siglas de Curso de Orientación Universitaria."
+  },
+  {
+    "id": "p-m92",
+    "generacion": "mayores",
+    "categoria": "vida",
+    "dificultad": 2,
+    "pregunta": "¿Cuántas pesetas eran veinte duros?",
+    "correcta": "100",
+    "incorrectas": [
+      "20",
+      "200",
+      "500"
+    ],
+    "explicacion": "Cada duro valía cinco pesetas."
+  },
+  {
+    "id": "p-m93",
+    "generacion": "mayores",
+    "categoria": "vida",
+    "dificultad": 3,
+    "pregunta": "¿Qué era un Madelman?",
+    "correcta": "Un muñeco articulado de aventuras",
+    "incorrectas": [
+      "Una marca de chicles",
+      "Un coche teledirigido",
+      "Un traje de caballero"
+    ],
+    "explicacion": "Se fabricó en España desde finales de los 60."
+  },
+  {
+    "id": "p-m94",
+    "generacion": "mayores",
+    "categoria": "vida",
+    "dificultad": 3,
+    "pregunta": "¿Cuántos cursos tenía la EGB?",
+    "correcta": "8",
+    "incorrectas": [
+      "6",
+      "10",
+      "5"
+    ],
+    "explicacion": "Se empezaba con unos 6 años y se acababa con unos 14."
+  },
+  {
+    "id": "p-m95",
+    "generacion": "mayores",
+    "categoria": "vida",
+    "dificultad": 3,
+    "pregunta": "¿Qué era un «Simca 1000»?",
+    "correcta": "Un coche",
+    "incorrectas": [
+      "Una cámara de fotos",
+      "Una lavadora",
+      "Una máquina de coser"
+    ],
+    "explicacion": "Se fabricó en Villaverde, en Madrid, desde los años 60."
+  },
+  {
+    "id": "p-m96",
+    "generacion": "mayores",
+    "categoria": "vida",
+    "dificultad": 3,
+    "pregunta": "¿Qué era Don Algodón en los años 80?",
+    "correcta": "Una marca de ropa juvenil",
+    "incorrectas": [
+      "Un detergente",
+      "Un vendedor de feria",
+      "Un dibujo animado"
+    ],
+    "explicacion": "Sus sudaderas se veían en todos los institutos."
+  },
+  {
+    "id": "p-m97",
+    "generacion": "mayores",
+    "categoria": "tecnologia",
+    "dificultad": 1,
+    "pregunta": "¿Qué hacía falta para llamar desde una cabina?",
+    "correcta": "Monedas o una tarjeta",
+    "incorrectas": [
+      "Una contraseña",
+      "Un sello",
+      "El carné de identidad"
+    ],
+    "explicacion": "Si se acababa el saldo, se cortaba la llamada."
+  },
+  {
+    "id": "p-m98",
+    "generacion": "mayores",
+    "categoria": "tecnologia",
+    "dificultad": 1,
+    "pregunta": "¿Qué había que llevar a revelar para ver las fotos del verano?",
+    "correcta": "El carrete",
+    "incorrectas": [
+      "La pila",
+      "El flash",
+      "El álbum"
+    ],
+    "explicacion": "Solía ser de 24 o 36 fotos."
+  },
+  {
+    "id": "p-m99",
+    "generacion": "mayores",
+    "categoria": "tecnologia",
+    "dificultad": 1,
+    "pregunta": "¿En qué aparato se ponía un LP?",
+    "correcta": "En el tocadiscos",
+    "incorrectas": [
+      "En el vídeo",
+      "En el radiocasete",
+      "En el proyector"
+    ],
+    "explicacion": "Los LP giraban a 33 revoluciones por minuto."
+  },
+  {
+    "id": "p-m100",
+    "generacion": "mayores",
+    "categoria": "tecnologia",
+    "dificultad": 1,
+    "pregunta": "¿Qué videojuego de 1980 se conocía en España como «el comecocos»?",
+    "correcta": "Pac-Man",
+    "incorrectas": [
+      "Space Invaders",
+      "Tetris",
+      "Donkey Kong"
+    ],
+    "explicacion": "Lo creó la empresa japonesa Namco."
+  },
+  {
+    "id": "p-m101",
+    "generacion": "mayores",
+    "categoria": "tecnologia",
+    "dificultad": 2,
+    "pregunta": "¿Para qué servía un «busca»?",
+    "correcta": "Para avisarte de que llamaras",
+    "incorrectas": [
+      "Para encontrar las llaves en casa",
+      "Para sintonizar emisoras de radio",
+      "Para buscar palabras en inglés"
+    ],
+    "explicacion": "Lo llevaban mucho los médicos: pitaba y había que buscar un teléfono."
+  },
+  {
+    "id": "p-m102",
+    "generacion": "mayores",
+    "categoria": "tecnologia",
+    "dificultad": 2,
+    "pregunta": "¿Qué hacía un fax?",
+    "correcta": "Enviar copias de papeles por teléfono",
+    "incorrectas": [
+      "Grabar programas de la tele",
+      "Sumar facturas",
+      "Imprimir fotos en color"
+    ],
+    "explicacion": "Hacía un ruido muy parecido al de los primeros módems."
+  },
+  {
+    "id": "p-m103",
+    "generacion": "mayores",
+    "categoria": "tecnologia",
+    "dificultad": 2,
+    "pregunta": "¿Qué era un Tamagotchi?",
+    "correcta": "Una mascota virtual de bolsillo",
+    "incorrectas": [
+      "Un reloj con calculadora",
+      "Un robot que barría el suelo",
+      "Un juego de cartas japonés"
+    ],
+    "explicacion": "Había que darle de comer y limpiarla. Llegó de Japón a finales de los 90."
+  },
+  {
+    "id": "p-m104",
+    "generacion": "mayores",
+    "categoria": "tecnologia",
+    "dificultad": 2,
+    "pregunta": "¿Qué consola de Sony llegó a Europa en 1995?",
+    "correcta": "PlayStation",
+    "incorrectas": [
+      "Dreamcast",
+      "Mega Drive",
+      "Nintendo 64"
+    ],
+    "explicacion": "Sus juegos venían en CD en vez de en cartucho."
+  },
+  {
+    "id": "p-m105",
+    "generacion": "mayores",
+    "categoria": "tecnologia",
+    "dificultad": 3,
+    "pregunta": "¿Qué botón estrenó Windows 95 en la esquina de la pantalla?",
+    "correcta": "Inicio",
+    "incorrectas": [
+      "Buscar",
+      "Internet",
+      "Ayuda"
+    ],
+    "explicacion": "Para presentarlo sonó «Start Me Up», de los Rolling Stones."
+  },
+  {
+    "id": "p-m106",
+    "generacion": "mayores",
+    "categoria": "tecnologia",
+    "dificultad": 3,
+    "pregunta": "¿Qué era InfoVía?",
+    "correcta": "Una red para conectarse a internet",
+    "incorrectas": [
+      "Un canal de noticias por satélite",
+      "Un mapa electrónico de carreteras",
+      "Un servicio de cartas urgentes"
+    ],
+    "explicacion": "La puso en marcha Telefónica en los 90 y se marcaba el 055."
+  },
+  {
+    "id": "p-m107",
+    "generacion": "mayores",
+    "categoria": "tecnologia",
+    "dificultad": 3,
+    "pregunta": "¿Qué sistema de televisión en color se usaba en España?",
+    "correcta": "PAL",
+    "incorrectas": [
+      "NTSC",
+      "SECAM",
+      "HDMI"
+    ],
+    "explicacion": "Era el mismo que en Alemania y el Reino Unido."
+  },
+  {
+    "id": "p-m108",
+    "generacion": "mayores",
+    "categoria": "tecnologia",
+    "dificultad": 3,
+    "pregunta": "¿Qué llevaba incorporado el ordenador Amstrad CPC 464?",
+    "correcta": "Un lector de casetes",
+    "incorrectas": [
+      "Un ratón",
+      "Una impresora",
+      "Un disco duro"
+    ],
+    "explicacion": "Cargar un juego podía tardar varios minutos."
+  },
+  {
+    "id": "p-m109",
+    "generacion": "mayores",
+    "categoria": "actualidad",
+    "dificultad": 1,
+    "pregunta": "¿Quién era el rey de España durante los Juegos de Barcelona 92?",
+    "correcta": "Juan Carlos I",
+    "incorrectas": [
+      "Felipe VI",
+      "Alfonso XIII",
+      "Juan de Borbón"
+    ],
+    "explicacion": "Su hijo Felipe fue el abanderado del equipo español."
+  },
+  {
+    "id": "p-m110",
+    "generacion": "mayores",
+    "categoria": "actualidad",
+    "dificultad": 1,
+    "pregunta": "¿Cómo se llamaba la oveja clonada en los 90?",
+    "correcta": "Dolly",
+    "incorrectas": [
+      "Molly",
+      "Laika",
+      "Nelly"
+    ],
+    "explicacion": "Nació en Escocia en 1996 y se dio a conocer en 1997."
+  },
+  {
+    "id": "p-m111",
+    "generacion": "mayores",
+    "categoria": "actualidad",
+    "dificultad": 1,
+    "pregunta": "¿Qué deporte hizo famoso a Severiano Ballesteros?",
+    "correcta": "El golf",
+    "incorrectas": [
+      "El tenis",
+      "El ciclismo",
+      "La vela"
+    ],
+    "explicacion": "Ganó tres veces el Abierto Británico y dos el Masters."
+  },
+  {
+    "id": "p-m112",
+    "generacion": "mayores",
+    "categoria": "actualidad",
+    "dificultad": 1,
+    "pregunta": "¿A qué organización se unió España en 1986?",
+    "correcta": "A la Comunidad Económica Europea",
+    "incorrectas": [
+      "A la Organización de Naciones Unidas",
+      "A la Unión de Países Árabes",
+      "A la Organización de Estados Americanos"
+    ],
+    "explicacion": "El tratado se firmó en Madrid en junio de 1985."
+  },
+  {
+    "id": "p-m113",
+    "generacion": "mayores",
+    "categoria": "actualidad",
+    "dificultad": 2,
+    "pregunta": "¿Qué selección ganó el Mundial de fútbol de España 82?",
+    "correcta": "Italia",
+    "incorrectas": [
+      "Alemania Federal",
+      "Brasil",
+      "Argentina"
+    ],
+    "explicacion": "Ganó 3-1 la final en el Santiago Bernabéu."
+  },
+  {
+    "id": "p-m114",
+    "generacion": "mayores",
+    "categoria": "actualidad",
+    "dificultad": 2,
+    "pregunta": "¿Quién ganó las elecciones generales de 1982?",
+    "correcta": "Felipe González",
+    "incorrectas": [
+      "Adolfo Suárez",
+      "Manuel Fraga",
+      "Leopoldo Calvo-Sotelo"
+    ],
+    "explicacion": "El PSOE obtuvo 202 diputados."
+  },
+  {
+    "id": "p-m115",
+    "generacion": "mayores",
+    "categoria": "actualidad",
+    "dificultad": 2,
+    "pregunta": "¿Qué ciudad acogió los Juegos Olímpicos de 1988?",
+    "correcta": "Seúl",
+    "incorrectas": [
+      "Los Ángeles",
+      "Moscú",
+      "Atlanta"
+    ],
+    "explicacion": "Fueron los anteriores a los de Barcelona."
+  },
+  {
+    "id": "p-m116",
+    "generacion": "mayores",
+    "categoria": "actualidad",
+    "dificultad": 2,
+    "pregunta": "¿Qué transbordador espacial se perdió poco después de despegar en enero de 1986?",
+    "correcta": "Challenger",
+    "incorrectas": [
+      "Discovery",
+      "Atlantis",
+      "Endeavour"
+    ],
+    "explicacion": "Viajaba en él la profesora Christa McAuliffe."
+  },
+  {
+    "id": "p-m117",
+    "generacion": "mayores",
+    "categoria": "actualidad",
+    "dificultad": 3,
+    "pregunta": "¿Qué ciclista español ganó el Tour de 1988?",
+    "correcta": "Pedro Delgado",
+    "incorrectas": [
+      "Miguel Induráin",
+      "Federico Bahamontes",
+      "Luis Ocaña"
+    ],
+    "explicacion": "A «Perico» se le recuerda también por llegar tarde a la salida de 1989."
+  },
+  {
+    "id": "p-m118",
+    "generacion": "mayores",
+    "categoria": "actualidad",
+    "dificultad": 3,
+    "pregunta": "¿Quién ganó el oro en 1.500 metros en Barcelona 92?",
+    "correcta": "Fermín Cacho",
+    "incorrectas": [
+      "José Luis González",
+      "Abel Antón",
+      "José Manuel Abascal"
+    ],
+    "explicacion": "Cuatro años después fue plata en Atlanta."
+  },
+  {
+    "id": "p-m119",
+    "generacion": "mayores",
+    "categoria": "actualidad",
+    "dificultad": 3,
+    "pregunta": "¿Qué poeta español ganó el Nobel de Literatura en 1977?",
+    "correcta": "Vicente Aleixandre",
+    "incorrectas": [
+      "Rafael Alberti",
+      "Jorge Guillén",
+      "Gerardo Diego"
+    ],
+    "explicacion": "Pertenecía a la generación del 27."
+  },
+  {
+    "id": "p-m120",
+    "generacion": "mayores",
+    "categoria": "actualidad",
+    "dificultad": 3,
+    "pregunta": "¿A qué alcalde de Madrid llamaban «el viejo profesor»?",
+    "correcta": "Enrique Tierno Galván",
+    "incorrectas": [
+      "Juan Barranco",
+      "José María Álvarez del Manzano",
+      "Agustín Rodríguez Sahagún"
+    ],
+    "explicacion": "Fue alcalde desde 1979 hasta 1986."
   }
 ]

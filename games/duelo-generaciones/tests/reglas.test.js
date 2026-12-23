@@ -91,16 +91,16 @@ test('duelo: rotación y desempate por tiempo', () => {
 });
 test('contenido: cantidades pedidas, válido y sin repetidos', () => {
   validarContenido(contenido);
-  assert.equal(contenido['preguntas-jovenes'].length, 60); assert.equal(contenido['preguntas-mayores'].length, 60);
+  assert.equal(contenido['preguntas-jovenes'].length, 120); assert.equal(contenido['preguntas-mayores'].length, 120);
   for (const g of ['jovenes', 'mayores']) assert.equal(contenido.palabras.filter((p) => p.generacion === g).length, 30);
   assert.equal(contenido.lineas.length, 20); assert.equal(contenido.pistas.length, 30);
   for (const l of contenido.lineas) assert.deepEqual(l.hechos.map((h) => h.anio), [...l.hechos.map((h) => h.anio)].sort((a, b) => a - b));
-  const textos = [...contenido['preguntas-jovenes'], ...contenido['preguntas-mayores']].map((p) => clave(p.pregunta)); assert.equal(new Set(textos).size, 120);
+  const textos = [...contenido['preguntas-jovenes'], ...contenido['preguntas-mayores']].map((p) => clave(p.pregunta)); assert.equal(new Set(textos).size, 240);
   // Ninguna pista anterior a la última contiene la respuesta.
   for (const p of contenido.pistas) for (const t of p.pistas.slice(0, 4)) assert.ok(!clave(t).includes(clave(p.respuesta)), `${p.id}: ${t}`);
 });
 test('contenido: no se repite en la sala hasta agotarlo', () => {
   const memoria = {}; const vistas = new Set();
-  for (let i = 0; i < 60; i++) { const p = new Mazo(contenido, memoria, semilla(i)).pregunta('jovenes', { nivel: 2, categoria: 'musica' }); assert.ok(!vistas.has(p.id)); vistas.add(p.id); }
+  for (let i = 0; i < 120; i++) { const p = new Mazo(contenido, memoria, semilla(i)).pregunta('jovenes', { nivel: 2, categoria: 'musica' }); assert.ok(!vistas.has(p.id)); vistas.add(p.id); }
   assert.ok(vistas.has(new Mazo(contenido, memoria, semilla(9)).pregunta('jovenes', {}).id));
 });

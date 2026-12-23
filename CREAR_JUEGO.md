@@ -32,7 +32,7 @@ Solo la carpeta `cliente/` es accesible desde el navegador. No pongas ahí respu
   - Con `"tipo": "varias"` se pueden marcar varios valores: `defecto` es una lista y `minimo` fija cuántos deben quedar.
 - `ayuda` (muy recomendable): `{ "objetivo": "...", "resumen": ["..."], "secciones": [{ "titulo": "...", "puntos": ["..."] }] }`. Sale en la sala, en la tele antes de empezar y en el botón **?**.
 - `controles` (opcional): botones propios para el anfitrión, `[{ "id", "etiqueta", "ayuda" }]`. Necesitan los métodos `getHostControls` y `onHostAction`.
-- `equipos` (opcional): `[{ "id", "nombre", "icono" }]`. Si existe, la sala muestra el selector de equipo y el anfitrión puede mover gente. `minPorEquipo` fija el mínimo por equipo. Los iconos están en `public/js/iconos.js`.
+- `equipos` (opcional): `[{ "id", "nombre", "icono" }]`. Si existe, la sala muestra el selector de equipo y el anfitrión puede mover gente. `minPorEquipo` fija el mínimo por equipo. Los iconos están en `public/js/iconos.js`. Con `"color": "#ffc247"` (claro, porque lleva texto oscuro encima) das color a cada equipo en la sala. Con `"equiposAlAzar": true` el anfitrión puede repartirlos por sorteo.
 
 ## Contrato del servidor
 
@@ -96,4 +96,4 @@ También se puede exportar `validarContenido(contenido)`, que lanza un error si 
 6. **Porcentajes y no totales** si los equipos pueden ser desiguales.
 7. No uses en el navegador funciones que exijan HTTPS (`crypto.randomUUID`, portapapeles, Wake Lock, service workers).
 
-`games/duelo-generaciones` es un ejemplo completo con equipos, votaciones y cinco pruebas en módulos separados.
+`games/duelo-generaciones` es un ejemplo completo con equipos, votaciones y cinco pruebas en módulos separados. `games/saco-de-palabras` es más corto y enseña información distinta a cada equipo: buen punto de partida.

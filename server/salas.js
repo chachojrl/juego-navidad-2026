@@ -173,6 +173,14 @@ export class Sala {
         this.elegirEquipo(d.jugador, d.equipo, { porAnfitrion: true });
         if (p) this.#anunciar(`El anfitrión pasa a ${this.jugadores.get(d.jugador).nombre} a ${this.juego.manifiesto.equipos.find((e) => e.id === d.equipo).nombre}.`);
         break;
+      case 'repartir': {
+        exigir(!p, 'Los equipos se reparten antes de empezar.');
+        const eq = this.juego?.manifiesto.equipos; exigir(eq, 'Este juego no va por equipos.');
+        const l = [...this.jugadores.values()].map((j) => [randomInt(1e9), j]).sort((x, y) => x[0] - y[0]).map(([, j]) => j); const desde = randomInt(eq.length);
+        // Primero quien está conectado: así los presentes quedan igualados.
+        [...l.filter((j) => j.conectado), ...l.filter((j) => !j.conectado)].forEach((j, i) => { j.equipo = eq[(i + desde) % eq.length].id; });
+        this.#anunciar('Equipos repartidos al azar.'); break;
+      }
       case 'expulsar': {
         exigir(this.jugadores.has(d.jugador), 'Ese jugador ya no está en la sala.');
         exigir(d.jugador !== quien, 'No puedes expulsarte: usa «Salir de la sala».');

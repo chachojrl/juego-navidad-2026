@@ -838,5 +838,845 @@
       "Euclid"
     ],
     "explicacion": "Observa el universo en luz infrarroja."
+  },
+  {
+    "id": "p-j61",
+    "generacion": "jovenes",
+    "categoria": "musica",
+    "dificultad": 1,
+    "pregunta": "¿Quién canta «Flowers», uno de los grandes éxitos de 2023?",
+    "correcta": "Miley Cyrus",
+    "incorrectas": [
+      "Selena Gomez",
+      "Lady Gaga",
+      "Katy Perry"
+    ],
+    "explicacion": "Con ella ganó sus primeros premios Grammy."
+  },
+  {
+    "id": "p-j62",
+    "generacion": "jovenes",
+    "categoria": "musica",
+    "dificultad": 1,
+    "pregunta": "¿Qué cantante colombiana hizo «TQG» con Shakira?",
+    "correcta": "Karol G",
+    "incorrectas": [
+      "Becky G",
+      "Anitta",
+      "Natti Natasha"
+    ],
+    "explicacion": "Está en el disco «Mañana será bonito»."
+  },
+  {
+    "id": "p-j63",
+    "generacion": "jovenes",
+    "categoria": "musica",
+    "dificultad": 1,
+    "pregunta": "¿De qué concurso de televisión salieron Aitana y Amaia?",
+    "correcta": "Operación Triunfo",
+    "incorrectas": [
+      "La Voz",
+      "Tu cara me suena",
+      "Factor X"
+    ],
+    "explicacion": "Coincidieron en la edición de 2017, que ganó Amaia."
+  },
+  {
+    "id": "p-j64",
+    "generacion": "jovenes",
+    "categoria": "musica",
+    "dificultad": 1,
+    "pregunta": "¿Quién canta «As It Was»?",
+    "correcta": "Harry Styles",
+    "incorrectas": [
+      "Ed Sheeran",
+      "Justin Bieber",
+      "Shawn Mendes"
+    ],
+    "explicacion": "Antes fue uno de los miembros de One Direction."
+  },
+  {
+    "id": "p-j65",
+    "generacion": "jovenes",
+    "categoria": "musica",
+    "dificultad": 2,
+    "pregunta": "¿Con qué cantante colombiano hizo Rosalía «Con altura»?",
+    "correcta": "J Balvin",
+    "incorrectas": [
+      "Maluma",
+      "Sebastián Yatra",
+      "Camilo"
+    ],
+    "explicacion": "Salió en 2019 y también participa El Guincho."
+  },
+  {
+    "id": "p-j66",
+    "generacion": "jovenes",
+    "categoria": "musica",
+    "dificultad": 2,
+    "pregunta": "¿Quién ganó Eurovisión 2023 con «Tattoo»?",
+    "correcta": "Loreen",
+    "incorrectas": [
+      "Käärijä",
+      "Conchita Wurst",
+      "Netta"
+    ],
+    "explicacion": "La sueca ya había ganado en 2012 con «Euphoria»."
+  },
+  {
+    "id": "p-j67",
+    "generacion": "jovenes",
+    "categoria": "musica",
+    "dificultad": 2,
+    "pregunta": "¿Quién canta «Bad Guy»?",
+    "correcta": "Billie Eilish",
+    "incorrectas": [
+      "Olivia Rodrigo",
+      "Ariana Grande",
+      "Sabrina Carpenter"
+    ],
+    "explicacion": "La publicó en 2019, con 17 años."
+  },
+  {
+    "id": "p-j68",
+    "generacion": "jovenes",
+    "categoria": "musica",
+    "dificultad": 2,
+    "pregunta": "¿Qué cantante británica triunfó con «Levitating» y «Don't Start Now»?",
+    "correcta": "Dua Lipa",
+    "incorrectas": [
+      "Adele",
+      "Rita Ora",
+      "Charli XCX"
+    ],
+    "explicacion": "Las dos son del disco «Future Nostalgia»."
+  },
+  {
+    "id": "p-j69",
+    "generacion": "jovenes",
+    "categoria": "musica",
+    "dificultad": 3,
+    "pregunta": "¿Cómo se titula el primer disco de Rosalía, de 2017?",
+    "correcta": "Los ángeles",
+    "incorrectas": [
+      "El mal querer",
+      "Motomami",
+      "La fama"
+    ],
+    "explicacion": "Lo grabó con el guitarrista Raül Refree."
+  },
+  {
+    "id": "p-j70",
+    "generacion": "jovenes",
+    "categoria": "musica",
+    "dificultad": 3,
+    "pregunta": "¿Quién ganó «Operación Triunfo 2023»?",
+    "correcta": "Naiara",
+    "incorrectas": [
+      "Ruslana",
+      "Juanjo Bona",
+      "Lucas Curotto"
+    ],
+    "explicacion": "La cantante zaragozana ganó en la final de febrero de 2024."
+  },
+  {
+    "id": "p-j71",
+    "generacion": "jovenes",
+    "categoria": "musica",
+    "dificultad": 3,
+    "pregunta": "¿Qué país ganó Eurovisión 2024 con Nemo y «The Code»?",
+    "correcta": "Suiza",
+    "incorrectas": [
+      "Croacia",
+      "Francia",
+      "Italia"
+    ],
+    "explicacion": "Por eso Basilea acogió la edición de 2025."
+  },
+  {
+    "id": "p-j72",
+    "generacion": "jovenes",
+    "categoria": "musica",
+    "dificultad": 3,
+    "pregunta": "¿Qué grupo italiano ganó Eurovisión 2021?",
+    "correcta": "Måneskin",
+    "incorrectas": [
+      "Il Volo",
+      "Ricchi e Poveri",
+      "Pinguini Tattici Nucleari"
+    ],
+    "explicacion": "Ganaron con el tema de rock «Zitti e buoni»."
+  },
+  {
+    "id": "p-j73",
+    "generacion": "jovenes",
+    "categoria": "pantalla",
+    "dificultad": 1,
+    "pregunta": "¿En qué serie se pelean por el Trono de Hierro?",
+    "correcta": "Juego de tronos",
+    "incorrectas": [
+      "Vikingos",
+      "The Witcher",
+      "Los anillos de poder"
+    ],
+    "explicacion": "Se rodó en parte en España, por ejemplo en Sevilla y Girona."
+  },
+  {
+    "id": "p-j74",
+    "generacion": "jovenes",
+    "categoria": "pantalla",
+    "dificultad": 1,
+    "pregunta": "¿Qué comedia de 2014 cuenta cómo un sevillano se hace pasar por vasco?",
+    "correcta": "Ocho apellidos vascos",
+    "incorrectas": [
+      "Perdiendo el norte",
+      "Villaviciosa de al lado",
+      "Campeones"
+    ],
+    "explicacion": "La protagonizan Dani Rovira y Clara Lago."
+  },
+  {
+    "id": "p-j75",
+    "generacion": "jovenes",
+    "categoria": "pantalla",
+    "dificultad": 1,
+    "pregunta": "¿Qué personaje de «Frozen» canta «Suéltalo»?",
+    "correcta": "Elsa",
+    "incorrectas": [
+      "Anna",
+      "Vaiana",
+      "Rapunzel"
+    ],
+    "explicacion": "En la versión original, la canción se llama «Let It Go»."
+  },
+  {
+    "id": "p-j76",
+    "generacion": "jovenes",
+    "categoria": "pantalla",
+    "dificultad": 1,
+    "pregunta": "¿Qué concurso termina con el Rosco?",
+    "correcta": "Pasapalabra",
+    "incorrectas": [
+      "Saber y ganar",
+      "La ruleta de la suerte",
+      "Boom"
+    ],
+    "explicacion": "Hay que acertar una palabra por cada letra."
+  },
+  {
+    "id": "p-j77",
+    "generacion": "jovenes",
+    "categoria": "pantalla",
+    "dificultad": 2,
+    "pregunta": "¿En qué plataforma se estrenó «The Mandalorian»?",
+    "correcta": "Disney+",
+    "incorrectas": [
+      "Netflix",
+      "HBO Max",
+      "Prime Video"
+    ],
+    "explicacion": "Es una serie del universo de «La guerra de las galaxias»."
+  },
+  {
+    "id": "p-j78",
+    "generacion": "jovenes",
+    "categoria": "pantalla",
+    "dificultad": 2,
+    "pregunta": "¿Cómo se llama el edificio de «La que se avecina»?",
+    "correcta": "Mirador de Montepinar",
+    "incorrectas": [
+      "Desengaño 21",
+      "Residencial Vallecas",
+      "Torres del Parque"
+    ],
+    "explicacion": "Desengaño 21 era el portal de «Aquí no hay quien viva»."
+  },
+  {
+    "id": "p-j79",
+    "generacion": "jovenes",
+    "categoria": "pantalla",
+    "dificultad": 2,
+    "pregunta": "¿A qué deporte juega el equipo de la película «Campeones»?",
+    "correcta": "Baloncesto",
+    "incorrectas": [
+      "Fútbol",
+      "Balonmano",
+      "Voleibol"
+    ],
+    "explicacion": "Ganó el Goya a la mejor película en 2019."
+  },
+  {
+    "id": "p-j80",
+    "generacion": "jovenes",
+    "categoria": "pantalla",
+    "dificultad": 2,
+    "pregunta": "¿Qué familia protagoniza la serie «The Crown»?",
+    "correcta": "La familia real británica",
+    "incorrectas": [
+      "Los Kennedy",
+      "Los Habsburgo",
+      "Los Grimaldi"
+    ],
+    "explicacion": "Recorre el reinado de Isabel II."
+  },
+  {
+    "id": "p-j81",
+    "generacion": "jovenes",
+    "categoria": "pantalla",
+    "dificultad": 3,
+    "pregunta": "¿Cuál es el verdadero nombre de «Baby Yoda»?",
+    "correcta": "Grogu",
+    "incorrectas": [
+      "Groot",
+      "Gizmo",
+      "Ewok"
+    ],
+    "explicacion": "Se descubre en la segunda temporada de «The Mandalorian»."
+  },
+  {
+    "id": "p-j82",
+    "generacion": "jovenes",
+    "categoria": "pantalla",
+    "dificultad": 3,
+    "pregunta": "¿Quién dirigió «Alcarràs», Oso de Oro en Berlín en 2022?",
+    "correcta": "Carla Simón",
+    "incorrectas": [
+      "Isabel Coixet",
+      "Icíar Bollaín",
+      "Pilar Palomero"
+    ],
+    "explicacion": "Trata de una familia que cultiva melocotones en Lleida."
+  },
+  {
+    "id": "p-j83",
+    "generacion": "jovenes",
+    "categoria": "pantalla",
+    "dificultad": 3,
+    "pregunta": "¿Quién dirigió la película de animación «Robot Dreams»?",
+    "correcta": "Pablo Berger",
+    "incorrectas": [
+      "Fernando Trueba",
+      "Álex de la Iglesia",
+      "Juan Antonio Bayona"
+    ],
+    "explicacion": "Fue candidata al Óscar y no tiene diálogos."
+  },
+  {
+    "id": "p-j84",
+    "generacion": "jovenes",
+    "categoria": "pantalla",
+    "dificultad": 3,
+    "pregunta": "¿Quién dirigió «Oppenheimer»?",
+    "correcta": "Christopher Nolan",
+    "incorrectas": [
+      "Martin Scorsese",
+      "Ridley Scott",
+      "Denis Villeneuve"
+    ],
+    "explicacion": "Ganó siete Óscar, entre ellos el de mejor película."
+  },
+  {
+    "id": "p-j85",
+    "generacion": "jovenes",
+    "categoria": "tecnologia",
+    "dificultad": 1,
+    "pregunta": "¿Qué indican normalmente los dos tics azules de WhatsApp?",
+    "correcta": "Que han leído el mensaje",
+    "incorrectas": [
+      "Que el mensaje no ha llegado",
+      "Que te han bloqueado",
+      "Que el mensaje se ha borrado"
+    ],
+    "explicacion": "Si están en gris, el mensaje ha llegado, pero no consta como leído."
+  },
+  {
+    "id": "p-j86",
+    "generacion": "jovenes",
+    "categoria": "tecnologia",
+    "dificultad": 1,
+    "pregunta": "¿Qué es un «emoji»?",
+    "correcta": "Un dibujito para los mensajes",
+    "incorrectas": [
+      "Una contraseña con dibujos",
+      "Una llamada en grupo",
+      "Un sonido para las llamadas"
+    ],
+    "explicacion": "La palabra viene del japonés: «dibujo» y «carácter»."
+  },
+  {
+    "id": "p-j87",
+    "generacion": "jovenes",
+    "categoria": "tecnologia",
+    "dificultad": 1,
+    "pregunta": "¿Para qué sirve el Bluetooth?",
+    "correcta": "Para conectar aparatos cercanos sin cables",
+    "incorrectas": [
+      "Para ver la tele gratis",
+      "Para limpiar el móvil de virus",
+      "Para hacer fotos de noche"
+    ],
+    "explicacion": "Se llama así por un rey vikingo, Harald «Diente Azul»."
+  },
+  {
+    "id": "p-j88",
+    "generacion": "jovenes",
+    "categoria": "tecnologia",
+    "dificultad": 1,
+    "pregunta": "¿Qué son Alexa y Siri?",
+    "correcta": "Asistentes de voz",
+    "incorrectas": [
+      "Buscadores de viajes",
+      "Redes sociales",
+      "Marcas de móviles"
+    ],
+    "explicacion": "Alexa es de Amazon y Siri, de Apple."
+  },
+  {
+    "id": "p-j89",
+    "generacion": "jovenes",
+    "categoria": "tecnologia",
+    "dificultad": 2,
+    "pregunta": "¿Qué es guardar algo «en la nube»?",
+    "correcta": "Guardarlo en ordenadores de internet",
+    "incorrectas": [
+      "Borrarlo para siempre",
+      "Imprimirlo",
+      "Guardarlo en una memoria USB"
+    ],
+    "explicacion": "Así puedes verlo desde cualquier dispositivo."
+  },
+  {
+    "id": "p-j90",
+    "generacion": "jovenes",
+    "categoria": "tecnologia",
+    "dificultad": 2,
+    "pregunta": "¿Qué símbolo lleva delante un «hashtag»?",
+    "correcta": "#",
+    "incorrectas": [
+      "@",
+      "&",
+      "*"
+    ],
+    "explicacion": "Agrupa publicaciones sobre un mismo tema."
+  },
+  {
+    "id": "p-j91",
+    "generacion": "jovenes",
+    "categoria": "tecnologia",
+    "dificultad": 2,
+    "pregunta": "¿Qué hace la «verificación en dos pasos»?",
+    "correcta": "Pide una segunda prueba además de la contraseña",
+    "incorrectas": [
+      "Escribe el mensaje dos veces",
+      "Te hace cambiar de móvil",
+      "Repite las llamadas perdidas"
+    ],
+    "explicacion": "Suele ser un código que llega al móvil."
+  },
+  {
+    "id": "p-j92",
+    "generacion": "jovenes",
+    "categoria": "tecnologia",
+    "dificultad": 2,
+    "pregunta": "¿A qué se dedica un «influencer»?",
+    "correcta": "A publicar para sus seguidores",
+    "incorrectas": [
+      "A vacunar contra la gripe",
+      "A reparar ordenadores viejos",
+      "A vigilar la red de una empresa"
+    ],
+    "explicacion": "Muchos ganan dinero anunciando productos."
+  },
+  {
+    "id": "p-j93",
+    "generacion": "jovenes",
+    "categoria": "tecnologia",
+    "dificultad": 3,
+    "pregunta": "¿Qué es un «prompt»?",
+    "correcta": "Una instrucción para una inteligencia artificial",
+    "incorrectas": [
+      "Un pago rápido hecho con el teléfono móvil",
+      "Un cable que carga dos aparatos a la vez",
+      "Un virus que bloquea el ordenador"
+    ],
+    "explicacion": "Cuanto más claro es, mejor suele salir la respuesta."
+  },
+  {
+    "id": "p-j94",
+    "generacion": "jovenes",
+    "categoria": "tecnologia",
+    "dificultad": 3,
+    "pregunta": "¿Qué es una «cookie» en una página web?",
+    "correcta": "Un archivo que recuerda datos de tu visita",
+    "incorrectas": [
+      "Un premio por visitar la página",
+      "Un anuncio que ocupa toda la pantalla",
+      "Un error que cierra el navegador"
+    ],
+    "explicacion": "Por eso tantas páginas piden permiso al entrar."
+  },
+  {
+    "id": "p-j95",
+    "generacion": "jovenes",
+    "categoria": "tecnologia",
+    "dificultad": 3,
+    "pregunta": "¿Qué es un NFT?",
+    "correcta": "Un certificado digital de propiedad",
+    "incorrectas": [
+      "Un canal de televisión por internet",
+      "Un tipo de batería muy ligera",
+      "Un formato de música sin pérdida"
+    ],
+    "explicacion": "Se pusieron de moda en 2021, sobre todo con obras digitales."
+  },
+  {
+    "id": "p-j96",
+    "generacion": "jovenes",
+    "categoria": "tecnologia",
+    "dificultad": 3,
+    "pregunta": "¿Qué hace «el algoritmo» de una red social?",
+    "correcta": "Elegir qué publicaciones te enseña",
+    "incorrectas": [
+      "Contar los pasos que das al día",
+      "Traducir los vídeos a tu idioma",
+      "Avisar cuando te queda poca batería"
+    ],
+    "explicacion": "Se basa en lo que sueles ver y tocar."
+  },
+  {
+    "id": "p-j97",
+    "generacion": "jovenes",
+    "categoria": "vida",
+    "dificultad": 1,
+    "pregunta": "¿Qué es el «postureo»?",
+    "correcta": "Aparentar para quedar bien",
+    "incorrectas": [
+      "Hacer estiramientos en casa",
+      "Sentarse mal en el sofá",
+      "Bailar en pareja"
+    ],
+    "explicacion": "Es típico hacer una foto perfecta de un plan que no lo fue tanto."
+  },
+  {
+    "id": "p-j98",
+    "generacion": "jovenes",
+    "categoria": "vida",
+    "dificultad": 1,
+    "pregunta": "¿Cuánto dura normalmente una «story» de Instagram?",
+    "correcta": "24 horas",
+    "incorrectas": [
+      "1 hora",
+      "7 días",
+      "Para siempre"
+    ],
+    "explicacion": "Después deja de verse, salvo que la guardes como destacada."
+  },
+  {
+    "id": "p-j99",
+    "generacion": "jovenes",
+    "categoria": "vida",
+    "dificultad": 1,
+    "pregunta": "¿Qué es un «meme»?",
+    "correcta": "Una broma que se comparte y se imita",
+    "incorrectas": [
+      "Un mensaje de voz demasiado largo",
+      "Un correo del trabajo",
+      "Un apodo cariñoso para la abuela"
+    ],
+    "explicacion": "La palabra la inventó el biólogo Richard Dawkins en 1976."
+  },
+  {
+    "id": "p-j100",
+    "generacion": "jovenes",
+    "categoria": "vida",
+    "dificultad": 1,
+    "pregunta": "En un mensaje, ¿qué significa «ASAP»?",
+    "correcta": "Lo antes posible",
+    "incorrectas": [
+      "Hasta mañana",
+      "Sin prisa",
+      "Estoy ocupado"
+    ],
+    "explicacion": "Son las siglas en inglés de «as soon as possible»."
+  },
+  {
+    "id": "p-j101",
+    "generacion": "jovenes",
+    "categoria": "vida",
+    "dificultad": 2,
+    "pregunta": "¿Qué es el «tardeo»?",
+    "correcta": "Salir de fiesta por la tarde",
+    "incorrectas": [
+      "Llegar siempre tarde",
+      "Dormir una siesta larga",
+      "Merendar en casa"
+    ],
+    "explicacion": "Se vuelve a casa a la hora en que antes se salía."
+  },
+  {
+    "id": "p-j102",
+    "generacion": "jovenes",
+    "categoria": "vida",
+    "dificultad": 2,
+    "pregunta": "¿Cómo está quien dice que está «de chill»?",
+    "correcta": "Tranquilo y relajado",
+    "incorrectas": [
+      "Muerto de frío",
+      "Muy enfadado",
+      "Con mucha prisa"
+    ],
+    "explicacion": "«To chill» significa enfriar y también relajarse."
+  },
+  {
+    "id": "p-j103",
+    "generacion": "jovenes",
+    "categoria": "vida",
+    "dificultad": 2,
+    "pregunta": "¿Qué es el «Black Friday»?",
+    "correcta": "Un día de rebajas de noviembre",
+    "incorrectas": [
+      "Un estreno de miedo",
+      "Un viernes sin internet",
+      "Una huelga de comercios"
+    ],
+    "explicacion": "Viene de Estados Unidos: es el viernes después de Acción de Gracias."
+  },
+  {
+    "id": "p-j104",
+    "generacion": "jovenes",
+    "categoria": "vida",
+    "dificultad": 2,
+    "pregunta": "¿Qué es el «batch cooking»?",
+    "correcta": "Cocinar un día para toda la semana",
+    "incorrectas": [
+      "Cocinar a oscuras con amigos",
+      "Pedir comida a domicilio",
+      "Comer solo alimentos crudos"
+    ],
+    "explicacion": "Se suele hacer el domingo y se guarda en táperes."
+  },
+  {
+    "id": "p-j105",
+    "generacion": "jovenes",
+    "categoria": "vida",
+    "dificultad": 3,
+    "pregunta": "¿Qué es hacer «unfollow»?",
+    "correcta": "Dejar de seguir a alguien en redes",
+    "incorrectas": [
+      "Seguir a alguien por la calle",
+      "Contestar a un mensaje antiguo",
+      "Copiar la foto de otra persona"
+    ],
+    "explicacion": "Lo contrario es «follow», seguir."
+  },
+  {
+    "id": "p-j106",
+    "generacion": "jovenes",
+    "categoria": "vida",
+    "dificultad": 3,
+    "pregunta": "Si dos raperos tienen «beef», ¿qué tienen?",
+    "correcta": "Un pique público",
+    "incorrectas": [
+      "Una canción juntos",
+      "Un restaurante",
+      "El mismo representante"
+    ],
+    "explicacion": "En inglés, «beef» es carne de vacuno y también queja."
+  },
+  {
+    "id": "p-j107",
+    "generacion": "jovenes",
+    "categoria": "vida",
+    "dificultad": 3,
+    "pregunta": "Si llaman a un deportista «the GOAT», ¿qué quieren decir?",
+    "correcta": "Que es el mejor de la historia",
+    "incorrectas": [
+      "Que está como una cabra",
+      "Que juega sucio",
+      "Que acaba de empezar"
+    ],
+    "explicacion": "Son las siglas en inglés de «el más grande de todos los tiempos»."
+  },
+  {
+    "id": "p-j108",
+    "generacion": "jovenes",
+    "categoria": "vida",
+    "dificultad": 3,
+    "pregunta": "¿Qué es un «glow up»?",
+    "correcta": "Un cambio a mejor muy llamativo",
+    "incorrectas": [
+      "Una lámpara de lectura",
+      "Una mala noticia",
+      "Una subida de sueldo"
+    ],
+    "explicacion": "Se usa mucho al comparar fotos de antes y después."
+  },
+  {
+    "id": "p-j109",
+    "generacion": "jovenes",
+    "categoria": "actualidad",
+    "dificultad": 1,
+    "pregunta": "¿Qué tenista ha ganado 14 veces Roland Garros?",
+    "correcta": "Rafa Nadal",
+    "incorrectas": [
+      "Roger Federer",
+      "Novak Djokovic",
+      "Carlos Alcaraz"
+    ],
+    "explicacion": "Ganó el primero en 2005 y el último en 2022."
+  },
+  {
+    "id": "p-j110",
+    "generacion": "jovenes",
+    "categoria": "actualidad",
+    "dificultad": 1,
+    "pregunta": "¿En qué año fue el confinamiento por la covid en España?",
+    "correcta": "2020",
+    "incorrectas": [
+      "2018",
+      "2019",
+      "2022"
+    ],
+    "explicacion": "El estado de alarma empezó el 14 de marzo."
+  },
+  {
+    "id": "p-j111",
+    "generacion": "jovenes",
+    "categoria": "actualidad",
+    "dificultad": 1,
+    "pregunta": "¿Quién es rey de España desde 2014?",
+    "correcta": "Felipe VI",
+    "incorrectas": [
+      "Juan Carlos I",
+      "Carlos III",
+      "Felipe V"
+    ],
+    "explicacion": "Fue proclamado el 19 de junio de 2014."
+  },
+  {
+    "id": "p-j112",
+    "generacion": "jovenes",
+    "categoria": "actualidad",
+    "dificultad": 1,
+    "pregunta": "¿Qué reina murió en septiembre de 2022 tras 70 años en el trono?",
+    "correcta": "Isabel II",
+    "incorrectas": [
+      "Margarita de Dinamarca",
+      "Sofía",
+      "Beatriz de Holanda"
+    ],
+    "explicacion": "La sucedió su hijo Carlos III."
+  },
+  {
+    "id": "p-j113",
+    "generacion": "jovenes",
+    "categoria": "actualidad",
+    "dificultad": 2,
+    "pregunta": "¿En qué deporte fue campeona olímpica Carolina Marín?",
+    "correcta": "Bádminton",
+    "incorrectas": [
+      "Tenis de mesa",
+      "Judo",
+      "Taekwondo"
+    ],
+    "explicacion": "Ganó el oro en Río 2016."
+  },
+  {
+    "id": "p-j114",
+    "generacion": "jovenes",
+    "categoria": "actualidad",
+    "dificultad": 2,
+    "pregunta": "¿Qué ciudad acogió en 2021 los Juegos Olímpicos de 2020?",
+    "correcta": "Tokio",
+    "incorrectas": [
+      "Río de Janeiro",
+      "Londres",
+      "Pekín"
+    ],
+    "explicacion": "Se aplazaron un año por la pandemia."
+  },
+  {
+    "id": "p-j115",
+    "generacion": "jovenes",
+    "categoria": "actualidad",
+    "dificultad": 2,
+    "pregunta": "¿Qué catedral reabrió en diciembre de 2024 tras un gran incendio?",
+    "correcta": "Notre Dame de París",
+    "incorrectas": [
+      "La de Colonia",
+      "La de Burgos",
+      "San Pablo de Londres"
+    ],
+    "explicacion": "El incendio fue el 15 de abril de 2019."
+  },
+  {
+    "id": "p-j116",
+    "generacion": "jovenes",
+    "categoria": "actualidad",
+    "dificultad": 2,
+    "pregunta": "¿Qué deporte practica Marc Márquez?",
+    "correcta": "Motociclismo",
+    "incorrectas": [
+      "Fórmula 1",
+      "Ciclismo",
+      "Rallies"
+    ],
+    "explicacion": "Ha sido varias veces campeón del mundo de MotoGP."
+  },
+  {
+    "id": "p-j117",
+    "generacion": "jovenes",
+    "categoria": "actualidad",
+    "dificultad": 3,
+    "pregunta": "¿Qué futbolista ganó el Balón de Oro masculino de 2024?",
+    "correcta": "Rodri",
+    "incorrectas": [
+      "Vinícius",
+      "Bellingham",
+      "Mbappé"
+    ],
+    "explicacion": "Fue el primer español en ganarlo desde Luis Suárez, en 1960."
+  },
+  {
+    "id": "p-j118",
+    "generacion": "jovenes",
+    "categoria": "actualidad",
+    "dificultad": 3,
+    "pregunta": "¿En qué prueba ganó Jordan Díaz el oro en París 2024?",
+    "correcta": "Triple salto",
+    "incorrectas": [
+      "Salto con pértiga",
+      "110 metros vallas",
+      "Lanzamiento de peso"
+    ],
+    "explicacion": "Saltó 17,86 metros."
+  },
+  {
+    "id": "p-j119",
+    "generacion": "jovenes",
+    "categoria": "actualidad",
+    "dificultad": 3,
+    "pregunta": "¿Qué país posó en 2023 una nave cerca del polo sur de la Luna?",
+    "correcta": "India",
+    "incorrectas": [
+      "Japón",
+      "China",
+      "Israel"
+    ],
+    "explicacion": "La misión se llamaba Chandrayaan-3."
+  },
+  {
+    "id": "p-j120",
+    "generacion": "jovenes",
+    "categoria": "actualidad",
+    "dificultad": 3,
+    "pregunta": "¿Qué barco bloqueó el canal de Suez en marzo de 2021?",
+    "correcta": "Ever Given",
+    "incorrectas": [
+      "Costa Concordia",
+      "Prestige",
+      "Queen Mary 2"
+    ],
+    "explicacion": "El portacontenedores estuvo atravesado seis días."
   }
 ]

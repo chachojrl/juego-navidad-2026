@@ -26,7 +26,7 @@ export class Cliente {
     this.s.on('fuera', (m) => { this.fuera = m; });
   }
   pedir(ev, d = {}) { return new Promise((ok, mal) => { const t = setTimeout(() => mal(new Error(`sin respuesta a ${ev}`)), 5000); this.s.emit(ev, d, (r) => { clearTimeout(t); ok(r); }); }); }
-  async crear(nombre) { return this.#ficha(await this.pedir('sala:crear', { nombre })); }
+  async crear(nombre, juego = 'duelo-generaciones') { const r = this.#ficha(await this.pedir('sala:crear', { nombre })); if (r.ok && juego) await this.mandar('juego', { id: juego }); return r; }
   async unirse(codigo, nombre) { return this.#ficha(await this.pedir('sala:unirse', { codigo, nombre })); }
   #ficha(r) { if (r.ok) Object.assign(this, { id: r.id, token: r.token, codigo: r.codigo }); return r; }
   async volver() { if (!this.s.connected) this.abrir(); return this.pedir('sala:reconectar', { codigo: this.codigo, token: this.token }); }
@@ -40,15 +40,27 @@ const uno = (l) => l[Math.floor(Math.random() * l.length)];
 /** Bot que juega como una persona: vota, responde, inventa, ordena y a veces usa comodines. */
 export function automatizar(c, { retraso = 25 } = {}) {
   let ultima = null; c.errores = [];
+  // En «El saco de palabras» quien explica va cantando aciertos hasta que se le acaba el turno.
+  const explicar = async (clave) => {
+    for (;;) {
+      await espera(retraso * (0.5 + Math.random())); const p = c.estado.juego, y = c.estado.yo.juego;
+      if (c.quieto || `${p?.fase}:${p?.nFase}` !== clave || !y?.carta || !y.puede) return;
+      if (c.estado.sala.pausa) continue;
+      const r = await c.jugar(!y.ultima && Math.random() < 0.25 ? 'pasar' : 'acertada', { n: y.carta.n });
+      if (!r.ok && !/ya ha pasado|fase ha cambiado|última|pausa|otra persona|quien explica/.test(r.error)) c.errores.push(`turno: ${r.error}`);
+    }
+  };
   const actuar = async (e) => {
     const p = e.juego, y = e.yo?.juego;
     if (!p || !y?.puede || y.hecho || e.sala.pausa) return;
-    const clave = `${p.fase}:${p.nFase}`; if (ultima === clave) return; ultima = clave;
+    const clave = `${p.fase}:${p.nFase}`; if (ultima === clave) return;
+    if (p.fase === 'turno') { ultima = clave; await explicar(clave); return; } ultima = clave;
     await espera(Math.random() * retraso); if (c.quieto) return;
     const libre = () => uno(p.q.opciones.map((_, i) => i).filter((i) => !c.estado.juego.q?.ocultas?.includes(i)));
     const com = c.estado.yo.juego?.comodines?.find((x) => !x.bloqueo && x.tipo !== 'escudo');
     if (com && Math.random() < 0.3) await c.jugar('comodin', { tipo: com.tipo });
     const d = { tutorial: () => ['listo'], elegir: () => ['votar', { valor: uno(p.atacables) }], apuesta: () => ['votar', { valor: 0 }], dueloPrediccion: () => ['votar', { valor: uno(['jovenes', 'mayores']) }],
+      escribir: () => ['escribir', { palabras: Array.from({ length: y.escribe.cuantas }, () => `Cosa ${Math.floor(Math.random() * 1e6)}`) }], preparar: () => ['listo'],
       diccEscribir: () => ['escribir', { texto: `Cosa inventada número ${Math.random()}` }], linea: () => ['ordenar', { orden: [0, 1, 2, 3, 4].sort(() => Math.random() - 0.5) }], pista: () => ['intentar', Math.random() < 0.5 ? { paso: true } : { texto: 'Turrón' }] };
     d.roboLinea = d.linea;
     const [t, x] = d[p.fase]?.() || ['responder', { opcion: libre() }];
@@ -60,10 +72,13 @@ export function automatizar(c, { retraso = 25 } = {}) {
   c.alEstado = (e) => { c.vistos.push(e.juego?.fase); const n = c.cortes; actuar(e).catch((x) => { if (n === c.cortes) c.errores.push(x.message); }); }; // un corte a propósito deja acciones sin respuesta
 }
 /** Sala con n bots repartidos en dos equipos. */
-export async function salaDe(url, n, { corta = true, tutorial = true } = {}) {
-  const l = []; const a = new Cliente(url); const r = await a.crear('Bot 1'); if (!r.ok) throw new Error(r.error); l.push(a);
+export async function salaDe(url, n, { corta = true, tutorial = true, juego = 'duelo-generaciones', opciones = {} } = {}) {
+  const l = []; const a = new Cliente(url); const r = await a.crear('Bot 1', juego); if (!r.ok) throw new Error(r.error); l.push(a);
   for (let i = 2; i <= n; i++) { const c = new Cliente(url); const x = await c.unirse(r.codigo, `Bot ${i}`); if (!x.ok) throw new Error(x.error); l.push(c); }
-  await Promise.all(l.map((c, i) => c.equipo(i % 2 ? 'mayores' : 'jovenes')));
+  const eq = juego === 'duelo-generaciones' ? ['jovenes', 'mayores'] : ['estrellas', 'abetos'];
+  await Promise.all(l.map((c, i) => c.equipo(eq[i % 2])));
+  for (const [id, valor] of Object.entries(opciones)) await a.mandar('opcion', { id, valor });
+  if (juego !== 'duelo-generaciones') return l;
   await a.mandar('opcion', { id: 'turnos', valor: corta ? 6 : 12 }); await a.mandar('opcion', { id: 'tutorial', valor: tutorial });
   return l;
 }

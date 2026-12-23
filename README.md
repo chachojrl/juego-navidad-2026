@@ -2,7 +2,10 @@
 
 Una web de juegos para la noche del 24. **Un ordenador hace de servidor** y los demás entran con el navegador del móvil, sin instalar nada. La tele puede mostrar el tablero. Una vez instalado, no necesita internet, solo la wifi de casa.
 
-Primer juego: **Duelo de generaciones**, Jóvenes contra Mayores (de 2 a 30 personas, 35 a 45 minutos).
+Quien crea la sala elige a qué se juega, y puede cambiar entre partidas sin perder el ranking de la noche:
+
+- **Duelo de generaciones**: concurso de Jóvenes contra Mayores (de 2 a 30 personas, 35 a 45 minutos).
+- **El saco de palabras**: uno explica y su equipo adivina en voz alta, con frases, con una palabra y con mímica (de 4 a 30 personas, unos 25 minutos).
 
 ## Instalar (hazlo hoy, con internet)
 
@@ -35,16 +38,16 @@ npm start
 
 Verás un QR y varias direcciones. **No cierres esa ventana** en toda la noche.
 
-1. En tu móvil u ordenador, abre la dirección «Para todos» y pulsa **Crear sala**. Quien la crea es el anfitrión.
+1. En tu móvil u ordenador, abre la dirección «Para todos» y pulsa **Crear sala**. Quien la crea es el anfitrión y elige el juego.
 2. Los demás escanean el QR de la sala o escriben la dirección y el código de 5 letras.
 3. En el ordenador o la tele, abre la misma dirección, pulsa **Solo mostrar el tablero** y escribe el código. Enseña el tablero y los resultados, pero no juega ni cuenta como jugador. Puede ser el mismo ordenador que hace de servidor (`http://localhost:3000`).
-4. Cada uno elige equipo y el anfitrión pulsa **Empezar la partida**.
+4. Cada uno elige equipo (en El saco de palabras, el anfitrión también puede repartirlos al azar) y el anfitrión pulsa **Empezar la partida**.
 
 El botón **?** explica el objetivo y las reglas en cualquier momento.
 
-El botón de la corona abre los controles del anfitrión: pausar, saltar fase, dar 30 segundos, cambiar la pregunta, ir más despacio o más rápido, añadir turnos, ir hacia el final, mover o expulsar jugadores, dar el mando a otra persona y cerrar la sala. El anfitrión juega sin ventaja: no ve nada oculto, sus cambios se anuncian a todos y, si salta una fase en la que alguien está jugando, quedan 5 segundos para terminar.
+El botón de la corona abre los controles del anfitrión: pausar, saltar fase, dar 30 segundos, los controles propios de cada juego (cambiar la pregunta, ir más despacio, acortar la partida…), mover o expulsar jugadores, dar el mando a otra persona y cerrar la sala. El anfitrión juega sin ventaja: no ve nada oculto, sus cambios se anuncian a todos y, si salta una fase en la que alguien está jugando, quedan 5 segundos para terminar.
 
-Antes de empezar también elige la duración, el tiempo para pensar, qué pruebas salen, si hay apuestas y el **paso entre pruebas**: automático o «Cuando diga el anfitrión», que deja las respuestas en pantalla hasta que pulse **Continuar**. El sonido empieza apagado; se activa con el altavoz.
+Antes de empezar también elige los ajustes. En Duelo de generaciones son la duración, el tiempo para pensar, qué pruebas salen, si hay apuestas y el **paso entre pruebas**: automático o «Cuando diga el anfitrión», que deja las respuestas en pantalla hasta que pulse **Continuar**. El sonido empieza apagado; se activa con el altavoz.
 
 Para apagar: `Ctrl + C` en la terminal. Las salas se guardan en `data/`. Si el servidor se reinicia, la partida vuelve **en pausa** y el anfitrión pulsa **Reanudar**.
 
@@ -119,13 +122,24 @@ Detalles que decidimos por sencillez:
 
 ### ¿Se repiten las preguntas?
 
-No hasta que se agotan, aunque cambiéis de sala o reiniciéis el servidor: hay para unas seis partidas completas. Después vuelven primero las que hace más tiempo que salieron.
+No hasta que se agotan, aunque cambiéis de sala o reiniciéis el servidor: las preguntas (120 por generación) dan para unas doce partidas completas y las líneas temporales, para unas ocho. Después vuelven primero las que hace más tiempo que salieron.
 
 El ordenador lo apunta en `data/historial.json`, sin nombres ni datos de nadie. Para empezar de cero, apaga el servidor y borra ese archivo.
 
 ### Cambiar preguntas y tiempos
 
 Todo está en `games/duelo-generaciones/contenido/`, en JSON que se edita con el Bloc de notas (guarda en UTF-8). `ajustes.json` tiene los segundos de cada fase. Reinicia al terminar. Si falta una coma, el juego se desactiva y la terminal dice en qué archivo.
+
+## Cómo se juega a El saco de palabras
+
+- Dos equipos mezclados, Estrellas y Abetos. Por turnos, una persona ve palabras en su móvil y su equipo las adivina **en voz alta** antes de que acabe el tiempo.
+- Se juega tres veces con las mismas palabras: con frases, con **una sola palabra** y con **mímica**. Cada ronda acaba al vaciar el saco.
+- Quien explica pulsa **¡Acertada!**, **Pasar** o **Deshacer**. Cada acierto es un punto para el equipo.
+- El equipo rival ve la palabra para vigilar. Si lo vota más de la mitad, pita **falta** y la palabra vuelve al saco.
+- Las palabras pueden ser las del juego, las que escribáis vosotros (anécdotas, motes, familiares) o mitad y mitad.
+- En el ranking de la noche, cada persona suma 10 puntos por acierto de su equipo y 40 por cada uno que consigue explicando.
+
+Las palabras están en `games/saco-de-palabras/contenido/palabras.json`. Tampoco se repiten hasta agotarse: hay para siete partidas de 30.
 
 ## Configuración (.env)
 
@@ -145,4 +159,4 @@ npm install
 npm test
 ```
 
-`npm test` incluye partidas completas jugadas por bots con 2, 10 y 30 jugadores. Tarda menos de un minuto. Para añadir juegos, lee [CREAR_JUEGO.md](CREAR_JUEGO.md).
+`npm test` incluye partidas completas jugadas por bots con 2, 10 y 30 jugadores (4, 10 y 30 en El saco de palabras). Tarda menos de un minuto. Para añadir juegos, lee [CREAR_JUEGO.md](CREAR_JUEGO.md).

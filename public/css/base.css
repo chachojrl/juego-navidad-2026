@@ -60,7 +60,7 @@ input, textarea { width: 100%; min-height: 54px; padding: 10px 14px; border: 2px
 .vestibulo { padding: 18px 14px; display: grid; gap: 28px; } .bloque { display: grid; gap: 12px; }
 .invita { display: flex; gap: 16px; justify-content: space-between; align-items: flex-start; } .invita > div { display: grid; gap: 8px; min-width: 0; } .direccion { overflow-wrap: anywhere; } .qr { background: #fff; border-radius: 10px; flex: none; } .invita .qr { width: 132px; height: 132px; }
 .enlace-tele { display: inline-flex; align-items: center; gap: 8px; padding: 10px 0; }
-.catalogo { display: grid; gap: 12px; } .juego { display: grid; gap: 4px; text-align: left; } .juego.elegido { border-color: var(--luz); }
+.catalogo { display: grid; gap: 12px; } .juego { display: grid; gap: 4px; text-align: left; } .juego { color: inherit; } .juego strong { font: 400 1.35rem/1.15 var(--rotulo); } .juego.elegido { border-color: var(--luz); } .juego-marca { color: var(--luz); font-weight: 700; }
 .equipos { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .equipo { display: grid; justify-items: center; align-content: center; gap: 4px; min-height: 128px; padding: 14px 8px; border: 3px solid var(--color, var(--linea)); border-radius: 16px; background: var(--noche); color: var(--color, inherit); overflow-wrap: anywhere; text-align: center; } .equipo .icono { width: 44px; height: 44px; } .equipo strong { font: 400 1.35rem/1.1 var(--rotulo); } .equipo.elegido { background: var(--color); color: var(--tinta); }
 .eq-jovenes { --color: var(--jovenes); } .eq-mayores { --color: var(--mayores); }

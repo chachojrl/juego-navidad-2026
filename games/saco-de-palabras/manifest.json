@@ -1,0 +1,38 @@
+{
+  "id": "saco-de-palabras",
+  "nombre": "El saco de palabras",
+  "descripcion": "Haz que tu equipo adivine las palabras del saco: primero explicándolas, luego con una sola palabra y al final con mímica.",
+  "minJugadores": 4,
+  "minPorEquipo": 2,
+  "equiposAlAzar": true,
+  "duracion": "Unos 25 minutos",
+  "equipos": [
+    { "id": "estrellas", "nombre": "Estrellas", "icono": "estrella", "color": "#ffc247" },
+    { "id": "abetos", "nombre": "Abetos", "icono": "abeto", "color": "#8fe3b0" }
+  ],
+  "ayuda": {
+    "objetivo": "Adivinar más palabras que el otro equipo. Cada palabra acertada vale un punto.",
+    "resumen": ["Por turnos, una persona ve palabras en su móvil y su equipo las adivina en voz alta.", "Tiene menos de un minuto para conseguir todas las que pueda.", "Se juega tres veces con las mismas palabras: con frases, con una sola palabra y con mímica.", "Gana el equipo que acierte más palabras sumando las tres rondas."],
+    "secciones": [
+      { "titulo": "Las tres rondas", "puntos": ["Ronda 1, con frases: di lo que quieras menos la palabra, una parte de ella o su traducción.", "Ronda 2, una sola palabra: solo puedes decir una por cada tarjeta.", "Ronda 3, mímica: solo gestos, sin hablar ni hacer ruidos.", "Las palabras son las mismas en las tres rondas, así que fijaos bien en la primera."] },
+      { "titulo": "Si te toca explicar", "puntos": ["Pulsa «Estoy listo» cuando tu equipo te mire.", "Pulsa «¡Acertada!» en cuanto alguien de tu equipo la diga.", "Si te atascas, pulsa «Pasar»: la palabra vuelve al saco.", "Si te equivocas de botón, pulsa «Deshacer»."] },
+      { "titulo": "Si explica el rival", "puntos": ["Veis la palabra en el móvil para vigilar. ¡No la digáis!", "Si hace trampa, pulsad «¡Falta!». Si lo pulsa más de la mitad del equipo, la palabra vuelve al saco sin puntuar."] },
+      { "titulo": "Final", "puntos": ["Cada ronda termina cuando se vacía el saco.", "Si empatáis, ganáis los dos equipos."] }
+    ]
+  },
+  "controles": [
+    { "id": "quitar", "etiqueta": "Quitar esta palabra", "ayuda": "No vuelve a salir en la partida" },
+    { "id": "relevo", "etiqueta": "Que explique otro", "ayuda": "Otra persona del mismo equipo" },
+    { "id": "calma", "etiqueta": "Turnos más largos", "ayuda": "15 segundos más por turno" },
+    { "id": "prisa", "etiqueta": "Turnos más cortos", "ayuda": "15 segundos menos por turno" },
+    { "id": "acortar", "etiqueta": "Que sea la última ronda", "ayuda": "La partida acaba al vaciar el saco" }
+  ],
+  "opciones": [
+    { "id": "palabras", "etiqueta": "Palabras del saco", "defecto": "juego", "valores": [
+      { "valor": "juego", "etiqueta": "Las del juego" }, { "valor": "mezcla", "etiqueta": "Mitad y mitad" }, { "valor": "propias", "etiqueta": "Las escribís vosotros" } ] },
+    { "id": "cartas", "etiqueta": "Cuántas palabras", "defecto": 30, "valores": [
+      { "valor": 18, "etiqueta": "18, partida corta" }, { "valor": 30, "etiqueta": "30" }, { "valor": 42, "etiqueta": "42, partida larga" } ] },
+    { "id": "segundos", "etiqueta": "Segundos por turno", "defecto": 45, "valores": [
+      { "valor": 30, "etiqueta": "30" }, { "valor": 45, "etiqueta": "45" }, { "valor": 60, "etiqueta": "60" } ] }
+  ]
+}

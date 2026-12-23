@@ -32,7 +32,7 @@ export function validarManifiesto(m, carpeta) {
   }
   if (m.equipos) {
     exigir(Array.isArray(m.equipos) && m.equipos.length >= 2, '"equipos" necesita al menos dos');
-    for (const e of m.equipos) exigir(ID.test(e.id || '') && e.nombre, 'cada equipo necesita "id" y "nombre"');
+    for (const e of m.equipos) { exigir(ID.test(e.id || '') && e.nombre, 'cada equipo necesita "id" y "nombre"'); exigir(e.color === undefined || /^#[0-9a-f]{6}$/i.test(e.color), `el color de "${e.id}" debe ser como #ffc247`); }
     m.minPorEquipo ??= 1;
   }
   return m;
