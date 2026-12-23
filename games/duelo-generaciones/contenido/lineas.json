@@ -1,0 +1,582 @@
+[
+  {
+    "id": "l-01",
+    "categoria": "tecnologia",
+    "dificultad": 1,
+    "titulo": "Hablar a distancia",
+    "hechos": [
+      {
+        "texto": "Gutenberg imprime la Biblia",
+        "anio": 1455
+      },
+      {
+        "texto": "Morse envía su primer telegrama público",
+        "anio": 1844
+      },
+      {
+        "texto": "Bell patenta el teléfono",
+        "anio": 1876
+      },
+      {
+        "texto": "Primera emisión regular de TVE",
+        "anio": 1956
+      },
+      {
+        "texto": "Sale el primer iPhone",
+        "anio": 2007
+      }
+    ],
+    "explicacion": "Solo cuenta el orden, no acertar el año."
+  },
+  {
+    "id": "l-02",
+    "categoria": "musica",
+    "dificultad": 2,
+    "titulo": "Aparatos para oír música",
+    "hechos": [
+      {
+        "texto": "Edison inventa el fonógrafo",
+        "anio": 1877
+      },
+      {
+        "texto": "Sale el disco LP de vinilo",
+        "anio": 1948
+      },
+      {
+        "texto": "Philips presenta el casete",
+        "anio": 1963
+      },
+      {
+        "texto": "Sony lanza el Walkman",
+        "anio": 1979
+      },
+      {
+        "texto": "Apple lanza el iPod",
+        "anio": 2001
+      }
+    ],
+    "explicacion": "Solo cuenta el orden, no acertar el año."
+  },
+  {
+    "id": "l-03",
+    "categoria": "tecnologia",
+    "dificultad": 1,
+    "titulo": "Historia de los videojuegos",
+    "hechos": [
+      {
+        "texto": "Pong",
+        "anio": 1972
+      },
+      {
+        "texto": "Pac-Man",
+        "anio": 1980
+      },
+      {
+        "texto": "Super Mario Bros.",
+        "anio": 1985
+      },
+      {
+        "texto": "Primera PlayStation",
+        "anio": 1994
+      },
+      {
+        "texto": "Versión completa de Minecraft",
+        "anio": 2011
+      }
+    ],
+    "explicacion": "Solo cuenta el orden, no acertar el año."
+  },
+  {
+    "id": "l-04",
+    "categoria": "tecnologia",
+    "dificultad": 3,
+    "titulo": "Gigantes de internet",
+    "hechos": [
+      {
+        "texto": "Se funda Google",
+        "anio": 1998
+      },
+      {
+        "texto": "Nace Facebook",
+        "anio": 2004
+      },
+      {
+        "texto": "Se crea YouTube",
+        "anio": 2005
+      },
+      {
+        "texto": "Sale WhatsApp",
+        "anio": 2009
+      },
+      {
+        "texto": "Se lanza Instagram",
+        "anio": 2010
+      }
+    ],
+    "explicacion": "Solo cuenta el orden, no acertar el año."
+  },
+  {
+    "id": "l-05",
+    "categoria": "actualidad",
+    "dificultad": 1,
+    "titulo": "España en democracia",
+    "hechos": [
+      {
+        "texto": "Referéndum de la Constitución",
+        "anio": 1978
+      },
+      {
+        "texto": "Entrada en la Comunidad Europea",
+        "anio": 1986
+      },
+      {
+        "texto": "Juegos Olímpicos de Barcelona",
+        "anio": 1992
+      },
+      {
+        "texto": "Llegan las monedas y billetes de euro",
+        "anio": 2002
+      },
+      {
+        "texto": "España gana su primer Mundial masculino",
+        "anio": 2010
+      }
+    ],
+    "explicacion": "Solo cuenta el orden, no acertar el año."
+  },
+  {
+    "id": "l-06",
+    "categoria": "pantalla",
+    "dificultad": 2,
+    "titulo": "Un siglo de cine",
+    "hechos": [
+      {
+        "texto": "Primera proyección pública de los Lumière en París",
+        "anio": 1895
+      },
+      {
+        "texto": "El cantor de jazz, pionera del sonoro",
+        "anio": 1927
+      },
+      {
+        "texto": "Lo que el viento se llevó",
+        "anio": 1939
+      },
+      {
+        "texto": "La guerra de las galaxias",
+        "anio": 1977
+      },
+      {
+        "texto": "Toy Story",
+        "anio": 1995
+      }
+    ],
+    "explicacion": "Solo cuenta el orden, no acertar el año."
+  },
+  {
+    "id": "l-07",
+    "categoria": "actualidad",
+    "dificultad": 2,
+    "titulo": "La carrera espacial",
+    "hechos": [
+      {
+        "texto": "Se lanza el Sputnik",
+        "anio": 1957
+      },
+      {
+        "texto": "Gagarin viaja al espacio",
+        "anio": 1961
+      },
+      {
+        "texto": "El Apolo 11 llega a la Luna",
+        "anio": 1969
+      },
+      {
+        "texto": "Se lanza el telescopio Hubble",
+        "anio": 1990
+      },
+      {
+        "texto": "Se lanza el telescopio James Webb",
+        "anio": 2021
+      }
+    ],
+    "explicacion": "Solo cuenta el orden, no acertar el año."
+  },
+  {
+    "id": "l-08",
+    "categoria": "musica",
+    "dificultad": 2,
+    "titulo": "España en Eurovisión",
+    "hechos": [
+      {
+        "texto": "Massiel gana con «La, la, la»",
+        "anio": 1968
+      },
+      {
+        "texto": "Mocedades canta «Eres tú»",
+        "anio": 1973
+      },
+      {
+        "texto": "Rosa canta «Europe's Living a Celebration»",
+        "anio": 2002
+      },
+      {
+        "texto": "Rodolfo Chikilicuatre canta «Baila el Chiki-chiki»",
+        "anio": 2008
+      },
+      {
+        "texto": "Chanel canta «SloMo»",
+        "anio": 2022
+      }
+    ],
+    "explicacion": "Solo cuenta el orden, no acertar el año."
+  },
+  {
+    "id": "l-09",
+    "categoria": "pantalla",
+    "dificultad": 2,
+    "titulo": "Clásicos de Disney",
+    "hechos": [
+      {
+        "texto": "Blancanieves y los siete enanitos",
+        "anio": 1937
+      },
+      {
+        "texto": "Bambi",
+        "anio": 1942
+      },
+      {
+        "texto": "La sirenita",
+        "anio": 1989
+      },
+      {
+        "texto": "El rey león",
+        "anio": 1994
+      },
+      {
+        "texto": "Frozen",
+        "anio": 2013
+      }
+    ],
+    "explicacion": "Solo cuenta el orden, no acertar el año."
+  },
+  {
+    "id": "l-10",
+    "categoria": "vida",
+    "dificultad": 3,
+    "titulo": "Juguetes de siempre",
+    "hechos": [
+      {
+        "texto": "Parker Brothers publica el Monopoly",
+        "anio": 1935
+      },
+      {
+        "texto": "LEGO patenta su ladrillo actual",
+        "anio": 1958
+      },
+      {
+        "texto": "Ernő Rubik inventa su cubo",
+        "anio": 1974
+      },
+      {
+        "texto": "Nintendo lanza la Game Boy",
+        "anio": 1989
+      },
+      {
+        "texto": "Sale el Tamagotchi",
+        "anio": 1996
+      }
+    ],
+    "explicacion": "Solo cuenta el orden, no acertar el año."
+  },
+  {
+    "id": "l-11",
+    "categoria": "pantalla",
+    "dificultad": 2,
+    "titulo": "La tele en España",
+    "hechos": [
+      {
+        "texto": "Primera emisión regular de TVE",
+        "anio": 1956
+      },
+      {
+        "texto": "Se estrena «Un, dos, tres... responda otra vez»",
+        "anio": 1972
+      },
+      {
+        "texto": "Se estrena «Verano azul»",
+        "anio": 1981
+      },
+      {
+        "texto": "Empieza Antena 3",
+        "anio": 1990
+      },
+      {
+        "texto": "Se estrena «Operación Triunfo»",
+        "anio": 2001
+      }
+    ],
+    "explicacion": "Solo cuenta el orden, no acertar el año."
+  },
+  {
+    "id": "l-12",
+    "categoria": "vida",
+    "dificultad": 3,
+    "titulo": "Historia de la Navidad",
+    "hechos": [
+      {
+        "texto": "Primer sorteo de Navidad de la lotería, en Cádiz",
+        "anio": 1812
+      },
+      {
+        "texto": "Se canta por primera vez «Noche de paz»",
+        "anio": 1818
+      },
+      {
+        "texto": "Dickens publica «Cuento de Navidad»",
+        "anio": 1843
+      },
+      {
+        "texto": "Se estrena «¡Qué bello es vivir!»",
+        "anio": 1946
+      },
+      {
+        "texto": "Se estrena «Solo en casa»",
+        "anio": 1990
+      }
+    ],
+    "explicacion": "Solo cuenta el orden, no acertar el año."
+  },
+  {
+    "id": "l-13",
+    "categoria": "tecnologia",
+    "dificultad": 2,
+    "titulo": "Así creció internet",
+    "hechos": [
+      {
+        "texto": "Primer correo electrónico entre ordenadores en red",
+        "anio": 1971
+      },
+      {
+        "texto": "Berners-Lee propone la web",
+        "anio": 1989
+      },
+      {
+        "texto": "Se funda Google",
+        "anio": 1998
+      },
+      {
+        "texto": "Nace la Wikipedia",
+        "anio": 2001
+      },
+      {
+        "texto": "Se abre ChatGPT al público",
+        "anio": 2022
+      }
+    ],
+    "explicacion": "Solo cuenta el orden, no acertar el año."
+  },
+  {
+    "id": "l-14",
+    "categoria": "actualidad",
+    "dificultad": 2,
+    "titulo": "Hazañas del deporte español",
+    "hechos": [
+      {
+        "texto": "Manolo Santana gana Wimbledon",
+        "anio": 1966
+      },
+      {
+        "texto": "España organiza su Mundial de fútbol",
+        "anio": 1982
+      },
+      {
+        "texto": "Induráin gana su primer Tour",
+        "anio": 1991
+      },
+      {
+        "texto": "Nadal gana su primer Roland Garros",
+        "anio": 2005
+      },
+      {
+        "texto": "La selección femenina gana el Mundial",
+        "anio": 2023
+      }
+    ],
+    "explicacion": "Solo cuenta el orden, no acertar el año."
+  },
+  {
+    "id": "l-15",
+    "categoria": "pantalla",
+    "dificultad": 3,
+    "titulo": "Series que marcaron época",
+    "hechos": [
+      {
+        "texto": "Se estrena «Los Simpson» como serie",
+        "anio": 1989
+      },
+      {
+        "texto": "Se estrena «Friends»",
+        "anio": 1994
+      },
+      {
+        "texto": "Se estrena «Perdidos»",
+        "anio": 2004
+      },
+      {
+        "texto": "Se estrena «Juego de tronos»",
+        "anio": 2011
+      },
+      {
+        "texto": "Se estrena «El juego del calamar»",
+        "anio": 2021
+      }
+    ],
+    "explicacion": "Solo cuenta el orden, no acertar el año."
+  },
+  {
+    "id": "l-16",
+    "categoria": "vida",
+    "dificultad": 3,
+    "titulo": "Viajar cada vez más rápido",
+    "hechos": [
+      {
+        "texto": "Primer tren de la península, Barcelona-Mataró",
+        "anio": 1848
+      },
+      {
+        "texto": "Primer vuelo de los hermanos Wright",
+        "anio": 1903
+      },
+      {
+        "texto": "Se inaugura el metro de Madrid",
+        "anio": 1919
+      },
+      {
+        "texto": "Sale el SEAT 600",
+        "anio": 1957
+      },
+      {
+        "texto": "Primer AVE, Madrid-Sevilla",
+        "anio": 1992
+      }
+    ],
+    "explicacion": "Solo cuenta el orden, no acertar el año."
+  },
+  {
+    "id": "l-17",
+    "categoria": "musica",
+    "dificultad": 1,
+    "titulo": "Canciones que todos tarareamos",
+    "hechos": [
+      {
+        "texto": "«Mediterráneo», de Serrat",
+        "anio": 1971
+      },
+      {
+        "texto": "«Hijo de la luna», de Mecano",
+        "anio": 1986
+      },
+      {
+        "texto": "«Corazón partío», de Alejandro Sanz",
+        "anio": 1997
+      },
+      {
+        "texto": "«Aserejé», de Las Ketchup",
+        "anio": 2002
+      },
+      {
+        "texto": "«Despacito», de Luis Fonsi",
+        "anio": 2017
+      }
+    ],
+    "explicacion": "Solo cuenta el orden, no acertar el año."
+  },
+  {
+    "id": "l-18",
+    "categoria": "tecnologia",
+    "dificultad": 3,
+    "titulo": "La vida del móvil",
+    "hechos": [
+      {
+        "texto": "Primera llamada con un móvil de mano",
+        "anio": 1973
+      },
+      {
+        "texto": "Primer SMS de la historia",
+        "anio": 1992
+      },
+      {
+        "texto": "Sale el primer iPhone",
+        "anio": 2007
+      },
+      {
+        "texto": "Sale WhatsApp",
+        "anio": 2009
+      },
+      {
+        "texto": "Nace Bizum",
+        "anio": 2016
+      }
+    ],
+    "explicacion": "Solo cuenta el orden, no acertar el año."
+  },
+  {
+    "id": "l-19",
+    "categoria": "actualidad",
+    "dificultad": 3,
+    "titulo": "Libros inolvidables",
+    "hechos": [
+      {
+        "texto": "Primera parte del «Quijote»",
+        "anio": 1605
+      },
+      {
+        "texto": "«Frankenstein», de Mary Shelley",
+        "anio": 1818
+      },
+      {
+        "texto": "«El principito»",
+        "anio": 1943
+      },
+      {
+        "texto": "«Cien años de soledad»",
+        "anio": 1967
+      },
+      {
+        "texto": "«Harry Potter y la piedra filosofal»",
+        "anio": 1997
+      }
+    ],
+    "explicacion": "Solo cuenta el orden, no acertar el año."
+  },
+  {
+    "id": "l-20",
+    "categoria": "actualidad",
+    "dificultad": 1,
+    "titulo": "Grandes avances de la ciencia",
+    "hechos": [
+      {
+        "texto": "Jenner prueba la vacuna de la viruela",
+        "anio": 1796
+      },
+      {
+        "texto": "Röntgen descubre los rayos X",
+        "anio": 1895
+      },
+      {
+        "texto": "Fleming descubre la penicilina",
+        "anio": 1928
+      },
+      {
+        "texto": "Se publica la doble hélice del ADN",
+        "anio": 1953
+      },
+      {
+        "texto": "Nace la oveja Dolly",
+        "anio": 1996
+      }
+    ],
+    "explicacion": "Solo cuenta el orden, no acertar el año."
+  }
+]

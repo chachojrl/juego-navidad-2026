@@ -1,0 +1,68 @@
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { io } from 'socket.io-client';
+import { crearApp } from '../server/app.js';
+
+export const espera = (ms) => new Promise((r) => setTimeout(r, ms));
+export async function hasta(cond, que = 'condición', ms = 8000) {
+  const fin = Date.now() + ms;
+  while (Date.now() < fin) { let v; try { v = cond(); } catch { v = null; } if (v) return v; await espera(10); }
+  throw new Error(`No se cumplió a tiempo: ${que}`);
+}
+export const carpeta = () => fs.mkdtempSync(path.join(os.tmpdir(), 'nochebuena-'));
+export async function servidor(extra = {}) {
+  const a = await crearApp({ puerto: 0, host: '127.0.0.1', dirDatos: carpeta(), msGraciaDesconexion: 150, msRelevoAnfitrion: 400, accionesPorSegundo: 1000, rafagaAcciones: 1000, maxSalasPorIp: 100, forzarHttps: false, urlPublica: '', ...extra });
+  const puerto = await a.escuchar();
+  return Object.assign(a, { url: `http://127.0.0.1:${puerto}`, puertoReal: puerto });
+}
+export class Cliente {
+  constructor(url) {
+    this.url = url; this.estado = null; this.fuera = null; this.vistos = []; this.abrir();
+  }
+  abrir() {
+    this.s = io(this.url, { transports: ['websocket'], forceNew: true, reconnection: false });
+    this.s.on('estado', (e) => { this.estado = e; this.alEstado?.(e); });
+    this.s.on('fuera', (m) => { this.fuera = m; });
+  }
+  pedir(ev, d = {}) { return new Promise((ok, mal) => { const t = setTimeout(() => mal(new Error(`sin respuesta a ${ev}`)), 5000); this.s.emit(ev, d, (r) => { clearTimeout(t); ok(r); }); }); }
+  async crear(nombre) { return this.#ficha(await this.pedir('sala:crear', { nombre })); }
+  async unirse(codigo, nombre) { return this.#ficha(await this.pedir('sala:unirse', { codigo, nombre })); }
+  #ficha(r) { if (r.ok) Object.assign(this, { id: r.id, token: r.token, codigo: r.codigo }); return r; }
+  async volver() { if (!this.s.connected) this.abrir(); return this.pedir('sala:reconectar', { codigo: this.codigo, token: this.token }); }
+  equipo(e) { return this.pedir('sala:equipo', { equipo: e }); }
+  mandar(orden, d = {}) { return this.pedir('anfitrion', { orden, ...d }); }
+  jugar(tipo, datos = {}) { return this.pedir('juego:accion', { tipo, datos }); }
+  cortar() { this.s.disconnect(); }
+}
+
+const uno = (l) => l[Math.floor(Math.random() * l.length)];
+/** Bot que juega como una persona: vota, responde, inventa, ordena y a veces usa comodines. */
+export function automatizar(c, { retraso = 25 } = {}) {
+  let ultima = null; c.errores = [];
+  const actuar = async (e) => {
+    const p = e.juego, y = e.yo?.juego;
+    if (!p || !y?.puede || y.hecho || e.sala.pausa) return;
+    const clave = `${p.fase}:${p.nFase}`; if (ultima === clave) return; ultima = clave;
+    await espera(Math.random() * retraso); if (c.quieto) return;
+    const libre = () => uno(p.q.opciones.map((_, i) => i).filter((i) => !c.estado.juego.q?.ocultas?.includes(i)));
+    const com = c.estado.yo.juego?.comodines?.find((x) => !x.bloqueo && x.tipo !== 'escudo');
+    if (com && Math.random() < 0.3) await c.jugar('comodin', { tipo: com.tipo });
+    const d = { tutorial: () => ['listo'], elegir: () => ['votar', { valor: uno(p.atacables) }], apuesta: () => ['votar', { valor: 0 }], dueloPrediccion: () => ['votar', { valor: uno(['jovenes', 'mayores']) }],
+      diccEscribir: () => ['escribir', { texto: `Cosa inventada número ${Math.random()}` }], linea: () => ['ordenar', { orden: [0, 1, 2, 3, 4].sort(() => Math.random() - 0.5) }], pista: () => ['intentar', Math.random() < 0.5 ? { paso: true } : { texto: 'Turrón' }] };
+    d.roboLinea = d.linea;
+    const [t, x] = d[p.fase]?.() || ['responder', { opcion: libre() }];
+    let r = await c.jugar(t, x);
+    if (!r.ok && t === 'responder' && /opción/.test(r.error)) r = await c.jugar(t, { opcion: libre() });
+    if (!r.ok && !/fase ha cambiado|no es para ti|pausa|Ninguna|ninguna|otro equipo|Ya has/.test(r.error)) c.errores.push(`${p.fase}: ${r.error}`);
+  };
+  c.alEstado = (e) => { c.vistos.push(e.juego?.fase); actuar(e).catch((x) => c.errores.push(x.message)); };
+}
+/** Sala con n bots repartidos en dos equipos. */
+export async function salaDe(url, n, { corta = true, tutorial = true } = {}) {
+  const l = []; const a = new Cliente(url); const r = await a.crear('Bot 1'); if (!r.ok) throw new Error(r.error); l.push(a);
+  for (let i = 2; i <= n; i++) { const c = new Cliente(url); const x = await c.unirse(r.codigo, `Bot ${i}`); if (!x.ok) throw new Error(x.error); l.push(c); }
+  await Promise.all(l.map((c, i) => c.equipo(i % 2 ? 'mayores' : 'jovenes')));
+  await a.mandar('opcion', { id: 'turnos', valor: corta ? 6 : 12 }); await a.mandar('opcion', { id: 'tutorial', valor: tutorial });
+  return l;
+}

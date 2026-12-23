@@ -1,0 +1,842 @@
+[
+  {
+    "id": "p-j01",
+    "generacion": "jovenes",
+    "categoria": "musica",
+    "dificultad": 1,
+    "pregunta": "¿Qué cantante catalana publicó «El mal querer» y «Motomami»?",
+    "correcta": "Rosalía",
+    "incorrectas": [
+      "Aitana",
+      "Lola Índigo",
+      "Amaia"
+    ],
+    "explicacion": "«El mal querer» salió en 2018 y «Motomami», en 2022."
+  },
+  {
+    "id": "p-j02",
+    "generacion": "jovenes",
+    "categoria": "musica",
+    "dificultad": 1,
+    "pregunta": "¿Quién canta en la sesión de Bizarrap «las mujeres ya no lloran, las mujeres facturan»?",
+    "correcta": "Shakira",
+    "incorrectas": [
+      "Karol G",
+      "Becky G",
+      "Jennifer Lopez"
+    ],
+    "explicacion": "Es la sesión 53, de enero de 2023."
+  },
+  {
+    "id": "p-j03",
+    "generacion": "jovenes",
+    "categoria": "musica",
+    "dificultad": 1,
+    "pregunta": "¿De dónde es Bad Bunny?",
+    "correcta": "Puerto Rico",
+    "incorrectas": [
+      "Colombia",
+      "México",
+      "Cuba"
+    ],
+    "explicacion": "Se llama Benito Antonio Martínez Ocasio."
+  },
+  {
+    "id": "p-j04",
+    "generacion": "jovenes",
+    "categoria": "musica",
+    "dificultad": 1,
+    "pregunta": "¿Qué artista hizo la gira mundial «The Eras Tour»?",
+    "correcta": "Taylor Swift",
+    "incorrectas": [
+      "Beyoncé",
+      "Adele",
+      "Dua Lipa"
+    ],
+    "explicacion": "Recorrió el mundo entre marzo de 2023 y diciembre de 2024."
+  },
+  {
+    "id": "p-j05",
+    "generacion": "jovenes",
+    "categoria": "musica",
+    "dificultad": 2,
+    "pregunta": "¿Con qué canción quedó Chanel tercera en Eurovisión 2022?",
+    "correcta": "SloMo",
+    "incorrectas": [
+      "Zorra",
+      "Eaea",
+      "Ay mamá"
+    ],
+    "explicacion": "Fue el mejor puesto de España desde 1995."
+  },
+  {
+    "id": "p-j06",
+    "generacion": "jovenes",
+    "categoria": "musica",
+    "dificultad": 2,
+    "pregunta": "¿De qué país es el productor Bizarrap?",
+    "correcta": "Argentina",
+    "incorrectas": [
+      "España",
+      "Chile",
+      "Uruguay"
+    ],
+    "explicacion": "Graba sus famosas «sessions» desde Buenos Aires."
+  },
+  {
+    "id": "p-j07",
+    "generacion": "jovenes",
+    "categoria": "musica",
+    "dificultad": 2,
+    "pregunta": "¿A qué género pertenecen BTS y BLACKPINK?",
+    "correcta": "K-pop",
+    "incorrectas": [
+      "Reguetón",
+      "Trap latino",
+      "J-rock"
+    ],
+    "explicacion": "La K viene de Korea: es el pop de Corea del Sur."
+  },
+  {
+    "id": "p-j08",
+    "generacion": "jovenes",
+    "categoria": "musica",
+    "dificultad": 2,
+    "pregunta": "¿Qué cantante criado en Canarias puso voz a «Quédate», la sesión 52 de Bizarrap?",
+    "correcta": "Quevedo",
+    "incorrectas": [
+      "Saiko",
+      "Feid",
+      "Rels B"
+    ],
+    "explicacion": "Fue la canción del verano de 2022."
+  },
+  {
+    "id": "p-j09",
+    "generacion": "jovenes",
+    "categoria": "musica",
+    "dificultad": 3,
+    "pregunta": "¿Quién representó a España en Eurovisión 2025 con «Esa diva»?",
+    "correcta": "Melody",
+    "incorrectas": [
+      "Blanca Paloma",
+      "Nebulossa",
+      "Ruth Lorenzo"
+    ],
+    "explicacion": "De niña ya había triunfado con «El baile del gorila»."
+  },
+  {
+    "id": "p-j10",
+    "generacion": "jovenes",
+    "categoria": "musica",
+    "dificultad": 3,
+    "pregunta": "¿Con qué canción fue Blanca Paloma a Eurovisión en 2023?",
+    "correcta": "Eaea",
+    "incorrectas": [
+      "Secreto de agua",
+      "SloMo",
+      "Terra"
+    ],
+    "explicacion": "Es una nana flamenca dedicada a su abuela."
+  },
+  {
+    "id": "p-j11",
+    "generacion": "jovenes",
+    "categoria": "musica",
+    "dificultad": 3,
+    "pregunta": "¿Qué indica «feat.» en el título de una canción?",
+    "correcta": "Que colabora otro artista",
+    "incorrectas": [
+      "Que es una versión en directo",
+      "Que es solo instrumental",
+      "Que está censurada"
+    ],
+    "explicacion": "Viene del inglés «featuring»."
+  },
+  {
+    "id": "p-j12",
+    "generacion": "jovenes",
+    "categoria": "musica",
+    "dificultad": 3,
+    "pregunta": "¿Quién publicó el disco «El madrileño» en 2021?",
+    "correcta": "C. Tangana",
+    "incorrectas": [
+      "Leiva",
+      "Natos y Waor",
+      "Beret"
+    ],
+    "explicacion": "Incluye «Tú me dejaste de querer», con La Húngara y Niño de Elche."
+  },
+  {
+    "id": "p-j13",
+    "generacion": "jovenes",
+    "categoria": "pantalla",
+    "dificultad": 1,
+    "pregunta": "¿En qué serie los atracadores llevan monos rojos y caretas de Dalí?",
+    "correcta": "La casa de papel",
+    "incorrectas": [
+      "Élite",
+      "Vis a vis",
+      "El embarcadero"
+    ],
+    "explicacion": "Sus personajes se llaman como ciudades: Tokio, Berlín, Nairobi..."
+  },
+  {
+    "id": "p-j14",
+    "generacion": "jovenes",
+    "categoria": "pantalla",
+    "dificultad": 1,
+    "pregunta": "¿Qué es hacer un «maratón» de una serie?",
+    "correcta": "Ver muchos capítulos seguidos",
+    "incorrectas": [
+      "Verla corriendo en la cinta",
+      "Verla a doble velocidad",
+      "Actuar en ella"
+    ],
+    "explicacion": "En inglés se dice «binge-watching»."
+  },
+  {
+    "id": "p-j15",
+    "generacion": "jovenes",
+    "categoria": "pantalla",
+    "dificultad": 1,
+    "pregunta": "¿Qué plataforma produce «Stranger Things»?",
+    "correcta": "Netflix",
+    "incorrectas": [
+      "HBO",
+      "Disney+",
+      "Prime Video"
+    ],
+    "explicacion": "Se estrenó en 2016 y está ambientada en los 80."
+  },
+  {
+    "id": "p-j16",
+    "generacion": "jovenes",
+    "categoria": "pantalla",
+    "dificultad": 1,
+    "pregunta": "¿Qué es un «spoiler»?",
+    "correcta": "Contar algo clave de la trama y fastidiarla",
+    "incorrectas": [
+      "Un anuncio muy largo",
+      "Un capítulo de estreno",
+      "Un actor invitado"
+    ],
+    "explicacion": "En español también se dice «destripe»."
+  },
+  {
+    "id": "p-j17",
+    "generacion": "jovenes",
+    "categoria": "pantalla",
+    "dificultad": 2,
+    "pregunta": "¿En qué serie coreana se juega a «luz roja, luz verde» por un gran premio?",
+    "correcta": "El juego del calamar",
+    "incorrectas": [
+      "Parásitos",
+      "Kingdom",
+      "Estamos muertos"
+    ],
+    "explicacion": "La muñeca gigante se hizo famosa en 2021."
+  },
+  {
+    "id": "p-j18",
+    "generacion": "jovenes",
+    "categoria": "pantalla",
+    "dificultad": 2,
+    "pregunta": "¿Qué dos películas formaron el fenómeno «Barbenheimer»?",
+    "correcta": "Barbie y Oppenheimer",
+    "incorrectas": [
+      "Barbie y Avatar",
+      "Batman y Oppenheimer",
+      "Barry y Heimer"
+    ],
+    "explicacion": "Se estrenaron el mismo día de julio de 2023."
+  },
+  {
+    "id": "p-j19",
+    "generacion": "jovenes",
+    "categoria": "pantalla",
+    "dificultad": 2,
+    "pregunta": "¿En qué plataforma de directos se hizo famoso Ibai Llanos?",
+    "correcta": "Twitch",
+    "incorrectas": [
+      "LinkedIn",
+      "Spotify",
+      "Pinterest"
+    ],
+    "explicacion": "Empezó narrando partidas de «League of Legends»."
+  },
+  {
+    "id": "p-j20",
+    "generacion": "jovenes",
+    "categoria": "pantalla",
+    "dificultad": 2,
+    "pregunta": "¿Qué actriz es Miércoles Addams en la serie «Miércoles»?",
+    "correcta": "Jenna Ortega",
+    "incorrectas": [
+      "Millie Bobby Brown",
+      "Zendaya",
+      "Emma Myers"
+    ],
+    "explicacion": "Su extraño baile se imitó en medio mundo."
+  },
+  {
+    "id": "p-j21",
+    "generacion": "jovenes",
+    "categoria": "pantalla",
+    "dificultad": 3,
+    "pregunta": "¿Qué película de J. A. Bayona cuenta el accidente aéreo de los Andes?",
+    "correcta": "La sociedad de la nieve",
+    "incorrectas": [
+      "Lo imposible",
+      "El orfanato",
+      "Un monstruo viene a verme"
+    ],
+    "explicacion": "Se estrenó en 2023 y arrasó en los Goya."
+  },
+  {
+    "id": "p-j22",
+    "generacion": "jovenes",
+    "categoria": "pantalla",
+    "dificultad": 3,
+    "pregunta": "¿Cuál fue la primera película en lengua no inglesa que ganó el Óscar a la mejor película?",
+    "correcta": "Parásitos",
+    "incorrectas": [
+      "Roma",
+      "La vida es bella",
+      "El laberinto del fauno"
+    ],
+    "explicacion": "La surcoreana de Bong Joon-ho lo ganó en 2020."
+  },
+  {
+    "id": "p-j23",
+    "generacion": "jovenes",
+    "categoria": "pantalla",
+    "dificultad": 3,
+    "pregunta": "¿En qué videojuego se basa la serie de HBO con Pedro Pascal y Bella Ramsey?",
+    "correcta": "The Last of Us",
+    "incorrectas": [
+      "Fallout",
+      "Resident Evil",
+      "God of War"
+    ],
+    "explicacion": "Joel y Ellie cruzan un país arrasado por un hongo."
+  },
+  {
+    "id": "p-j24",
+    "generacion": "jovenes",
+    "categoria": "pantalla",
+    "dificultad": 3,
+    "pregunta": "¿Quién dirigió «As bestas»?",
+    "correcta": "Rodrigo Sorogoyen",
+    "incorrectas": [
+      "Alberto Rodríguez",
+      "Icíar Bollaín",
+      "Carla Simón"
+    ],
+    "explicacion": "Ganó nueve premios Goya, incluido el de mejor película."
+  },
+  {
+    "id": "p-j25",
+    "generacion": "jovenes",
+    "categoria": "tecnologia",
+    "dificultad": 1,
+    "pregunta": "¿Para qué se escanea un código QR?",
+    "correcta": "Para abrir un enlace o información",
+    "incorrectas": [
+      "Para cargar la batería",
+      "Para hacer una llamada",
+      "Para limpiar la cámara"
+    ],
+    "explicacion": "Hoy lo habéis usado para entrar en el juego."
+  },
+  {
+    "id": "p-j26",
+    "generacion": "jovenes",
+    "categoria": "tecnologia",
+    "dificultad": 1,
+    "pregunta": "¿Qué es un «selfi»?",
+    "correcta": "Una foto que te haces a ti mismo",
+    "incorrectas": [
+      "Un mensaje de voz",
+      "Una llamada en grupo",
+      "Un archivo dañado"
+    ],
+    "explicacion": "La RAE recomienda escribirlo así, con «i»."
+  },
+  {
+    "id": "p-j27",
+    "generacion": "jovenes",
+    "categoria": "tecnologia",
+    "dificultad": 1,
+    "pregunta": "¿Qué red social es famosa por sus vídeos cortos y sus bailes virales?",
+    "correcta": "TikTok",
+    "incorrectas": [
+      "LinkedIn",
+      "Wikipedia",
+      "Skype"
+    ],
+    "explicacion": "Es de la empresa china ByteDance."
+  },
+  {
+    "id": "p-j28",
+    "generacion": "jovenes",
+    "categoria": "tecnologia",
+    "dificultad": 1,
+    "pregunta": "¿Qué quiere decir que un vídeo «se ha hecho viral»?",
+    "correcta": "Que se comparte muchísimo muy rápido",
+    "incorrectas": [
+      "Que contiene un virus",
+      "Que lo han borrado",
+      "Que se ve borroso"
+    ],
+    "explicacion": "Se propaga de persona en persona, como un resfriado."
+  },
+  {
+    "id": "p-j29",
+    "generacion": "jovenes",
+    "categoria": "tecnologia",
+    "dificultad": 2,
+    "pregunta": "¿Cómo se llama Twitter desde 2023?",
+    "correcta": "X",
+    "incorrectas": [
+      "Threads",
+      "Meta",
+      "Bluesky"
+    ],
+    "explicacion": "Le cambió el nombre Elon Musk, que la había comprado en 2022."
+  },
+  {
+    "id": "p-j30",
+    "generacion": "jovenes",
+    "categoria": "tecnologia",
+    "dificultad": 2,
+    "pregunta": "¿Qué empresa creó ChatGPT?",
+    "correcta": "OpenAI",
+    "incorrectas": [
+      "Google",
+      "Apple",
+      "Microsoft"
+    ],
+    "explicacion": "Se abrió al público en noviembre de 2022."
+  },
+  {
+    "id": "p-j31",
+    "generacion": "jovenes",
+    "categoria": "tecnologia",
+    "dificultad": 2,
+    "pregunta": "¿Qué es un pódcast?",
+    "correcta": "Un programa de audio que escuchas cuando quieres",
+    "incorrectas": [
+      "Una emisora de radio pirata",
+      "Un altavoz inteligente",
+      "Un concierto en línea"
+    ],
+    "explicacion": "El nombre mezcla «iPod» y «broadcast»."
+  },
+  {
+    "id": "p-j32",
+    "generacion": "jovenes",
+    "categoria": "tecnologia",
+    "dificultad": 2,
+    "pregunta": "¿Qué es el «phishing»?",
+    "correcta": "Un engaño para robarte datos o claves",
+    "incorrectas": [
+      "Un juego de pesca en línea",
+      "Un filtro de fotos",
+      "Una copia de seguridad"
+    ],
+    "explicacion": "Si un mensaje mete prisa y pide claves, desconfía."
+  },
+  {
+    "id": "p-j33",
+    "generacion": "jovenes",
+    "categoria": "tecnologia",
+    "dificultad": 3,
+    "pregunta": "¿Qué es un «deepfake»?",
+    "correcta": "Un vídeo o audio falso hecho con inteligencia artificial",
+    "incorrectas": [
+      "Una cuenta sin seguidores",
+      "Una web muy antigua",
+      "Un disco duro averiado"
+    ],
+    "explicacion": "Puede imitar la cara o la voz de una persona real."
+  },
+  {
+    "id": "p-j34",
+    "generacion": "jovenes",
+    "categoria": "tecnologia",
+    "dificultad": 3,
+    "pregunta": "¿Qué buscan provocar los vídeos de ASMR?",
+    "correcta": "Relajación con susurros y sonidos suaves",
+    "incorrectas": [
+      "Miedo con sustos",
+      "Risa con caídas",
+      "Hambre con recetas"
+    ],
+    "explicacion": "Muchas personas los usan para dormirse."
+  },
+  {
+    "id": "p-j35",
+    "generacion": "jovenes",
+    "categoria": "tecnologia",
+    "dificultad": 3,
+    "pregunta": "¿Para qué sirve una VPN?",
+    "correcta": "Para navegar por una conexión privada y cifrada",
+    "incorrectas": [
+      "Para imprimir en 3D",
+      "Para ampliar la memoria del móvil",
+      "Para ver la tele sin mando"
+    ],
+    "explicacion": "Son las siglas en inglés de «red privada virtual»."
+  },
+  {
+    "id": "p-j36",
+    "generacion": "jovenes",
+    "categoria": "tecnologia",
+    "dificultad": 3,
+    "pregunta": "¿Qué es un «captcha»?",
+    "correcta": "Una prueba para demostrar que no eres un robot",
+    "incorrectas": [
+      "Una foto robada",
+      "Un tipo de contraseña temporal",
+      "Un anuncio que no se cierra"
+    ],
+    "explicacion": "Como ese de «marca todos los semáforos»."
+  },
+  {
+    "id": "p-j37",
+    "generacion": "jovenes",
+    "categoria": "vida",
+    "dificultad": 1,
+    "pregunta": "Si alguien es tu «crush», ¿qué es?",
+    "correcta": "La persona que te gusta",
+    "incorrectas": [
+      "Tu peor enemigo",
+      "Tu jefe",
+      "Tu compañero de piso"
+    ],
+    "explicacion": "Viene del inglés y se usa para los amores más o menos secretos."
+  },
+  {
+    "id": "p-j38",
+    "generacion": "jovenes",
+    "categoria": "vida",
+    "dificultad": 1,
+    "pregunta": "¿Qué expresa «LOL» en un chat?",
+    "correcta": "Que algo te hace reír",
+    "incorrectas": [
+      "Que estás enfadado",
+      "Que te vas a dormir",
+      "Que no hay cobertura"
+    ],
+    "explicacion": "Son las siglas de «laughing out loud»: reír a carcajadas."
+  },
+  {
+    "id": "p-j39",
+    "generacion": "jovenes",
+    "categoria": "vida",
+    "dificultad": 1,
+    "pregunta": "¿Qué es «hacer match» en una aplicación de citas?",
+    "correcta": "Gustarse mutuamente",
+    "incorrectas": [
+      "Discutir por mensaje",
+      "Borrar la cuenta",
+      "Ganar un partido"
+    ],
+    "explicacion": "Por extensión, se usa para cualquier cosa que encaja."
+  },
+  {
+    "id": "p-j40",
+    "generacion": "jovenes",
+    "categoria": "vida",
+    "dificultad": 1,
+    "pregunta": "¿Qué quiere decir «mood» cuando alguien comenta una foto?",
+    "correcta": "Que se siente exactamente así",
+    "incorrectas": [
+      "Que la foto está movida",
+      "Que quiere comprarla",
+      "Que no la entiende"
+    ],
+    "explicacion": "«Mood» es «estado de ánimo» en inglés."
+  },
+  {
+    "id": "p-j41",
+    "generacion": "jovenes",
+    "categoria": "vida",
+    "dificultad": 2,
+    "pregunta": "Si algo es «random», ¿cómo es?",
+    "correcta": "Inesperado, sin venir a cuento",
+    "incorrectas": [
+      "Muy caro",
+      "Bien organizado",
+      "Muy antiguo"
+    ],
+    "explicacion": "En inglés significa «aleatorio»."
+  },
+  {
+    "id": "p-j42",
+    "generacion": "jovenes",
+    "categoria": "vida",
+    "dificultad": 2,
+    "pregunta": "¿Qué siente quien dice «qué cringe»?",
+    "correcta": "Vergüenza ajena",
+    "incorrectas": [
+      "Mucho orgullo",
+      "Hambre",
+      "Nostalgia"
+    ],
+    "explicacion": "Suele decirse cuando un padre baila en público."
+  },
+  {
+    "id": "p-j43",
+    "generacion": "jovenes",
+    "categoria": "vida",
+    "dificultad": 2,
+    "pregunta": "¿Qué es «stalkear» a alguien?",
+    "correcta": "Curiosear a fondo sus redes sociales",
+    "incorrectas": [
+      "Invitarle a cenar",
+      "Copiarle los deberes",
+      "Llamarle por teléfono"
+    ],
+    "explicacion": "Viene del inglés «to stalk», acechar."
+  },
+  {
+    "id": "p-j44",
+    "generacion": "jovenes",
+    "categoria": "vida",
+    "dificultad": 2,
+    "pregunta": "¿Para qué se usa sobre todo «en plan» en la frase «me miró en plan qué dices»?",
+    "correcta": "Para introducir cómo fue algo",
+    "incorrectas": [
+      "Para hablar de dinero",
+      "Para dar la hora",
+      "Para despedirse"
+    ],
+    "explicacion": "Es una muletilla parecida a «como diciendo»."
+  },
+  {
+    "id": "p-j45",
+    "generacion": "jovenes",
+    "categoria": "vida",
+    "dificultad": 3,
+    "pregunta": "¿Qué es hacer «ghosting»?",
+    "correcta": "Dejar de contestar y desaparecer sin explicación",
+    "incorrectas": [
+      "Contar historias de miedo",
+      "Disfrazarse de fantasma",
+      "Escribir sin firmar"
+    ],
+    "explicacion": "«Ghost» es fantasma: la otra persona se esfuma."
+  },
+  {
+    "id": "p-j46",
+    "generacion": "jovenes",
+    "categoria": "vida",
+    "dificultad": 3,
+    "pregunta": "¿Qué es el «FOMO»?",
+    "correcta": "El miedo a perderse algo",
+    "incorrectas": [
+      "Una dieta de moda",
+      "Un baile coreano",
+      "El cansancio de madrugar"
+    ],
+    "explicacion": "Son las siglas de «fear of missing out»."
+  },
+  {
+    "id": "p-j47",
+    "generacion": "jovenes",
+    "categoria": "vida",
+    "dificultad": 3,
+    "pregunta": "¿Qué significa «me renta»?",
+    "correcta": "Me compensa, me apetece",
+    "incorrectas": [
+      "Me sale muy caro",
+      "Vivo de alquiler",
+      "Me aburre"
+    ],
+    "explicacion": "Si un plan «renta», es que vale la pena."
+  },
+  {
+    "id": "p-j48",
+    "generacion": "jovenes",
+    "categoria": "vida",
+    "dificultad": 3,
+    "pregunta": "¿Qué es un «NPC» en los videojuegos?",
+    "correcta": "Un personaje que no controla ningún jugador",
+    "incorrectas": [
+      "Un jugador profesional",
+      "Un nivel secreto",
+      "Un mando sin cable"
+    ],
+    "explicacion": "Como mote, se dice de quien parece actuar en automático."
+  },
+  {
+    "id": "p-j49",
+    "generacion": "jovenes",
+    "categoria": "actualidad",
+    "dificultad": 1,
+    "pregunta": "¿Qué selección ganó el Mundial femenino de fútbol de 2023?",
+    "correcta": "España",
+    "incorrectas": [
+      "Inglaterra",
+      "Estados Unidos",
+      "Suecia"
+    ],
+    "explicacion": "Venció a Inglaterra por 1-0 en Sídney."
+  },
+  {
+    "id": "p-j50",
+    "generacion": "jovenes",
+    "categoria": "actualidad",
+    "dificultad": 1,
+    "pregunta": "¿Qué tenista murciano ganó Roland Garros en 2024?",
+    "correcta": "Carlos Alcaraz",
+    "incorrectas": [
+      "Rafa Nadal",
+      "Pablo Carreño",
+      "David Ferrer"
+    ],
+    "explicacion": "Ese mismo verano repitió título en Wimbledon."
+  },
+  {
+    "id": "p-j51",
+    "generacion": "jovenes",
+    "categoria": "actualidad",
+    "dificultad": 1,
+    "pregunta": "¿En qué isla canaria hubo una erupción volcánica en 2021?",
+    "correcta": "La Palma",
+    "incorrectas": [
+      "Tenerife",
+      "Lanzarote",
+      "El Hierro"
+    ],
+    "explicacion": "Duró 85 días, de septiembre a diciembre."
+  },
+  {
+    "id": "p-j52",
+    "generacion": "jovenes",
+    "categoria": "actualidad",
+    "dificultad": 1,
+    "pregunta": "¿Quién ganó la Eurocopa masculina de 2024?",
+    "correcta": "España",
+    "incorrectas": [
+      "Francia",
+      "Alemania",
+      "Inglaterra"
+    ],
+    "explicacion": "España ganó la final a Inglaterra por 2-1."
+  },
+  {
+    "id": "p-j53",
+    "generacion": "jovenes",
+    "categoria": "actualidad",
+    "dificultad": 2,
+    "pregunta": "¿Quién marcó el gol de la final del Mundial femenino de 2023?",
+    "correcta": "Olga Carmona",
+    "incorrectas": [
+      "Salma Paralluelo",
+      "Jenni Hermoso",
+      "Mariona Caldentey"
+    ],
+    "explicacion": "También había marcado el gol decisivo de la semifinal."
+  },
+  {
+    "id": "p-j54",
+    "generacion": "jovenes",
+    "categoria": "actualidad",
+    "dificultad": 2,
+    "pregunta": "¿Quién fue elegido mejor jugador joven de la Eurocopa 2024?",
+    "correcta": "Lamine Yamal",
+    "incorrectas": [
+      "Nico Williams",
+      "Pedri",
+      "Jude Bellingham"
+    ],
+    "explicacion": "Cumplió 17 años la víspera de la final."
+  },
+  {
+    "id": "p-j55",
+    "generacion": "jovenes",
+    "categoria": "actualidad",
+    "dificultad": 2,
+    "pregunta": "¿Qué ciudad acogió los Juegos Olímpicos de 2024?",
+    "correcta": "París",
+    "incorrectas": [
+      "Tokio",
+      "Los Ángeles",
+      "Roma"
+    ],
+    "explicacion": "El desfile inaugural fue en barco por el Sena."
+  },
+  {
+    "id": "p-j56",
+    "generacion": "jovenes",
+    "categoria": "actualidad",
+    "dificultad": 2,
+    "pregunta": "¿Qué selección ganó el Mundial masculino de 2022?",
+    "correcta": "Argentina",
+    "incorrectas": [
+      "Francia",
+      "Croacia",
+      "Brasil"
+    ],
+    "explicacion": "Ganó a Francia en los penaltis, con Messi de capitán."
+  },
+  {
+    "id": "p-j57",
+    "generacion": "jovenes",
+    "categoria": "actualidad",
+    "dificultad": 3,
+    "pregunta": "¿Qué futbolista española ganó el Balón de Oro en 2021 y 2022?",
+    "correcta": "Alexia Putellas",
+    "incorrectas": [
+      "Aitana Bonmatí",
+      "Irene Paredes",
+      "Patri Guijarro"
+    ],
+    "explicacion": "Fue la primera española en conseguirlo."
+  },
+  {
+    "id": "p-j58",
+    "generacion": "jovenes",
+    "categoria": "actualidad",
+    "dificultad": 3,
+    "pregunta": "¿Quién ganó el Balón de Oro femenino en 2023 y en 2024?",
+    "correcta": "Aitana Bonmatí",
+    "incorrectas": [
+      "Alexia Putellas",
+      "Salma Paralluelo",
+      "Caroline Graham Hansen"
+    ],
+    "explicacion": "Tomó el relevo de su compañera Alexia Putellas."
+  },
+  {
+    "id": "p-j59",
+    "generacion": "jovenes",
+    "categoria": "actualidad",
+    "dificultad": 3,
+    "pregunta": "¿Qué piloto español ganó dos carreras de F1 con Ferrari en 2024?",
+    "correcta": "Carlos Sainz",
+    "incorrectas": [
+      "Fernando Alonso",
+      "Pedro de la Rosa",
+      "Jaime Alguersuari"
+    ],
+    "explicacion": "Ganó en Australia y en México."
+  },
+  {
+    "id": "p-j60",
+    "generacion": "jovenes",
+    "categoria": "actualidad",
+    "dificultad": 3,
+    "pregunta": "¿Qué telescopio espacial despegó el día de Navidad de 2021?",
+    "correcta": "James Webb",
+    "incorrectas": [
+      "Hubble",
+      "Kepler",
+      "Euclid"
+    ],
+    "explicacion": "Observa el universo en luz infrarroja."
+  }
+]

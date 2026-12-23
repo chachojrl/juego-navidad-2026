@@ -1,0 +1,604 @@
+[
+  {
+    "id": "x-01",
+    "tipo": "objeto",
+    "categoria": "tecnologia",
+    "dificultad": 2,
+    "respuesta": "Disquete",
+    "aceptadas": [
+      "disquete",
+      "disquette",
+      "diskette",
+      "floppy",
+      "disco flexible"
+    ],
+    "pistas": [
+      "Casi nadie joven me ha tocado, pero muchos me ven en la pantalla cada día.",
+      "Mi carcasa tiene una pieza de metal que se desliza.",
+      "Con uno de los míos hoy no guardarías ni una foto.",
+      "Me metías en el ordenador para llevarte los trabajos.",
+      "Soy el icono de «guardar»."
+    ],
+    "explicacion": "Los de 3,5 pulgadas guardaban 1,44 MB."
+  },
+  {
+    "id": "x-02",
+    "tipo": "objeto",
+    "categoria": "musica",
+    "dificultad": 1,
+    "respuesta": "Pandereta",
+    "aceptadas": [
+      "pandereta",
+      "pandero"
+    ],
+    "pistas": [
+      "Me sacan del armario una vez al año.",
+      "Tengo piel, pero no soy un animal.",
+      "Mis discos de metal chocan entre sí.",
+      "Se me golpea con la mano, el codo o la rodilla.",
+      "Acompaño los villancicos y soy redonda."
+    ],
+    "explicacion": "Sus sonajas metálicas se llaman también ferreñas."
+  },
+  {
+    "id": "x-03",
+    "tipo": "objeto",
+    "categoria": "vida",
+    "dificultad": 1,
+    "respuesta": "Turrón",
+    "aceptadas": [
+      "turrón",
+      "turrones",
+      "tableta de turrón"
+    ],
+    "pistas": [
+      "Tengo denominación de origen en la provincia de Alicante.",
+      "Puedo ser duro o blando.",
+      "Llevo miel y almendra.",
+      "Jijona y Alicante presumen de mí.",
+      "«Vuelve a casa por Navidad» es el lema de un anuncio mío."
+    ],
+    "explicacion": "El de Alicante es el duro y el de Jijona, el blando."
+  },
+  {
+    "id": "x-04",
+    "tipo": "objeto",
+    "categoria": "tecnologia",
+    "dificultad": 1,
+    "respuesta": "Cabina telefónica",
+    "aceptadas": [
+      "cabina",
+      "cabina telefónica",
+      "cabina de teléfono",
+      "cabina de teléfonos",
+      "la cabina"
+    ],
+    "pistas": [
+      "José Luis López Vázquez lo pasó fatal conmigo en 1972.",
+      "Estaba en la calle y tenía puerta, o al menos techo.",
+      "Me alimentaban con monedas y, más tarde, con tarjetas.",
+      "Superman me usaba para cambiarse.",
+      "Servía para llamar cuando no había móviles."
+    ],
+    "explicacion": "La película de TVE «La cabina» ganó un Emmy."
+  },
+  {
+    "id": "x-05",
+    "tipo": "objeto",
+    "categoria": "tecnologia",
+    "dificultad": 2,
+    "respuesta": "Tamagotchi",
+    "aceptadas": [
+      "tamagotchi",
+      "tamagochi",
+      "tamagotchis"
+    ],
+    "pistas": [
+      "Nací en Japón en 1996.",
+      "Tengo forma de huevo y tres botones.",
+      "Pito cuando necesito algo.",
+      "Si no me das de comer, lo paso mal.",
+      "Soy una mascota virtual que cabe en un llavero."
+    ],
+    "explicacion": "Lo lanzó la empresa japonesa Bandai."
+  },
+  {
+    "id": "x-06",
+    "tipo": "objeto",
+    "categoria": "tecnologia",
+    "dificultad": 1,
+    "respuesta": "Mando a distancia",
+    "aceptadas": [
+      "mando",
+      "mando a distancia",
+      "mando de la tele",
+      "mando de la televisión",
+      "el mando"
+    ],
+    "pistas": [
+      "Se discute por mí en casi todas las casas.",
+      "Suelo aparecer entre los cojines del sofá.",
+      "Necesito pilas, y a veces un par de golpecitos.",
+      "Antes de mí, había que levantarse.",
+      "Sirvo para cambiar de canal."
+    ],
+    "explicacion": "Los primeros mandos iban unidos a la tele con un cable."
+  },
+  {
+    "id": "x-07",
+    "tipo": "objeto",
+    "categoria": "vida",
+    "dificultad": 1,
+    "respuesta": "Roscón de Reyes",
+    "aceptadas": [
+      "roscón",
+      "roscón de reyes",
+      "rosco de reyes",
+      "rosca de reyes"
+    ],
+    "pistas": [
+      "Llevo dentro algo que nadie quiere pagar.",
+      "Huelo a azahar.",
+      "Me adornan con fruta escarchada.",
+      "Escondo una figurita y un haba.",
+      "Me coméis el 6 de enero."
+    ],
+    "explicacion": "Quien encuentra el haba paga el roscón."
+  },
+  {
+    "id": "x-08",
+    "tipo": "objeto",
+    "categoria": "vida",
+    "dificultad": 2,
+    "respuesta": "Yoyó",
+    "aceptadas": [
+      "yoyó",
+      "yoyo",
+      "yo-yo",
+      "yo yo"
+    ],
+    "pistas": [
+      "En la Grecia antigua ya existía algo parecido a mí.",
+      "Duermo, doy la vuelta al mundo y paseo al perro.",
+      "Estoy hecho de dos discos unidos por un eje.",
+      "Voy atado a un dedo.",
+      "Subo y bajo por una cuerda, y me llamo dos veces igual."
+    ],
+    "explicacion": "Con práctica se aprenden trucos como «el perrito»."
+  },
+  {
+    "id": "x-09",
+    "tipo": "objeto",
+    "categoria": "tecnologia",
+    "dificultad": 3,
+    "respuesta": "Máquina de escribir",
+    "aceptadas": [
+      "máquina de escribir",
+      "maquina",
+      "la máquina de escribir"
+    ],
+    "pistas": [
+      "Leroy Anderson me hizo protagonista de una pieza de concierto.",
+      "Al final de cada línea sonaba mi campanilla.",
+      "Usaba una cinta con tinta.",
+      "Olivetti fue una de mis marcas más famosas.",
+      "Tenía teclas, papel y rodillo, pero no pantalla."
+    ],
+    "explicacion": "La pieza de Leroy Anderson se titula «The Typewriter»."
+  },
+  {
+    "id": "x-10",
+    "tipo": "objeto",
+    "categoria": "vida",
+    "dificultad": 2,
+    "respuesta": "Monopatín",
+    "aceptadas": [
+      "monopatín",
+      "skate",
+      "skateboard",
+      "skeit"
+    ],
+    "pistas": [
+      "Nací en California entre surfistas sin olas.",
+      "Soy deporte olímpico desde Tokio.",
+      "Tengo cuatro ruedas y una tabla.",
+      "Bart Simpson va conmigo a todas partes.",
+      "Tony Hawk es mi leyenda."
+    ],
+    "explicacion": "Debutó como deporte olímpico en Tokio 2020."
+  },
+  {
+    "id": "x-11",
+    "tipo": "serie",
+    "categoria": "pantalla",
+    "dificultad": 2,
+    "respuesta": "Friends",
+    "aceptadas": [
+      "friends"
+    ],
+    "pistas": [
+      "Mi primer capítulo empieza con una novia que huye de su boda.",
+      "Tuve diez temporadas, entre 1994 y 2004.",
+      "Mi canción lleva cuatro palmadas.",
+      "Mis protagonistas viven pegados a un sofá naranja.",
+      "Rachel, Ross, Monica, Chandler, Joey y Phoebe."
+    ],
+    "explicacion": "La cafetería se llamaba Central Perk."
+  },
+  {
+    "id": "x-12",
+    "tipo": "serie",
+    "categoria": "pantalla",
+    "dificultad": 1,
+    "respuesta": "Cuéntame cómo pasó",
+    "aceptadas": [
+      "cuéntame",
+      "cuéntame cómo pasó"
+    ],
+    "pistas": [
+      "Me estrené en 2001 y duré 23 temporadas.",
+      "Mi sintonía es de Fórmula V, pero la cantaron otros artistas.",
+      "El barrio donde transcurro se llama San Genaro.",
+      "Carlitos cuenta la historia de adulto.",
+      "La familia Alcántara vive la historia de España."
+    ],
+    "explicacion": "Se emitió en TVE entre 2001 y 2023."
+  },
+  {
+    "id": "x-13",
+    "tipo": "serie",
+    "categoria": "pantalla",
+    "dificultad": 1,
+    "respuesta": "Verano azul",
+    "aceptadas": [
+      "verano azul"
+    ],
+    "pistas": [
+      "Me dirigió Antonio Mercero.",
+      "Me rodaron en la costa malagueña.",
+      "Mi sintonía es un silbido.",
+      "Piraña, Tito, Javi, Bea...",
+      "Chanquete, bicicletas y vacaciones en Nerja."
+    ],
+    "explicacion": "Se estrenó en 1981 en TVE."
+  },
+  {
+    "id": "x-14",
+    "tipo": "serie",
+    "categoria": "pantalla",
+    "dificultad": 1,
+    "respuesta": "Los Simpson",
+    "aceptadas": [
+      "los simpson",
+      "simpson",
+      "the simpsons",
+      "simpsons"
+    ],
+    "pistas": [
+      "Empecé como unos cortos en un programa de humor.",
+      "Me creó Matt Groening.",
+      "Mi ciudad tiene una central nuclear.",
+      "Mi protagonista adora las rosquillas.",
+      "Una familia amarilla de Springfield."
+    ],
+    "explicacion": "Es una de las series más largas de la historia de la tele."
+  },
+  {
+    "id": "x-15",
+    "tipo": "serie",
+    "categoria": "pantalla",
+    "dificultad": 2,
+    "respuesta": "El príncipe de Bel-Air",
+    "aceptadas": [
+      "el príncipe de bel-air",
+      "príncipe de bel air",
+      "el príncipe de bel air",
+      "bel air"
+    ],
+    "pistas": [
+      "El mayordomo tiene las mejores respuestas.",
+      "Mi baile más famoso lo hace un primo con jersey.",
+      "Mi protagonista llega desde Filadelfia.",
+      "«Al oeste, en Filadelfia, crecía y vivía...»",
+      "Me hizo famoso Will Smith."
+    ],
+    "explicacion": "Se emitió originalmente entre 1990 y 1996."
+  },
+  {
+    "id": "x-16",
+    "tipo": "serie",
+    "categoria": "pantalla",
+    "dificultad": 1,
+    "respuesta": "Aquí no hay quien viva",
+    "aceptadas": [
+      "aquí no hay quien viva",
+      "anhqv"
+    ],
+    "pistas": [
+      "Transcurro en el número 21 de la calle Desengaño.",
+      "El portero es Emilio.",
+      "Hay juntas de vecinos en casi todos los capítulos.",
+      "Juan Cuesta: «presidente de esta, nuestra comunidad».",
+      "Antecesora de «La que se avecina»."
+    ],
+    "explicacion": "Se emitió en Antena 3 entre 2003 y 2006."
+  },
+  {
+    "id": "x-17",
+    "tipo": "serie",
+    "categoria": "pantalla",
+    "dificultad": 2,
+    "respuesta": "La casa de papel",
+    "aceptadas": [
+      "la casa de papel",
+      "money heist",
+      "casa de papel"
+    ],
+    "pistas": [
+      "En inglés tengo un título completamente distinto.",
+      "Un partisano italiano me puso banda sonora.",
+      "El cerebro del plan se llama el Profesor.",
+      "Asaltan la Fábrica Nacional de Moneda y Timbre.",
+      "Monos rojos y caretas de Dalí."
+    ],
+    "explicacion": "Se estrenó en Antena 3 en 2017 y Netflix la llevó a todo el mundo."
+  },
+  {
+    "id": "x-18",
+    "tipo": "serie",
+    "categoria": "pantalla",
+    "dificultad": 2,
+    "respuesta": "Heidi",
+    "aceptadas": [
+      "heidi"
+    ],
+    "pistas": [
+      "Vengo de una novela suiza de 1880.",
+      "En mi versión japonesa trabajó Hayao Miyazaki.",
+      "Mi perro se llama Niebla.",
+      "Clara y la señorita Rottenmeier viven en Fráncfort.",
+      "«Abuelito, dime tú...»"
+    ],
+    "explicacion": "La escribió la suiza Johanna Spyri."
+  },
+  {
+    "id": "x-19",
+    "tipo": "canción",
+    "categoria": "musica",
+    "dificultad": 1,
+    "respuesta": "Macarena",
+    "aceptadas": [
+      "macarena",
+      "la macarena"
+    ],
+    "pistas": [
+      "Fui número uno en Estados Unidos durante 14 semanas.",
+      "Mi protagonista tiene un novio que se llama Vitorino.",
+      "Me baila una fila entera moviendo los brazos.",
+      "Me cantan Los del Río.",
+      "«Dale a tu cuerpo alegría...»"
+    ],
+    "explicacion": "Su remix arrasó en 1996."
+  },
+  {
+    "id": "x-20",
+    "tipo": "canción",
+    "categoria": "musica",
+    "dificultad": 1,
+    "respuesta": "Despacito",
+    "aceptadas": [
+      "despacito"
+    ],
+    "pistas": [
+      "Durante años fui el vídeo más visto de YouTube.",
+      "Sonaba a todas horas en el verano de 2017.",
+      "Justin Bieber cantó en mi remix.",
+      "Me cantan Luis Fonsi y Daddy Yankee.",
+      "Mi título es lo contrario de «deprisa»."
+    ],
+    "explicacion": "Superó en 2017 el récord de vídeo más visto de YouTube."
+  },
+  {
+    "id": "x-21",
+    "tipo": "canción",
+    "categoria": "musica",
+    "dificultad": 1,
+    "respuesta": "Aserejé",
+    "aceptadas": [
+      "aserejé",
+      "asereje",
+      "the ketchup song",
+      "aserejé ja de jé"
+    ],
+    "pistas": [
+      "Mi estribillo imita, sin saber inglés, un clásico del rap.",
+      "Me baila Diego, que viene rumbeando.",
+      "Triunfé en medio mundo en 2002.",
+      "Me cantan tres hermanas cordobesas.",
+      "Las Ketchup: «ja, de jé, de jebe tu de jebere...»"
+    ],
+    "explicacion": "Se inspira en «Rapper's Delight», de The Sugarhill Gang."
+  },
+  {
+    "id": "x-22",
+    "tipo": "canción",
+    "categoria": "musica",
+    "dificultad": 2,
+    "respuesta": "Noche de paz",
+    "aceptadas": [
+      "noche de paz",
+      "stille nacht",
+      "silent night",
+      "noche de paz noche de amor"
+    ],
+    "pistas": [
+      "Nací en un pueblo de Austria en 1818.",
+      "Me estrenaron con una guitarra.",
+      "Me cantaron soldados enemigos en la tregua de 1914.",
+      "Soy uno de los villancicos más traducidos del mundo.",
+      "«Todo duerme en derredor...»"
+    ],
+    "explicacion": "La música es de Franz Xaver Gruber y la letra, de Joseph Mohr."
+  },
+  {
+    "id": "x-23",
+    "tipo": "canción",
+    "categoria": "musica",
+    "dificultad": 1,
+    "respuesta": "Los peces en el río",
+    "aceptadas": [
+      "los peces en el río",
+      "peces en el río",
+      "los peces"
+    ],
+    "pistas": [
+      "Mis protagonistas no paran de hacer una cosa que en ellos es normal.",
+      "En mí alguien se peina entre cortina y cortina.",
+      "También hay ropa tendida en el romero.",
+      "Soy un villancico muy español.",
+      "«Beben y beben y vuelven a beber»."
+    ],
+    "explicacion": "Es un villancico popular, sin autor conocido con certeza."
+  },
+  {
+    "id": "x-24",
+    "tipo": "personaje",
+    "categoria": "tecnologia",
+    "dificultad": 1,
+    "respuesta": "Super Mario",
+    "aceptadas": [
+      "mario",
+      "super mario",
+      "mario bros",
+      "super mario bros",
+      "supermario"
+    ],
+    "pistas": [
+      "Al principio me llamaron Jumpman.",
+      "Mi creador es Shigeru Miyamoto.",
+      "Tengo un hermano que viste de verde.",
+      "Crezco comiendo setas.",
+      "Soy el fontanero con bigote de Nintendo."
+    ],
+    "explicacion": "Apareció por primera vez en «Donkey Kong», en 1981."
+  },
+  {
+    "id": "x-25",
+    "tipo": "personaje",
+    "categoria": "actualidad",
+    "dificultad": 2,
+    "respuesta": "Mortadelo",
+    "aceptadas": [
+      "mortadelo"
+    ],
+    "pistas": [
+      "Nací en 1958 en una revista infantil.",
+      "Me creó Francisco Ibáñez.",
+      "Trabajo para la T.I.A.",
+      "Mi jefe es calvo, con dos pelos.",
+      "Soy el de los disfraces, compañero de Filemón."
+    ],
+    "explicacion": "Empezó en la revista «Pulgarcito»."
+  },
+  {
+    "id": "x-26",
+    "tipo": "personaje",
+    "categoria": "pantalla",
+    "dificultad": 1,
+    "respuesta": "Pikachu",
+    "aceptadas": [
+      "pikachu",
+      "picachu",
+      "pikachú"
+    ],
+    "pistas": [
+      "Soy el número 25 de una lista muy larga.",
+      "Mis mejillas son peligrosas.",
+      "No me gusta viajar dentro de una bola.",
+      "Mi mejor amigo se llama Ash.",
+      "Soy un ratón eléctrico amarillo."
+    ],
+    "explicacion": "Es el Pokémon más famoso y el compañero de Ash."
+  },
+  {
+    "id": "x-27",
+    "tipo": "personaje",
+    "categoria": "pantalla",
+    "dificultad": 1,
+    "respuesta": "Harry Potter",
+    "aceptadas": [
+      "harry potter",
+      "harry",
+      "potter"
+    ],
+    "pistas": [
+      "Mi cumpleaños es el 31 de julio.",
+      "Dormía en una alacena bajo la escalera.",
+      "Mi lechuza se llama Hedwig.",
+      "Tengo una cicatriz en la frente.",
+      "Soy un mago que estudia en Hogwarts."
+    ],
+    "explicacion": "Lo creó la escritora J. K. Rowling."
+  },
+  {
+    "id": "x-28",
+    "tipo": "personaje",
+    "categoria": "vida",
+    "dificultad": 1,
+    "respuesta": "Papá Noel",
+    "aceptadas": [
+      "papá noel",
+      "santa claus",
+      "san nicolás",
+      "santa",
+      "papa noel"
+    ],
+    "pistas": [
+      "Mi origen está en un obispo de Myra.",
+      "Se dice que como millones de galletas en una noche.",
+      "Mi transporte no lleva ruedas.",
+      "Rudolph va delante.",
+      "Visto de rojo y entro por la chimenea."
+    ],
+    "explicacion": "Su figura viene de san Nicolás."
+  },
+  {
+    "id": "x-29",
+    "tipo": "personaje",
+    "categoria": "actualidad",
+    "dificultad": 2,
+    "respuesta": "Don Quijote",
+    "aceptadas": [
+      "don quijote",
+      "quijote",
+      "don quijote de la mancha",
+      "alonso quijano"
+    ],
+    "pistas": [
+      "Leer demasiado me cambió la vida.",
+      "Mi nombre de verdad es Alonso.",
+      "Mi caballo es flaco y se llama Rocinante.",
+      "Confundí molinos con gigantes.",
+      "Mi escudero es Sancho Panza."
+    ],
+    "explicacion": "Cervantes publicó la primera parte en 1605."
+  },
+  {
+    "id": "x-30",
+    "tipo": "personaje",
+    "categoria": "actualidad",
+    "dificultad": 3,
+    "respuesta": "Mafalda",
+    "aceptadas": [
+      "mafalda"
+    ],
+    "pistas": [
+      "Nací para un anuncio de electrodomésticos que no salió adelante.",
+      "Soy argentina y me preocupa el mundo.",
+      "Mi hermano pequeño se llama Guille.",
+      "Me dibujó Quino.",
+      "Odio la sopa."
+    ],
+    "explicacion": "Su tira se publicó entre 1964 y 1973."
+  }
+]

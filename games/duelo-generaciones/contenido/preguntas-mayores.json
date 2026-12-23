@@ -1,0 +1,842 @@
+[
+  {
+    "id": "p-m01",
+    "generacion": "mayores",
+    "categoria": "musica",
+    "dificultad": 1,
+    "pregunta": "¿Qué grupo cantaba «Hijo de la luna»?",
+    "correcta": "Mecano",
+    "incorrectas": [
+      "Alaska y Dinarama",
+      "Olé Olé",
+      "Presuntos Implicados"
+    ],
+    "explicacion": "Mecano la publicó en 1986, en el disco «Entre el cielo y el suelo»."
+  },
+  {
+    "id": "p-m02",
+    "generacion": "mayores",
+    "categoria": "musica",
+    "dificultad": 1,
+    "pregunta": "¿Quién popularizó «Soy un truhán, soy un señor» en los 70?",
+    "correcta": "Julio Iglesias",
+    "incorrectas": [
+      "Camilo Sesto",
+      "Raphael",
+      "Nino Bravo"
+    ],
+    "explicacion": "Julio Iglesias la grabó en 1977."
+  },
+  {
+    "id": "p-m03",
+    "generacion": "mayores",
+    "categoria": "musica",
+    "dificultad": 1,
+    "pregunta": "¿Qué dúo sevillano convirtió «Macarena» en un baile mundial?",
+    "correcta": "Los del Río",
+    "incorrectas": [
+      "Los Chunguitos",
+      "Azúcar Moreno",
+      "Los Pecos"
+    ],
+    "explicacion": "Los del Río la lanzaron en 1993 y el remix arrasó en 1996."
+  },
+  {
+    "id": "p-m04",
+    "generacion": "mayores",
+    "categoria": "musica",
+    "dificultad": 1,
+    "pregunta": "¿Qué grupo sueco ganó Eurovisión en 1974 con «Waterloo»?",
+    "correcta": "ABBA",
+    "incorrectas": [
+      "Boney M.",
+      "Roxette",
+      "Europe"
+    ],
+    "explicacion": "ABBA ganó en Brighton y saltó a la fama mundial."
+  },
+  {
+    "id": "p-m05",
+    "generacion": "mayores",
+    "categoria": "musica",
+    "dificultad": 2,
+    "pregunta": "¿Qué grupo de la Movida cantaba «Chica de ayer»?",
+    "correcta": "Nacha Pop",
+    "incorrectas": [
+      "Los Secretos",
+      "Tequila",
+      "Radio Futura"
+    ],
+    "explicacion": "La compuso Antonio Vega y salió en 1980."
+  },
+  {
+    "id": "p-m06",
+    "generacion": "mayores",
+    "categoria": "musica",
+    "dificultad": 2,
+    "pregunta": "¿Quién cantó «Bailar pegados» en Eurovisión 1991?",
+    "correcta": "Sergio Dalma",
+    "incorrectas": [
+      "Alejandro Sanz",
+      "Francisco",
+      "Bertín Osborne"
+    ],
+    "explicacion": "Sergio Dalma quedó cuarto representando a España."
+  },
+  {
+    "id": "p-m07",
+    "generacion": "mayores",
+    "categoria": "musica",
+    "dificultad": 2,
+    "pregunta": "¿Qué grupo cantaba «Devuélveme a mi chica», la de «sufre, mamón»?",
+    "correcta": "Hombres G",
+    "incorrectas": [
+      "Los Ronaldos",
+      "Duncan Dhu",
+      "El Último de la Fila"
+    ],
+    "explicacion": "Fue el gran éxito del primer disco de Hombres G, en 1985."
+  },
+  {
+    "id": "p-m08",
+    "generacion": "mayores",
+    "categoria": "musica",
+    "dificultad": 2,
+    "pregunta": "¿Qué cantautor publicó el disco «Mediterráneo» en 1971?",
+    "correcta": "Joan Manuel Serrat",
+    "incorrectas": [
+      "Luis Eduardo Aute",
+      "Joaquín Sabina",
+      "Víctor Manuel"
+    ],
+    "explicacion": "Serrat le dedicó al mar una de las canciones más queridas en español."
+  },
+  {
+    "id": "p-m09",
+    "generacion": "mayores",
+    "categoria": "musica",
+    "dificultad": 3,
+    "pregunta": "¿Quiénes quedaron segundos en Eurovisión 1973 con «Eres tú»?",
+    "correcta": "Mocedades",
+    "incorrectas": [
+      "Los Bravos",
+      "Fórmula V",
+      "Los Diablos"
+    ],
+    "explicacion": "Mocedades, de Bilbao, llevaron la canción incluso a las listas de Estados Unidos."
+  },
+  {
+    "id": "p-m10",
+    "generacion": "mayores",
+    "categoria": "musica",
+    "dificultad": 3,
+    "pregunta": "¿Qué grupo grabó «Escuela de calor» en 1984?",
+    "correcta": "Radio Futura",
+    "incorrectas": [
+      "Gabinete Caligari",
+      "Golpes Bajos",
+      "Loquillo y Trogloditas"
+    ],
+    "explicacion": "Radio Futura la incluyó en «La ley del desierto / La ley del mar»."
+  },
+  {
+    "id": "p-m11",
+    "generacion": "mayores",
+    "categoria": "musica",
+    "dificultad": 3,
+    "pregunta": "¿Qué banda zaragozana publicó «Senderos de traición» en 1990?",
+    "correcta": "Héroes del Silencio",
+    "incorrectas": [
+      "Amaral",
+      "Los Rodríguez",
+      "Celtas Cortos"
+    ],
+    "explicacion": "En ese disco está «Entre dos tierras»."
+  },
+  {
+    "id": "p-m12",
+    "generacion": "mayores",
+    "categoria": "musica",
+    "dificultad": 3,
+    "pregunta": "¿Quién triunfó en España en 1988 con su versión de «Eloise»?",
+    "correcta": "Tino Casal",
+    "incorrectas": [
+      "Miguel Bosé",
+      "Ramoncín",
+      "Pedro Marín"
+    ],
+    "explicacion": "Tino Casal versionó un tema que Barry Ryan había cantado en 1968."
+  },
+  {
+    "id": "p-m13",
+    "generacion": "mayores",
+    "categoria": "pantalla",
+    "dificultad": 1,
+    "pregunta": "¿De qué concurso era mascota la calabaza Ruperta?",
+    "correcta": "Un, dos, tres... responda otra vez",
+    "incorrectas": [
+      "El precio justo",
+      "Si lo sé no vengo",
+      "La ruleta de la fortuna"
+    ],
+    "explicacion": "Ruperta acompañó al «Un, dos, tres» desde 1976."
+  },
+  {
+    "id": "p-m14",
+    "generacion": "mayores",
+    "categoria": "pantalla",
+    "dificultad": 1,
+    "pregunta": "¿Cómo se llamaba el coche que hablaba en «El coche fantástico»?",
+    "correcta": "KITT",
+    "incorrectas": [
+      "Herbie",
+      "General Lee",
+      "Christine"
+    ],
+    "explicacion": "KITT era un Pontiac Firebird Trans Am negro."
+  },
+  {
+    "id": "p-m15",
+    "generacion": "mayores",
+    "categoria": "pantalla",
+    "dificultad": 1,
+    "pregunta": "¿En qué programa infantil vivía Espinete, el erizo rosa?",
+    "correcta": "Barrio Sésamo",
+    "incorrectas": [
+      "La bola de cristal",
+      "Los mundos de Yupi",
+      "El gran circo de TVE"
+    ],
+    "explicacion": "Espinete llegó a «Barrio Sésamo» en 1983."
+  },
+  {
+    "id": "p-m16",
+    "generacion": "mayores",
+    "categoria": "pantalla",
+    "dificultad": 1,
+    "pregunta": "¿Quiénes saludaban con «¿Cómo están ustedes?»?",
+    "correcta": "Los payasos de la tele",
+    "incorrectas": [
+      "Tip y Coll",
+      "Los hermanos Malasombra",
+      "Martes y Trece"
+    ],
+    "explicacion": "Gaby, Fofó, Miliki y compañía llenaron la tele de los 70."
+  },
+  {
+    "id": "p-m17",
+    "generacion": "mayores",
+    "categoria": "pantalla",
+    "dificultad": 2,
+    "pregunta": "¿Cómo se llamaba el barco de Chanquete en «Verano azul»?",
+    "correcta": "La Dorada",
+    "incorrectas": [
+      "La Perla Negra",
+      "El Azor",
+      "La Sirena"
+    ],
+    "explicacion": "«Del barco de Chanquete no nos moverán»: era La Dorada, en Nerja."
+  },
+  {
+    "id": "p-m18",
+    "generacion": "mayores",
+    "categoria": "pantalla",
+    "dificultad": 2,
+    "pregunta": "¿Qué programa de los sábados por la mañana presentaba Alaska?",
+    "correcta": "La bola de cristal",
+    "incorrectas": [
+      "Aplauso",
+      "Un globo, dos globos, tres globos",
+      "Cajón desastre"
+    ],
+    "explicacion": "Se emitió entre 1984 y 1988, con los electroduendes."
+  },
+  {
+    "id": "p-m19",
+    "generacion": "mayores",
+    "categoria": "pantalla",
+    "dificultad": 2,
+    "pregunta": "¿Quién dirigió «E.T., el extraterrestre»?",
+    "correcta": "Steven Spielberg",
+    "incorrectas": [
+      "George Lucas",
+      "Robert Zemeckis",
+      "Ridley Scott"
+    ],
+    "explicacion": "Se estrenó en 1982."
+  },
+  {
+    "id": "p-m20",
+    "generacion": "mayores",
+    "categoria": "pantalla",
+    "dificultad": 2,
+    "pregunta": "¿A qué bandolero interpretó Sancho Gracia en televisión?",
+    "correcta": "Curro Jiménez",
+    "incorrectas": [
+      "El Tempranillo",
+      "Luis Candelas",
+      "El Algarrobo"
+    ],
+    "explicacion": "«Curro Jiménez» se estrenó en 1976; El Algarrobo era su compañero."
+  },
+  {
+    "id": "p-m21",
+    "generacion": "mayores",
+    "categoria": "pantalla",
+    "dificultad": 3,
+    "pregunta": "¿Qué película de José Luis Garci ganó el Óscar en 1983?",
+    "correcta": "Volver a empezar",
+    "incorrectas": [
+      "El crack",
+      "Asignatura pendiente",
+      "El abuelo"
+    ],
+    "explicacion": "Fue la primera película española en ganar el Óscar a la mejor en habla no inglesa."
+  },
+  {
+    "id": "p-m22",
+    "generacion": "mayores",
+    "categoria": "pantalla",
+    "dificultad": 3,
+    "pregunta": "¿Con qué película ganó Fernando Trueba el Óscar?",
+    "correcta": "Belle Époque",
+    "incorrectas": [
+      "Ópera prima",
+      "El sueño del mono loco",
+      "La niña de tus ojos"
+    ],
+    "explicacion": "Lo recogió en la gala de 1994 y dio las gracias a Billy Wilder."
+  },
+  {
+    "id": "p-m23",
+    "generacion": "mayores",
+    "categoria": "pantalla",
+    "dificultad": 3,
+    "pregunta": "¿Cuál fue la primera cadena privada nacional en empezar sus emisiones regulares?",
+    "correcta": "Antena 3",
+    "incorrectas": [
+      "Telecinco",
+      "Canal+",
+      "La Sexta"
+    ],
+    "explicacion": "Antena 3 empezó el 25 de enero de 1990; Telecinco, en marzo."
+  },
+  {
+    "id": "p-m24",
+    "generacion": "mayores",
+    "categoria": "pantalla",
+    "dificultad": 3,
+    "pregunta": "¿Quién dirigió «El espíritu de la colmena» (1973)?",
+    "correcta": "Víctor Erice",
+    "incorrectas": [
+      "Carlos Saura",
+      "Luis Buñuel",
+      "Mario Camus"
+    ],
+    "explicacion": "Ana Torrent la protagonizó siendo una niña."
+  },
+  {
+    "id": "p-m25",
+    "generacion": "mayores",
+    "categoria": "vida",
+    "dificultad": 1,
+    "pregunta": "¿Qué moneda se usaba en España antes del euro?",
+    "correcta": "La peseta",
+    "incorrectas": [
+      "El escudo",
+      "El franco",
+      "La lira"
+    ],
+    "explicacion": "La peseta fue la moneda oficial desde 1868."
+  },
+  {
+    "id": "p-m26",
+    "generacion": "mayores",
+    "categoria": "vida",
+    "dificultad": 1,
+    "pregunta": "¿Cuántas pesetas eran un duro?",
+    "correcta": "5",
+    "incorrectas": [
+      "1",
+      "10",
+      "25"
+    ],
+    "explicacion": "Por eso veinte duros eran cien pesetas."
+  },
+  {
+    "id": "p-m27",
+    "generacion": "mayores",
+    "categoria": "vida",
+    "dificultad": 1,
+    "pregunta": "¿Qué era «hacer la mili»?",
+    "correcta": "El servicio militar obligatorio",
+    "incorrectas": [
+      "Un curso de cocina",
+      "Correr una maratón",
+      "Recorrer mil kilómetros en tren"
+    ],
+    "explicacion": "El servicio militar obligatorio se suspendió a finales de 2001."
+  },
+  {
+    "id": "p-m28",
+    "generacion": "mayores",
+    "categoria": "vida",
+    "dificultad": 1,
+    "pregunta": "¿Qué rompecabezas de caras de colores arrasó en los 80?",
+    "correcta": "El cubo de Rubik",
+    "incorrectas": [
+      "El Tangram",
+      "El Simon",
+      "El Mastermind"
+    ],
+    "explicacion": "Lo inventó en 1974 el húngaro Ernő Rubik."
+  },
+  {
+    "id": "p-m29",
+    "generacion": "mayores",
+    "categoria": "vida",
+    "dificultad": 2,
+    "pregunta": "Más o menos, ¿cuántas pesetas valía un euro?",
+    "correcta": "166",
+    "incorrectas": [
+      "100",
+      "125",
+      "200"
+    ],
+    "explicacion": "El cambio exacto era de 166,386 pesetas."
+  },
+  {
+    "id": "p-m30",
+    "generacion": "mayores",
+    "categoria": "vida",
+    "dificultad": 2,
+    "pregunta": "¿Qué era un guateque?",
+    "correcta": "Una fiesta en casa con música",
+    "incorrectas": [
+      "Un guiso de invierno",
+      "Un abrigo de paño",
+      "Un baile de salón oficial"
+    ],
+    "explicacion": "Bastaban un tocadiscos, algo de picar y mover los muebles."
+  },
+  {
+    "id": "p-m31",
+    "generacion": "mayores",
+    "categoria": "vida",
+    "dificultad": 2,
+    "pregunta": "¿Cómo se jugaba a las chapas?",
+    "correcta": "Empujándolas con el dedo por un circuito",
+    "incorrectas": [
+      "Lanzándolas al aire con una pala",
+      "Escondiéndolas en la arena",
+      "Apilándolas con los ojos cerrados"
+    ],
+    "explicacion": "Se usaban tapones de botella, a menudo con la foto de un ciclista dentro."
+  },
+  {
+    "id": "p-m32",
+    "generacion": "mayores",
+    "categoria": "vida",
+    "dificultad": 2,
+    "pregunta": "En el villancico del anuncio, ¿hacia dónde se dirigen las muñecas de Famosa?",
+    "correcta": "Al portal",
+    "incorrectas": [
+      "A la feria",
+      "Al castillo",
+      "A la escuela"
+    ],
+    "explicacion": "«Las muñecas de Famosa se dirigen al portal» sonó en la tele desde los 70."
+  },
+  {
+    "id": "p-m33",
+    "generacion": "mayores",
+    "categoria": "vida",
+    "dificultad": 3,
+    "pregunta": "¿Cuánto valía un «talego» en el habla de la calle?",
+    "correcta": "1.000 pesetas",
+    "incorrectas": [
+      "100 pesetas",
+      "500 pesetas",
+      "10.000 pesetas"
+    ],
+    "explicacion": "Era el nombre coloquial del billete de mil."
+  },
+  {
+    "id": "p-m34",
+    "generacion": "mayores",
+    "categoria": "vida",
+    "dificultad": 3,
+    "pregunta": "¿Qué modelo lanzó SEAT en 1972 y se convirtió en el coche de muchas familias?",
+    "correcta": "SEAT 127",
+    "incorrectas": [
+      "SEAT 600",
+      "SEAT Ibiza",
+      "SEAT Panda"
+    ],
+    "explicacion": "El 600 es de 1957 y el Ibiza, de 1984."
+  },
+  {
+    "id": "p-m35",
+    "generacion": "mayores",
+    "categoria": "vida",
+    "dificultad": 3,
+    "pregunta": "¿Cuánto dinero era un real?",
+    "correcta": "25 céntimos de peseta",
+    "incorrectas": [
+      "10 céntimos de peseta",
+      "50 céntimos de peseta",
+      "Una peseta"
+    ],
+    "explicacion": "Cuatro reales hacían una peseta."
+  },
+  {
+    "id": "p-m36",
+    "generacion": "mayores",
+    "categoria": "vida",
+    "dificultad": 3,
+    "pregunta": "¿A qué se llamaba «la blanca» en la mili?",
+    "correcta": "A la cartilla que te daban al licenciarte",
+    "incorrectas": [
+      "A la cantina del cuartel",
+      "A la guardia de noche",
+      "Al uniforme de verano"
+    ],
+    "explicacion": "Recibir «la blanca» significaba volver a casa."
+  },
+  {
+    "id": "p-m37",
+    "generacion": "mayores",
+    "categoria": "tecnologia",
+    "dificultad": 1,
+    "pregunta": "¿Con qué se rebobinaba a mano una cinta de casete?",
+    "correcta": "Con un bolígrafo",
+    "incorrectas": [
+      "Con una moneda",
+      "Con un imán",
+      "Con unas tijeras"
+    ],
+    "explicacion": "Un boli hexagonal encajaba perfecto en la rueda, y así ahorrabas pilas."
+  },
+  {
+    "id": "p-m38",
+    "generacion": "mayores",
+    "categoria": "tecnologia",
+    "dificultad": 1,
+    "pregunta": "¿Qué aparato reproducía y grababa cintas VHS?",
+    "correcta": "El vídeo",
+    "incorrectas": [
+      "El tocadiscos",
+      "El proyector de diapositivas",
+      "El radiocasete"
+    ],
+    "explicacion": "Permitía grabar un programa mientras veías otro."
+  },
+  {
+    "id": "p-m39",
+    "generacion": "mayores",
+    "categoria": "tecnologia",
+    "dificultad": 1,
+    "pregunta": "¿En qué videojuego ruso hay que encajar piezas que caen?",
+    "correcta": "Tetris",
+    "incorrectas": [
+      "Arkanoid",
+      "Pac-Man",
+      "Space Invaders"
+    ],
+    "explicacion": "Lo creó Alekséi Pázhitnov en 1984."
+  },
+  {
+    "id": "p-m40",
+    "generacion": "mayores",
+    "categoria": "tecnologia",
+    "dificultad": 1,
+    "pregunta": "¿Qué consola portátil lanzó Nintendo en 1989?",
+    "correcta": "Game Boy",
+    "incorrectas": [
+      "Game Gear",
+      "Mega Drive",
+      "PlayStation"
+    ],
+    "explicacion": "Era gris, con pantalla verdosa y cuatro pilas."
+  },
+  {
+    "id": "p-m41",
+    "generacion": "mayores",
+    "categoria": "tecnologia",
+    "dificultad": 2,
+    "pregunta": "¿Qué formato de vídeo de Sony perdió la batalla contra el VHS?",
+    "correcta": "Betamax",
+    "incorrectas": [
+      "MiniDisc",
+      "LaserDisc",
+      "DVD"
+    ],
+    "explicacion": "Muchos decían que Beta se veía mejor, pero ganó el VHS."
+  },
+  {
+    "id": "p-m42",
+    "generacion": "mayores",
+    "categoria": "tecnologia",
+    "dificultad": 2,
+    "pregunta": "¿Qué reproductor de casetes portátil lanzó Sony en 1979?",
+    "correcta": "Walkman",
+    "incorrectas": [
+      "Discman",
+      "iPod",
+      "Boombox"
+    ],
+    "explicacion": "Cambió la forma de escuchar música por la calle."
+  },
+  {
+    "id": "p-m43",
+    "generacion": "mayores",
+    "categoria": "tecnologia",
+    "dificultad": 2,
+    "pregunta": "¿Qué era el teletexto?",
+    "correcta": "Páginas de información que se leían en la tele",
+    "incorrectas": [
+      "Un teléfono con teclado",
+      "Un telegrama urgente",
+      "Un dictáfono de oficina"
+    ],
+    "explicacion": "TVE lo ofreció desde 1988: noticias, lotería y resultados."
+  },
+  {
+    "id": "p-m44",
+    "generacion": "mayores",
+    "categoria": "tecnologia",
+    "dificultad": 2,
+    "pregunta": "¿Qué ordenador británico de 1982 tenía teclas de goma y cargaba juegos desde casete?",
+    "correcta": "ZX Spectrum",
+    "incorrectas": [
+      "Commodore Amiga",
+      "Atari 2600",
+      "Apple II"
+    ],
+    "explicacion": "El Spectrum llenó de pitidos muchas casas españolas."
+  },
+  {
+    "id": "p-m45",
+    "generacion": "mayores",
+    "categoria": "tecnologia",
+    "dificultad": 3,
+    "pregunta": "¿Qué ordenador presentó Apple en enero de 1984?",
+    "correcta": "Macintosh",
+    "incorrectas": [
+      "iMac",
+      "Lisa",
+      "Apple II"
+    ],
+    "explicacion": "El iMac llegó en 1998 y el Lisa había salido en 1983."
+  },
+  {
+    "id": "p-m46",
+    "generacion": "mayores",
+    "categoria": "tecnologia",
+    "dificultad": 3,
+    "pregunta": "¿Qué videojuego español de 1987 está ambientado en un monasterio medieval?",
+    "correcta": "La abadía del crimen",
+    "incorrectas": [
+      "Army Moves",
+      "Livingstone, supongo",
+      "Abu Simbel, Profanation"
+    ],
+    "explicacion": "Lo crearon Paco Menéndez y Juan Delcán, inspirados en «El nombre de la rosa»."
+  },
+  {
+    "id": "p-m47",
+    "generacion": "mayores",
+    "categoria": "tecnologia",
+    "dificultad": 3,
+    "pregunta": "¿Cómo se llamaba el servicio de móvil analógico de Telefónica en los 90?",
+    "correcta": "MoviLine",
+    "incorrectas": [
+      "Airtel",
+      "Amena",
+      "Retevisión"
+    ],
+    "explicacion": "Luego llegó MoviStar, ya digital, en 1995."
+  },
+  {
+    "id": "p-m48",
+    "generacion": "mayores",
+    "categoria": "tecnologia",
+    "dificultad": 3,
+    "pregunta": "¿Cuánto cabía en el disquete de 3,5 pulgadas más habitual?",
+    "correcta": "1,44 MB",
+    "incorrectas": [
+      "144 MB",
+      "14 KB",
+      "700 MB"
+    ],
+    "explicacion": "Una sola foto de un móvil actual no cabría."
+  },
+  {
+    "id": "p-m49",
+    "generacion": "mayores",
+    "categoria": "actualidad",
+    "dificultad": 1,
+    "pregunta": "¿Cómo se llamaba la mascota de los Juegos de Barcelona 92?",
+    "correcta": "Cobi",
+    "incorrectas": [
+      "Curro",
+      "Naranjito",
+      "Pau"
+    ],
+    "explicacion": "La diseñó Javier Mariscal; Curro era el de la Expo."
+  },
+  {
+    "id": "p-m50",
+    "generacion": "mayores",
+    "categoria": "actualidad",
+    "dificultad": 1,
+    "pregunta": "¿Qué ciudad española acogió la Expo de 1992?",
+    "correcta": "Sevilla",
+    "incorrectas": [
+      "Zaragoza",
+      "Valencia",
+      "Madrid"
+    ],
+    "explicacion": "Se celebró en la isla de la Cartuja."
+  },
+  {
+    "id": "p-m51",
+    "generacion": "mayores",
+    "categoria": "actualidad",
+    "dificultad": 1,
+    "pregunta": "¿Cuál fue la mascota del Mundial de fútbol de 1982?",
+    "correcta": "Naranjito",
+    "incorrectas": [
+      "Cobi",
+      "Curro",
+      "Footix"
+    ],
+    "explicacion": "Era una naranja vestida con la camiseta de la selección."
+  },
+  {
+    "id": "p-m52",
+    "generacion": "mayores",
+    "categoria": "actualidad",
+    "dificultad": 1,
+    "pregunta": "¿Qué muro cayó en noviembre de 1989?",
+    "correcta": "El de Berlín",
+    "incorrectas": [
+      "El de Adriano",
+      "La Muralla China",
+      "El de Varsovia"
+    ],
+    "explicacion": "La noche del 9 de noviembre se abrió el paso entre las dos partes de la ciudad."
+  },
+  {
+    "id": "p-m53",
+    "generacion": "mayores",
+    "categoria": "actualidad",
+    "dificultad": 2,
+    "pregunta": "¿En qué año votaron los españoles la Constitución?",
+    "correcta": "1978",
+    "incorrectas": [
+      "1975",
+      "1982",
+      "1986"
+    ],
+    "explicacion": "El referéndum fue el 6 de diciembre, hoy fiesta."
+  },
+  {
+    "id": "p-m54",
+    "generacion": "mayores",
+    "categoria": "actualidad",
+    "dificultad": 2,
+    "pregunta": "¿Qué ciclista ganó cinco Tours seguidos entre 1991 y 1995?",
+    "correcta": "Miguel Induráin",
+    "incorrectas": [
+      "Perico Delgado",
+      "Federico Bahamontes",
+      "Luis Ocaña"
+    ],
+    "explicacion": "Perico ganó el de 1988."
+  },
+  {
+    "id": "p-m55",
+    "generacion": "mayores",
+    "categoria": "actualidad",
+    "dificultad": 2,
+    "pregunta": "¿Quién ganó las elecciones generales de 1977?",
+    "correcta": "Adolfo Suárez",
+    "incorrectas": [
+      "Felipe González",
+      "Manuel Fraga",
+      "Leopoldo Calvo-Sotelo"
+    ],
+    "explicacion": "Fueron las primeras elecciones democráticas desde 1936."
+  },
+  {
+    "id": "p-m56",
+    "generacion": "mayores",
+    "categoria": "actualidad",
+    "dificultad": 2,
+    "pregunta": "¿Qué país entró en la Comunidad Europea el mismo día que España?",
+    "correcta": "Portugal",
+    "incorrectas": [
+      "Grecia",
+      "Italia",
+      "Austria"
+    ],
+    "explicacion": "Ambos ingresaron el 1 de enero de 1986."
+  },
+  {
+    "id": "p-m57",
+    "generacion": "mayores",
+    "categoria": "actualidad",
+    "dificultad": 3,
+    "pregunta": "¿Qué motociclista fue el primer español campeón del mundo de 500 cc?",
+    "correcta": "Àlex Crivillé",
+    "incorrectas": [
+      "Ángel Nieto",
+      "Sito Pons",
+      "Jorge Martínez Aspar"
+    ],
+    "explicacion": "Lo consiguió en 1999."
+  },
+  {
+    "id": "p-m58",
+    "generacion": "mayores",
+    "categoria": "actualidad",
+    "dificultad": 3,
+    "pregunta": "¿Quién marcó el gol número 12 en el 12-1 contra Malta?",
+    "correcta": "Señor",
+    "incorrectas": [
+      "Santillana",
+      "Rincón",
+      "Maceda"
+    ],
+    "explicacion": "Juan Señor lo marcó casi al final, el 21 de diciembre de 1983."
+  },
+  {
+    "id": "p-m59",
+    "generacion": "mayores",
+    "categoria": "actualidad",
+    "dificultad": 3,
+    "pregunta": "¿Qué española ganó Roland Garros en 1989?",
+    "correcta": "Arantxa Sánchez Vicario",
+    "incorrectas": [
+      "Conchita Martínez",
+      "Garbiñe Muguruza",
+      "Virginia Ruano"
+    ],
+    "explicacion": "Venció en la final a Steffi Graf con 17 años."
+  },
+  {
+    "id": "p-m60",
+    "generacion": "mayores",
+    "categoria": "actualidad",
+    "dificultad": 3,
+    "pregunta": "¿Qué escritor español ganó el Nobel de Literatura en 1989?",
+    "correcta": "Camilo José Cela",
+    "incorrectas": [
+      "Miguel Delibes",
+      "Vicente Aleixandre",
+      "Rafael Alberti"
+    ],
+    "explicacion": "Aleixandre lo había ganado en 1977."
+  }
+]

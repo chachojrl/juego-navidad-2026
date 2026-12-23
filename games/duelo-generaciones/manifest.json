@@ -1,0 +1,22 @@
+{
+  "id": "duelo-generaciones",
+  "nombre": "Duelo de generaciones",
+  "descripcion": "Jóvenes contra Mayores: encended el pueblo casilla a casilla con preguntas, trolas y buena memoria.",
+  "minJugadores": 2,
+  "minPorEquipo": 1,
+  "duracion": "35 a 45 minutos (la mitad en modo corto)",
+  "equipos": [
+    { "id": "jovenes", "nombre": "Jóvenes", "icono": "cometa" },
+    { "id": "mayores", "nombre": "Mayores", "icono": "campana" }
+  ],
+  "opciones": [
+    { "id": "turnos", "etiqueta": "Duración", "defecto": 12, "valores": [
+      { "valor": 12, "etiqueta": "Completa, 12 turnos" }, { "valor": 6, "etiqueta": "Corta, 6 turnos" } ] },
+    { "id": "ritmo", "etiqueta": "Tiempo para pensar", "defecto": 1, "valores": [
+      { "valor": 0.7, "etiqueta": "Rápido" }, { "valor": 1, "etiqueta": "Normal" }, { "valor": 1.5, "etiqueta": "Tranquilo" } ] },
+    { "id": "linea", "etiqueta": "Línea temporal", "defecto": 4, "valores": [
+      { "valor": 4, "etiqueta": "Exigente, 4 de 5" }, { "valor": 3, "etiqueta": "Amable, 3 de 5" } ] },
+    { "id": "tutorial", "etiqueta": "Tutorial de un minuto", "defecto": true, "valores": [
+      { "valor": true, "etiqueta": "Sí" }, { "valor": false, "etiqueta": "No" } ] }
+  ]
+}

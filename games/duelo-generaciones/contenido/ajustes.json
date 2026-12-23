@@ -1,0 +1,43 @@
+{
+  "_ayuda": "Segundos que dura cada fase como máximo (con ritmo normal). Si todos responden antes, la fase se cierra antes.",
+  "tiempos": {
+    "tutorial": 60,
+    "elegir": 35,
+    "anuncio": 8,
+    "relampago": 12,
+    "relampagoFin": 8,
+    "apuesta": 20,
+    "pregunta": 35,
+    "avisoRobo": 6,
+    "roboPregunta": 25,
+    "roboDiccionario": 40,
+    "roboLinea": 60,
+    "diccEscribir": 80,
+    "diccAdivinar": 45,
+    "linea": 75,
+    "dueloPrediccion": 18,
+    "dueloPregunta": 18,
+    "dueloFin": 8,
+    "pista": 25,
+    "resultado": 16,
+    "campanada": 18,
+    "campanadaFin": 9,
+    "recuento": 14,
+    "subita": 14,
+    "subitaFin": 7
+  },
+  "segundosExtra": 15,
+  "nombresCategorias": {
+    "musica": "Música",
+    "pantalla": "Cine y tele",
+    "vida": "Vida y jerga",
+    "tecnologia": "Tecnología",
+    "actualidad": "Mundo y deporte"
+  },
+  "lugares": [
+    "Plaza Mayor", "Horno de pan", "Belén", "Pista de hielo", "Mercadillo", "Iglesia", "Estación", "Tiovivo",
+    "Gran abeto", "Churrería", "Juguetería", "Buzón real", "Ayuntamiento", "Escuela", "Teatro", "Biblioteca",
+    "Quiosco", "Molino", "Puente", "Fuente helada", "Castañera", "Floristería", "Cine"
+  ],
+  "bases": { "jovenes": "Casa del Cometa", "mayores": "Casa de la Campana" }
+}

@@ -1,0 +1,24 @@
+{
+  "name": "nochebuena-2026",
+  "version": "1.0.0",
+  "description": "Juegos multijugador en tiempo real para jugar en familia en Nochebuena, dentro de la wifi de casa.",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server/index.js",
+    "test": "node --test --test-timeout=240000 \"test/*.test.js\" \"games/*/tests/*.test.js\"",
+    "test:rapido": "node --test \"games/*/tests/*.test.js\" test/nucleo.test.js"
+  },
+  "dependencies": {
+    "compression": "^1.8.2",
+    "express": "^5.3.0",
+    "qrcode": "^1.5.4",
+    "socket.io": "^4.8.4"
+  },
+  "devDependencies": {
+    "socket.io-client": "^4.8.4"
+  }
+}

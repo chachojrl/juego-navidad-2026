@@ -1,0 +1,842 @@
+[
+  {
+    "id": "d-m01",
+    "generacion": "mayores",
+    "categoria": "actualidad",
+    "dificultad": 1,
+    "palabra": "Sereno",
+    "definicion": "Vigilante que recorría las calles de noche y abría los portales a los vecinos",
+    "falsas": [
+      "Rato de silencio que se guardaba después de comer",
+      "Farol de aceite que colgaba en la proa de los barcos",
+      "Agua fría que se dejaba en la ventana para lavarse"
+    ],
+    "explicacion": "Se le llamaba dando palmas y acudía con sus llaves."
+  },
+  {
+    "id": "d-m02",
+    "generacion": "mayores",
+    "categoria": "vida",
+    "dificultad": 1,
+    "palabra": "Tresillo",
+    "definicion": "Conjunto de un sofá y dos butacas a juego",
+    "falsas": [
+      "Banco de tres patas que se usaba para ordeñar",
+      "Pastel de tres capas típico de los domingos",
+      "Tren de tres vagones para trayectos cortos"
+    ],
+    "explicacion": "También es un juego de cartas para tres personas."
+  },
+  {
+    "id": "d-m03",
+    "generacion": "mayores",
+    "categoria": "vida",
+    "dificultad": 1,
+    "palabra": "Cháchara",
+    "definicion": "Conversación animada y sin importancia",
+    "falsas": [
+      "Cazuela pequeña de barro para calentar leche",
+      "Baile de pareja que se hacía dando saltitos",
+      "Zapatilla vieja que se usaba para estar en casa"
+    ],
+    "explicacion": "«Estar de cháchara» es charlar por charlar."
+  },
+  {
+    "id": "d-m04",
+    "generacion": "mayores",
+    "categoria": "vida",
+    "dificultad": 1,
+    "palabra": "Ultramarinos",
+    "definicion": "Tienda de barrio que vendía comestibles y conservas",
+    "falsas": [
+      "Marineros que volvían de hacer las Américas",
+      "Baldosas azules que adornaban las cocinas",
+      "Cromos de barcos que venían con el chocolate"
+    ],
+    "explicacion": "Los productos llegaban del otro lado del mar."
+  },
+  {
+    "id": "d-m05",
+    "generacion": "mayores",
+    "categoria": "vida",
+    "dificultad": 1,
+    "palabra": "Aguinaldo",
+    "definicion": "Regalo o dinero que se da por Navidad",
+    "falsas": [
+      "Muñeco de nieve hecho con ropa vieja",
+      "Sopa que se servía después de la misa del gallo",
+      "Primer día frío del mes de diciembre"
+    ],
+    "explicacion": "Los niños lo pedían cantando villancicos por las casas."
+  },
+  {
+    "id": "d-m06",
+    "generacion": "mayores",
+    "categoria": "musica",
+    "dificultad": 1,
+    "palabra": "Zambomba",
+    "definicion": "Instrumento que suena al frotar un palo sujeto a una piel tensa",
+    "falsas": [
+      "Petardo gordo que se tiraba en las fiestas",
+      "Cesta enorme para recoger la aceituna",
+      "Calabaza hueca que se usaba de flotador"
+    ],
+    "explicacion": "En Jerez, además, da nombre a una fiesta navideña."
+  },
+  {
+    "id": "d-m07",
+    "generacion": "mayores",
+    "categoria": "musica",
+    "dificultad": 1,
+    "palabra": "Gramola",
+    "definicion": "Aparato antiguo para escuchar discos",
+    "falsas": [
+      "Hierba aromática que se echaba al puchero",
+      "Báscula que se usaba en las tiendas",
+      "Libreta donde se apuntaban las deudas"
+    ],
+    "explicacion": "Las de los bares funcionaban con monedas."
+  },
+  {
+    "id": "d-m08",
+    "generacion": "mayores",
+    "categoria": "vida",
+    "dificultad": 1,
+    "palabra": "Pamplina",
+    "definicion": "Tontería, cosa sin importancia",
+    "falsas": [
+      "Señora muy elegante de Pamplona",
+      "Sombrero de paja para ir al campo",
+      "Merienda de pan con aceite y azúcar"
+    ],
+    "explicacion": "«¡Déjate de pamplinas!» es «no digas bobadas»."
+  },
+  {
+    "id": "d-m09",
+    "generacion": "mayores",
+    "categoria": "tecnologia",
+    "dificultad": 1,
+    "palabra": "Candil",
+    "definicion": "Lamparilla de aceite con una mecha",
+    "falsas": [
+      "Cerrojo de madera de los corrales",
+      "Caramelo de miel y limón",
+      "Pañuelo para taparse la cabeza"
+    ],
+    "explicacion": "En Andalucía aún hay bailes «de candil»."
+  },
+  {
+    "id": "d-m10",
+    "generacion": "mayores",
+    "categoria": "vida",
+    "dificultad": 1,
+    "palabra": "Brasero",
+    "definicion": "Recipiente con brasas que se ponía bajo la mesa para calentarse",
+    "falsas": [
+      "Cocinero que asaba castañas en la calle",
+      "Hombre que vendía carbón a domicilio",
+      "Prenda de lana para calentar los brazos"
+    ],
+    "explicacion": "Iba debajo de la mesa camilla, con sus faldas."
+  },
+  {
+    "id": "d-m11",
+    "generacion": "mayores",
+    "categoria": "vida",
+    "dificultad": 2,
+    "palabra": "Zascandil",
+    "definicion": "Persona inquieta que va de un lado a otro sin hacer nada útil",
+    "falsas": [
+      "Escalera estrecha que subía al desván",
+      "Pájaro pequeño que anida en los tejados",
+      "Cuerda para atar los haces de leña"
+    ],
+    "explicacion": "«¡Deja de zascandilear!» se decía a los niños."
+  },
+  {
+    "id": "d-m12",
+    "generacion": "mayores",
+    "categoria": "vida",
+    "dificultad": 2,
+    "palabra": "Fresquera",
+    "definicion": "Armario ventilado para conservar los alimentos antes de las neveras",
+    "falsas": [
+      "Vendedora de pescado por las calles",
+      "Manta ligera para las noches de verano",
+      "Fuente de la plaza donde se llenaban botijos"
+    ],
+    "explicacion": "Solía estar en la ventana de la cocina."
+  },
+  {
+    "id": "d-m13",
+    "generacion": "mayores",
+    "categoria": "vida",
+    "dificultad": 2,
+    "palabra": "Sabañón",
+    "definicion": "Hinchazón con picor que sale en dedos y orejas por el frío",
+    "falsas": [
+      "Sábana gruesa de franela",
+      "Jabón casero hecho con aceite usado",
+      "Bocadillo enorme para ir al campo"
+    ],
+    "explicacion": "Salían mucho en las casas sin calefacción."
+  },
+  {
+    "id": "d-m14",
+    "generacion": "mayores",
+    "categoria": "vida",
+    "dificultad": 2,
+    "palabra": "Pelliza",
+    "definicion": "Chaquetón de abrigo forrado de piel",
+    "falsas": [
+      "Pellizco que daban las abuelas en la mejilla",
+      "Riña a gritos entre vecinos",
+      "Masa fina para hacer empanadillas"
+    ],
+    "explicacion": "Muy usada por pastores y gente del campo."
+  },
+  {
+    "id": "d-m15",
+    "generacion": "mayores",
+    "categoria": "vida",
+    "dificultad": 2,
+    "palabra": "Perra gorda",
+    "definicion": "Moneda de diez céntimos de peseta",
+    "falsas": [
+      "Siesta muy larga de los domingos",
+      "Rabieta de un niño pequeño",
+      "Hogaza de pan de dos kilos"
+    ],
+    "explicacion": "El león de la moneda parecía un perro. La de cinco céntimos era la «perra chica»."
+  },
+  {
+    "id": "d-m16",
+    "generacion": "mayores",
+    "categoria": "vida",
+    "dificultad": 2,
+    "palabra": "Mequetrefe",
+    "definicion": "Persona entrometida y de poco provecho",
+    "falsas": [
+      "Aprendiz que barría el taller",
+      "Juego de naipes para cuatro personas",
+      "Pieza que une dos ruedas de un carro"
+    ],
+    "explicacion": "Es más divertido de decir que de oír."
+  },
+  {
+    "id": "d-m17",
+    "generacion": "mayores",
+    "categoria": "musica",
+    "dificultad": 2,
+    "palabra": "Almirez",
+    "definicion": "Mortero de metal que también se hace sonar en Navidad",
+    "falsas": [
+      "Capitán retirado de la Marina",
+      "Toque de campanas para avisar de un incendio",
+      "Azulejo de color verde oscuro"
+    ],
+    "explicacion": "Se golpea con su mano al ritmo del villancico."
+  },
+  {
+    "id": "d-m18",
+    "generacion": "mayores",
+    "categoria": "vida",
+    "dificultad": 2,
+    "palabra": "Refajo",
+    "definicion": "Falda interior gruesa que se llevaba para abrigarse",
+    "falsas": [
+      "Fajo de billetes escondido en casa",
+      "Segunda ración de cocido",
+      "Remiendo en la rodilla del pantalón"
+    ],
+    "explicacion": "Forma parte de muchos trajes regionales."
+  },
+  {
+    "id": "d-m19",
+    "generacion": "mayores",
+    "categoria": "musica",
+    "dificultad": 2,
+    "palabra": "Carraca",
+    "definicion": "Instrumento de madera que hace un ruido seco al girarlo",
+    "falsas": [
+      "Tos seca que no se quita",
+      "Tortuga de río muy lenta",
+      "Bolsa para llevar los libros a la escuela"
+    ],
+    "explicacion": "También se llama así a un trasto viejo."
+  },
+  {
+    "id": "d-m20",
+    "generacion": "mayores",
+    "categoria": "tecnologia",
+    "dificultad": 2,
+    "palabra": "Quinqué",
+    "definicion": "Lámpara de petróleo con un tubo de cristal",
+    "falsas": [
+      "Quinto plato en una cena de gala",
+      "Juego de cinco bolos y una pelota",
+      "Pregunta que se hacía por sorpresa en clase"
+    ],
+    "explicacion": "Debe su nombre al francés Quinquet."
+  },
+  {
+    "id": "d-m21",
+    "generacion": "mayores",
+    "categoria": "vida",
+    "dificultad": 2,
+    "palabra": "Cuchufleta",
+    "definicion": "Broma, dicho gracioso",
+    "falsas": [
+      "Cuchara pequeña para servir sal",
+      "Peinado con dos moños altos",
+      "Trompeta de juguete hecha de lata"
+    ],
+    "explicacion": "«No me vengas con cuchufletas»: habla en serio."
+  },
+  {
+    "id": "d-m22",
+    "generacion": "mayores",
+    "categoria": "vida",
+    "dificultad": 3,
+    "palabra": "Alcuza",
+    "definicion": "Vasija para guardar el aceite de uso diario",
+    "falsas": [
+      "Persona que cuenta chismes de la familia",
+      "Manta con la que se cubría al burro",
+      "Ventana redonda en lo alto de una pared"
+    ],
+    "explicacion": "La palabra viene del árabe."
+  },
+  {
+    "id": "d-m23",
+    "generacion": "mayores",
+    "categoria": "vida",
+    "dificultad": 3,
+    "palabra": "Gaznápiro",
+    "definicion": "Persona simplona y algo torpe",
+    "falsas": [
+      "Dolor de garganta por hablar mucho",
+      "Jarabe casero de hierbas",
+      "Collar de cascabeles para las mulas"
+    ],
+    "explicacion": "Un insulto tan sonoro que casi hace gracia."
+  },
+  {
+    "id": "d-m24",
+    "generacion": "mayores",
+    "categoria": "vida",
+    "dificultad": 3,
+    "palabra": "Pitiminí",
+    "definicion": "Rosal trepador que da rosas muy pequeñas",
+    "falsas": [
+      "Silbato de los afiladores",
+      "Bizcocho del tamaño de un bocado",
+      "Encaje fino para los puños de camisa"
+    ],
+    "explicacion": "«De pitiminí» se dice de algo delicado o menudo."
+  },
+  {
+    "id": "d-m25",
+    "generacion": "mayores",
+    "categoria": "vida",
+    "dificultad": 3,
+    "palabra": "Badila",
+    "definicion": "Paleta de metal para remover las brasas del brasero",
+    "falsas": [
+      "Zanja para que corra el agua de lluvia",
+      "Mujer que lavaba la ropa en el río",
+      "Tapa de madera de la tinaja"
+    ],
+    "explicacion": "Con ella «se echaba una firma»: se avivaba la lumbre."
+  },
+  {
+    "id": "d-m26",
+    "generacion": "mayores",
+    "categoria": "vida",
+    "dificultad": 3,
+    "palabra": "Faltriquera",
+    "definicion": "Bolsa de tela que se ataba a la cintura bajo la falda",
+    "falsas": [
+      "Alumna que faltaba mucho a clase",
+      "Correa para sujetar los pantalones",
+      "Cesta para llevar huevos al mercado"
+    ],
+    "explicacion": "Era el bolsillo secreto de las abuelas."
+  },
+  {
+    "id": "d-m27",
+    "generacion": "mayores",
+    "categoria": "vida",
+    "dificultad": 3,
+    "palabra": "Tarabilla",
+    "definicion": "Persona que habla mucho y muy deprisa",
+    "falsas": [
+      "Tarima baja donde se sentaba la maestra",
+      "Potaje de garbanzos con espinacas",
+      "Cinta para adornar el sombrero"
+    ],
+    "explicacion": "También es un pájaro y una pieza del molino."
+  },
+  {
+    "id": "d-m28",
+    "generacion": "mayores",
+    "categoria": "musica",
+    "dificultad": 3,
+    "palabra": "Picú",
+    "definicion": "Tocadiscos portátil",
+    "falsas": [
+      "Pastelito relleno de cabello de ángel",
+      "Flequillo levantado con laca",
+      "Moto pequeña de un solo asiento"
+    ],
+    "explicacion": "Viene del inglés «pick-up» y animaba los guateques."
+  },
+  {
+    "id": "d-m29",
+    "generacion": "mayores",
+    "categoria": "vida",
+    "dificultad": 3,
+    "palabra": "Zangolotino",
+    "definicion": "Muchacho ya crecido que se comporta como un niño",
+    "falsas": [
+      "Baile de boda en el que se cambia de pareja",
+      "Caldero de cobre para hacer mermelada",
+      "Hijo pequeño del molinero"
+    ],
+    "explicacion": "Suele decirse «niño zangolotino»."
+  },
+  {
+    "id": "d-m30",
+    "generacion": "mayores",
+    "categoria": "vida",
+    "dificultad": 3,
+    "palabra": "Chiquilicuatre",
+    "definicion": "Joven presumido y poco formal",
+    "falsas": [
+      "Niño que hace el número cuatro de sus hermanos",
+      "Partida rápida de parchís",
+      "Cuarta parte de un litro de aceite"
+    ],
+    "explicacion": "La versión «Chikilicuatre» fue a Eurovisión en 2008."
+  },
+  {
+    "id": "d-j01",
+    "generacion": "jovenes",
+    "categoria": "vida",
+    "dificultad": 1,
+    "palabra": "Bro",
+    "definicion": "Forma cariñosa de llamar a un amigo o colega",
+    "falsas": [
+      "Broma pesada que se hace en grupo",
+      "Batido de fruta con brócoli",
+      "Broche de colores para la mochila"
+    ],
+    "explicacion": "Es la abreviatura de «brother», hermano en inglés."
+  },
+  {
+    "id": "d-j02",
+    "generacion": "jovenes",
+    "categoria": "pantalla",
+    "dificultad": 1,
+    "palabra": "Fandom",
+    "definicion": "Comunidad de seguidores de una serie, un artista o una saga",
+    "falsas": [
+      "Ventilador pequeño que se enchufa al móvil",
+      "Persona que presume de tener mucho dinero",
+      "Sala de cine con asientos que se mueven"
+    ],
+    "explicacion": "Une «fan» y «kingdom», reino."
+  },
+  {
+    "id": "d-j03",
+    "generacion": "jovenes",
+    "categoria": "tecnologia",
+    "dificultad": 1,
+    "palabra": "Hater",
+    "definicion": "Persona que critica todo en internet por sistema",
+    "falsas": [
+      "Aparato para calentar las manos",
+      "Gorra con la visera hacia atrás",
+      "Persona que siempre llega tarde"
+    ],
+    "explicacion": "«Hate» es odio en inglés."
+  },
+  {
+    "id": "d-j04",
+    "generacion": "jovenes",
+    "categoria": "pantalla",
+    "dificultad": 1,
+    "palabra": "Hype",
+    "definicion": "Expectación enorme ante un estreno o novedad",
+    "falsas": [
+      "Zapatilla con suela muy alta",
+      "Subida repentina de la factura del móvil",
+      "Pelea amistosa entre raperos"
+    ],
+    "explicacion": "«Tengo un hype que no veas» es estar deseándolo."
+  },
+  {
+    "id": "d-j05",
+    "generacion": "jovenes",
+    "categoria": "tecnologia",
+    "dificultad": 1,
+    "palabra": "Unboxing",
+    "definicion": "Vídeo en el que alguien abre un producto recién comprado",
+    "falsas": [
+      "Deporte parecido al boxeo pero sin contacto",
+      "Ordenar la habitación tirando cajas viejas",
+      "Darse de baja de todas las redes sociales"
+    ],
+    "explicacion": "Hay canales con millones de seguidores dedicados a esto."
+  },
+  {
+    "id": "d-j06",
+    "generacion": "jovenes",
+    "categoria": "tecnologia",
+    "dificultad": 1,
+    "palabra": "Gamer",
+    "definicion": "Persona muy aficionada a los videojuegos",
+    "falsas": [
+      "Persona que gasta bromas en los chats",
+      "Cable que conecta la consola a la tele",
+      "Persona que apuesta en partidos de fútbol"
+    ],
+    "explicacion": "«Game» es juego en inglés."
+  },
+  {
+    "id": "d-j07",
+    "generacion": "jovenes",
+    "categoria": "tecnologia",
+    "dificultad": 1,
+    "palabra": "Trolear",
+    "definicion": "Molestar o tomar el pelo a alguien, sobre todo en internet",
+    "falsas": [
+      "Viajar por los países nórdicos con mochila",
+      "Arrastrar una maleta con ruedas",
+      "Cambiar la voz con una aplicación"
+    ],
+    "explicacion": "El «troll» busca que los demás piquen."
+  },
+  {
+    "id": "d-j08",
+    "generacion": "jovenes",
+    "categoria": "vida",
+    "dificultad": 1,
+    "palabra": "Outfit",
+    "definicion": "Conjunto de ropa que llevas puesto",
+    "falsas": [
+      "Estar en muy buena forma física",
+      "Salir de fiesta entre semana",
+      "Quedarse fuera de un grupo de chat"
+    ],
+    "explicacion": "«Enseñar el outfit» es lucir el modelito."
+  },
+  {
+    "id": "d-j09",
+    "generacion": "jovenes",
+    "categoria": "tecnologia",
+    "dificultad": 1,
+    "palabra": "Clickbait",
+    "definicion": "Titular exagerado para que pinches en un enlace",
+    "falsas": [
+      "Ratón inalámbrico para jugar deprisa",
+      "Contraseña de un solo uso",
+      "Sonido que hace la cámara del móvil"
+    ],
+    "explicacion": "«No creerás lo que pasó después...» es el clásico."
+  },
+  {
+    "id": "d-j10",
+    "generacion": "jovenes",
+    "categoria": "vida",
+    "dificultad": 1,
+    "palabra": "Salseo",
+    "definicion": "Cotilleo, lío jugoso del que todos hablan",
+    "falsas": [
+      "Echar demasiada salsa a la comida",
+      "Baile en grupo que se graba en vídeo",
+      "Cambiar de tema para no contestar"
+    ],
+    "explicacion": "«Aquí hay salseo» es la frase de quien huele un chisme."
+  },
+  {
+    "id": "d-j11",
+    "generacion": "jovenes",
+    "categoria": "pantalla",
+    "dificultad": 2,
+    "palabra": "Shippear",
+    "definicion": "Desear que dos personas o personajes acaben juntos",
+    "falsas": [
+      "Enviar un paquete por mensajería",
+      "Recortar un vídeo para hacerlo más corto",
+      "Navegar por internet sin rumbo"
+    ],
+    "explicacion": "Viene de «relationship», relación."
+  },
+  {
+    "id": "d-j12",
+    "generacion": "jovenes",
+    "categoria": "tecnologia",
+    "dificultad": 2,
+    "palabra": "Banear",
+    "definicion": "Expulsar o bloquear a alguien de una web o un juego",
+    "falsas": [
+      "Bañar una foto en filtros",
+      "Poner un anuncio en una página",
+      "Comer plátano antes de entrenar"
+    ],
+    "explicacion": "Del inglés «ban», prohibir."
+  },
+  {
+    "id": "d-j13",
+    "generacion": "jovenes",
+    "categoria": "tecnologia",
+    "dificultad": 2,
+    "palabra": "Farmear",
+    "definicion": "Repetir una tarea en un juego para acumular recursos",
+    "falsas": [
+      "Cultivar tomates en la terraza",
+      "Comprar medicinas por internet",
+      "Cuidar la mascota de un vecino"
+    ],
+    "explicacion": "Como quien trabaja una granja, pero con monstruos."
+  },
+  {
+    "id": "d-j14",
+    "generacion": "jovenes",
+    "categoria": "pantalla",
+    "dificultad": 2,
+    "palabra": "Lore",
+    "definicion": "Historia de fondo de un personaje o un mundo inventado",
+    "falsas": [
+      "Persona que repite todo lo que oye",
+      "Peinado con trenzas muy finas",
+      "Lista de normas de un grupo"
+    ],
+    "explicacion": "«El lore de mi familia» daría para tres temporadas."
+  },
+  {
+    "id": "d-j15",
+    "generacion": "jovenes",
+    "categoria": "pantalla",
+    "dificultad": 2,
+    "palabra": "Cosplay",
+    "definicion": "Disfrazarse con detalle de un personaje de ficción",
+    "falsas": [
+      "Jugar en línea contra un desconocido",
+      "Compartir piso con otros jugadores",
+      "Escuchar música mientras duermes"
+    ],
+    "explicacion": "Une «costume» y «play»: disfraz y juego."
+  },
+  {
+    "id": "d-j16",
+    "generacion": "jovenes",
+    "categoria": "vida",
+    "dificultad": 2,
+    "palabra": "Vibe",
+    "definicion": "Sensación o ambiente que transmite algo o alguien",
+    "falsas": [
+      "Función del móvil que lo hace temblar",
+      "Bebida energética sin azúcar",
+      "Botón para silenciar un grupo"
+    ],
+    "explicacion": "«Da buena vibe» es «da buen rollo»."
+  },
+  {
+    "id": "d-j17",
+    "generacion": "jovenes",
+    "categoria": "tecnologia",
+    "dificultad": 2,
+    "palabra": "Noob",
+    "definicion": "Jugador novato o torpe",
+    "falsas": [
+      "Nube donde se guardan las fotos",
+      "Persona que nunca responde",
+      "Premio secreto de un videojuego"
+    ],
+    "explicacion": "Viene de «newbie», recién llegado."
+  },
+  {
+    "id": "d-j18",
+    "generacion": "jovenes",
+    "categoria": "tecnologia",
+    "dificultad": 2,
+    "palabra": "Speedrun",
+    "definicion": "Terminar un videojuego lo más rápido posible",
+    "falsas": [
+      "Carrera popular con ropa fluorescente",
+      "Conexión de internet para el coche",
+      "Escuchar audios a doble velocidad"
+    ],
+    "explicacion": "Hay eventos benéficos enteros dedicados a ello."
+  },
+  {
+    "id": "d-j19",
+    "generacion": "jovenes",
+    "categoria": "tecnologia",
+    "dificultad": 2,
+    "palabra": "Skin",
+    "definicion": "Aspecto o traje que cambia cómo se ve tu personaje",
+    "falsas": [
+      "Crema hidratante de moda",
+      "Funda rígida para el portátil",
+      "Jugador que va siempre solo"
+    ],
+    "explicacion": "No da ventajas, pero hay quien paga mucho por ellas."
+  },
+  {
+    "id": "d-j20",
+    "generacion": "jovenes",
+    "categoria": "vida",
+    "dificultad": 2,
+    "palabra": "Red flag",
+    "definicion": "Señal de alarma en el comportamiento de alguien",
+    "falsas": [
+      "Bandera que se pone en la mochila",
+      "Mensaje que se envía por error",
+      "Final de una carrera en línea"
+    ],
+    "explicacion": "«No le gustan los perros: red flag.»"
+  },
+  {
+    "id": "d-j21",
+    "generacion": "jovenes",
+    "categoria": "vida",
+    "dificultad": 3,
+    "palabra": "Delulu",
+    "definicion": "Persona que se hace ilusiones muy poco realistas",
+    "falsas": [
+      "Postre coreano de arroz y fresa",
+      "Muñeco de peluche que se cuelga del bolso",
+      "Baile lento para dos personas"
+    ],
+    "explicacion": "Sale de «delusional», iluso en inglés."
+  },
+  {
+    "id": "d-j22",
+    "generacion": "jovenes",
+    "categoria": "vida",
+    "dificultad": 3,
+    "palabra": "Rizz",
+    "definicion": "Encanto natural para ligar",
+    "falsas": [
+      "Pelo muy rizado y con volumen",
+      "Arroz instantáneo para llevar",
+      "Ruido que hace un micrófono malo"
+    ],
+    "explicacion": "Oxford la eligió palabra del año en 2023."
+  },
+  {
+    "id": "d-j23",
+    "generacion": "jovenes",
+    "categoria": "vida",
+    "dificultad": 3,
+    "palabra": "Slay",
+    "definicion": "Hacer algo de maravilla, triunfar",
+    "falsas": [
+      "Tumbarse en el sofá todo el día",
+      "Llegar tarde a propósito",
+      "Cortar una conversación de golpe"
+    ],
+    "explicacion": "En inglés antiguo era «matar»; ahora es «lo has bordado»."
+  },
+  {
+    "id": "d-j24",
+    "generacion": "jovenes",
+    "categoria": "tecnologia",
+    "dificultad": 3,
+    "palabra": "POV",
+    "definicion": "Vídeo grabado como si lo vivieras tú en primera persona",
+    "falsas": [
+      "Aviso de que te queda poca batería",
+      "Persona que organiza las votaciones de un grupo",
+      "Formato de foto cuadrada"
+    ],
+    "explicacion": "Son las siglas de «point of view», punto de vista."
+  },
+  {
+    "id": "d-j25",
+    "generacion": "jovenes",
+    "categoria": "vida",
+    "dificultad": 3,
+    "palabra": "Flexear",
+    "definicion": "Presumir de algo que tienes o haces",
+    "falsas": [
+      "Hacer estiramientos antes de clase",
+      "Cambiar de plan a última hora",
+      "Doblar la pantalla de un móvil"
+    ],
+    "explicacion": "De «flex», sacar músculo."
+  },
+  {
+    "id": "d-j26",
+    "generacion": "jovenes",
+    "categoria": "tecnologia",
+    "dificultad": 3,
+    "palabra": "Doomscrolling",
+    "definicion": "Pasar malas noticias en el móvil sin poder parar",
+    "falsas": [
+      "Bajar una cuesta en patinete eléctrico",
+      "Jugar a un juego de miedo a oscuras",
+      "Leer los términos y condiciones enteros"
+    ],
+    "explicacion": "«Doom» es fatalidad y «scroll», deslizar la pantalla."
+  },
+  {
+    "id": "d-j27",
+    "generacion": "jovenes",
+    "categoria": "tecnologia",
+    "dificultad": 3,
+    "palabra": "Brain rot",
+    "definicion": "Embotamiento por ver demasiado contenido absurdo en internet",
+    "falsas": [
+      "Dolor de cabeza por comer helado deprisa",
+      "Examen que se hace sin haber estudiado",
+      "Aplicación para entrenar la memoria"
+    ],
+    "explicacion": "Oxford la eligió palabra del año en 2024."
+  },
+  {
+    "id": "d-j28",
+    "generacion": "jovenes",
+    "categoria": "tecnologia",
+    "dificultad": 3,
+    "palabra": "Tryhard",
+    "definicion": "Persona que se esfuerza demasiado, incluso jugando por diversión",
+    "falsas": [
+      "Prueba gratuita que cuesta mucho cancelar",
+      "Galleta muy dura para mojar en leche",
+      "Último nivel de un videojuego"
+    ],
+    "explicacion": "«Try hard» es «esforzarse mucho»."
+  },
+  {
+    "id": "d-j29",
+    "generacion": "jovenes",
+    "categoria": "tecnologia",
+    "dificultad": 3,
+    "palabra": "Nerfear",
+    "definicion": "Quitarle poder a algo en un videojuego para equilibrarlo",
+    "falsas": [
+      "Poner nervioso a un rival con ruidos",
+      "Disparar agua en una fiesta de verano",
+      "Limpiar el teclado con aire a presión"
+    ],
+    "explicacion": "El nombre viene de las pistolas de juguete NERF."
+  },
+  {
+    "id": "d-j30",
+    "generacion": "jovenes",
+    "categoria": "tecnologia",
+    "dificultad": 3,
+    "palabra": "GRWM",
+    "definicion": "Vídeo en el que alguien se arregla mientras charla",
+    "falsas": [
+      "Gruñido que se escribe cuando estás enfadado",
+      "Grupo de chat donde no se puede escribir",
+      "Programa para hacer gráficos de colores"
+    ],
+    "explicacion": "Son las siglas de «get ready with me», prepárate conmigo."
+  }
+]
