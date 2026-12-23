@@ -53,6 +53,7 @@ export function automatizar(c, { retraso = 25 } = {}) {
   const actuar = async (e) => {
     if (cortes !== (c.cortes || 0)) { cortes = c.cortes; ultima = null; } // tras volver, repite lo que quedó a medias
     const p = e.juego, y = e.yo?.juego;
+    if (p?.casillas && p.continuar && e.sala.anfitrionId === c.id && !e.sala.pausa && ultima !== p.nFase) { ultima = p.nFase; await espera(retraso); if (!c.quieto) await c.mandar('saltar'); return; } // el anfitrión da paso
     if (!p || !y?.puede || y.hecho || e.sala.pausa) return;
     const clave = p.casillas ? `${p.nFase}:${p.n}` : `${p.fase}:${p.nFase}`; if (ultima === clave) return;
     if (p.casillas) { // «Código Nochebuena»: cada paso tiene su número y todo el equipo vota lo mismo

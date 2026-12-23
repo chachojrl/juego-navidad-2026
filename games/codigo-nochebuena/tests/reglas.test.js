@@ -19,6 +19,7 @@ function montar({ n = 6, opciones = {}, memoria = {}, historial = {}, azar = sem
   m.pista = (texto = 'Zepelín', numero = 2) => m.hacer(m.cap(), 'pista', { texto, numero });
   m.de = (tipo) => m.S().casillas.findIndex((c) => c.tipo === tipo && !c.vista);
   m.todos = (valor) => { const n = m.S().n; for (const p of m.votan()) if (m.S().n === n) assert.ok(m.hacer(p.id, 'votar', { n, valor }).ok); };
+  m.paso = () => { assert.equal(m.S().fase, 'finTurno'); assert.equal(m.tiempo, null); m.j.onTimeout(); assert.equal(m.S().fase, 'pista'); };
   return m;
 }
 
@@ -46,8 +47,8 @@ test('se destapa por mayoría; el voto se puede cambiar; el capitán y el rival 
   assert.ok(m.hacer(b, 'votar', { n, valor: i }).ok); assert.deepEqual(m.S().votos, {}, 'un voto tardío no cuenta para la siguiente');
 });
 test('acertar sigue hasta número más uno; fallar o plantarse pasa el turno', () => {
-  const m = montar(); const e = m.S().equipo; m.pista('Zepelín', 1); m.todos(m.de(e)); assert.equal(m.S().fase, 'adivinar'); m.todos(m.de(e)); assert.equal(m.S().fase, 'pista'); assert.notEqual(m.S().equipo, e);
-  m.pista(); m.todos(m.de('nadie')); assert.equal(m.S().equipo, e); assert.match(m.j.getPublicState().relato, /de nadie/); m.pista(); const antes = m.S().palabras[m.rival()]; const r = m.rival(); m.todos(m.de(r)); assert.equal(m.S().palabras[r], antes + 1); assert.equal(m.S().equipo, r); m.pista(); m.todos('plantarse'); assert.equal(m.S().equipo, e); m.pista(); m.j.onTimeout(); assert.equal(m.S().equipo, r); assert.match(m.j.getPublicState().relato, /tiempo/);
+  const m = montar(); const e = m.S().equipo; m.pista('Zepelín', 1); m.todos(m.de(e)); assert.equal(m.S().fase, 'adivinar'); m.todos(m.de(e)); m.paso(); assert.notEqual(m.S().equipo, e);
+  m.pista(); m.todos(m.de('nadie')); assert.match(m.j.getPublicState().relato, /de nadie/); m.paso(); assert.equal(m.S().equipo, e); m.pista(); const antes = m.S().palabras[m.rival()]; const r = m.rival(); m.todos(m.de(r)); m.paso(); assert.equal(m.S().palabras[r], antes + 1); assert.equal(m.S().equipo, r); m.pista(); m.todos('plantarse'); m.paso(); assert.equal(m.S().equipo, e); m.pista(); m.j.onTimeout(); assert.match(m.j.getPublicState().relato, /tiempo/); m.paso(); assert.equal(m.S().equipo, r);
 });
 test('el carbón regala el tablero al rival', () => { const m = montar(); const r = m.rival(); m.pista(); m.todos(m.de('carbon')); assert.equal(m.S().fase, 'finTablero'); assert.deepEqual(m.S().fin, { gana: r, motivo: 'carbon' }); assert.ok(m.j.getPublicState().casillas.every((c) => c.tipo)); m.j.onTimeout(); assert.equal(m.S().ganador, r); assert.equal(m.terminado, 1); assert.ok(m.j.getResults().jugadores.every((j) => j.gana === (m.gente.find((p) => p.id === j.id).equipo === r))); });
 test('gana quien destapa las suyas, aunque la última la destape el rival', () => {
@@ -71,6 +72,12 @@ test('controles del anfitrión', () => {
 test('no repite palabras entre partidas', () => { const historial = {}; const v = new Set(); for (let i = 0; i < 20; i++) for (const c of montar({ historial, azar: semilla(i + 1) }).S().casillas) { assert.ok(!v.has(c.texto)); v.add(c.texto); } });
 test('el reloj solo corre desde que se da la pista', () => {
   const m = montar(); assert.equal(m.tiempo, null); assert.equal(m.j.getPublicState().sinReloj, true); m.pista(); assert.equal(m.tiempo, 120000); assert.equal(m.j.getPublicState().sinReloj, false);
-  m.j.onHostAction('anular'); assert.equal(m.tiempo, null); m.pista(); m.todos('plantarse'); assert.equal(m.S().fase, 'pista'); assert.equal(m.tiempo, null); m.j.onTimeout(); assert.match(m.j.getPublicState().relato, /salta/);
+  m.j.onHostAction('anular'); assert.equal(m.tiempo, null); m.pista(); m.todos('plantarse'); m.paso(); assert.equal(m.tiempo, null); m.j.onTimeout(); assert.match(m.j.getPublicState().relato, /salta/);
+});
+test('al acabar un turno se espera al anfitrión, que da paso al otro equipo', () => {
+  const m = montar({ n: 8 }); const e = m.S().equipo, r = m.rival(); assert.equal(m.j.getPublicState().continuar, null); m.pista(); m.todos(m.de('nadie')); const s = m.j.getPublicState();
+  assert.equal(s.fase, 'finTurno'); assert.equal(m.tiempo, null); assert.equal(s.sinReloj, false); assert.equal(m.j.hasPending(), false); assert.match(s.continuar, /^Pasar el turno a /); assert.ok(s.pista); assert.ok(!JSON.stringify(s).includes('carbon'));
+  for (const p of m.gente) for (const t of ['pista', 'votar', 'capitan']) assert.ok(m.hacer(p.id, t, { n: s.n, valor: 0, texto: 'Zepelín', numero: 1 }).error); assert.equal(m.S().equipo, e); m.paso(); assert.equal(m.S().equipo, r); assert.equal(m.j.getPublicState().pista, null);
+  m.pista(); m.todos(m.de('carbon')); assert.equal(m.tiempo, null); assert.equal(m.j.getPublicState().continuar, 'Ver el resultado');
 });
 test('guardar y recuperar', () => { const m = montar(); m.pista(); const d = JSON.parse(JSON.stringify(m.j.serialize())); const x = montar(); x.j.restore(d); assert.deepEqual(x.j.getPublicState(), m.j.getPublicState()); x.todos(x.de(x.S().equipo)); assert.throws(() => x.j.restore({ fase: 'y' })); });

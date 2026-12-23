@@ -16,7 +16,7 @@
     "secciones": [
       { "titulo": "Qué hay en el tablero", "puntos": ["El equipo que empieza tiene 9 palabras y el otro, 8.", "Hay 7 palabras de nadie: si destapáis una, se acaba el turno.", "Hay una de carbón: quien la destapa pierde el tablero en el acto."] },
       { "titulo": "Si eres capitán", "puntos": ["Piensa sin prisa: el reloj empieza cuando das la pista.", "Tu pista tiene que ser una sola palabra y no puede estar en el tablero.", "Pon cara de póquer: no digas nada más ni hagas gestos.", "No dejes que nadie vea tu móvil."] },
-      { "titulo": "Si adivinas", "puntos": ["Toca una palabra y pulsa «Votar». Se destapa cuando la vota más de la mitad del equipo.", "Podéis destapar una más que el número de la pista, por si quedó alguna de antes.", "Si no lo veis claro, votad «Plantarse»."] },
+      { "titulo": "Si adivinas", "puntos": ["Toca una palabra y pulsa «Votar». Se destapa cuando la vota más de la mitad del equipo.", "Podéis destapar una más que el número de la pista, por si quedó alguna de antes.", "Si no lo veis claro, votad «Plantarse».", "Al acabar un turno, el anfitrión da paso al otro equipo."] },
       { "titulo": "Final", "puntos": ["Gana el tablero quien destapa todas las suyas o si el rival destapa el carbón.", "Podéis jugar un tablero o al mejor de tres. En cada uno se cambia de capitán."] }
     ]
   },

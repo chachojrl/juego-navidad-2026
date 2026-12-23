@@ -60,7 +60,7 @@ Métodos opcionales:
 - `getHostControls()`: lista de `id` de `controles` que se pueden usar ahora.
 - `onHostAction(id)`: ejecuta uno y devuelve `{ ok: true, aviso: 'Texto que verá toda la sala' }`.
 
-Si una fase no tiene reloj, el anfitrión ve un botón **Continuar** que llama a `onTimeout()`. Si lo que se espera es a un jugador, devuelve `sinReloj: true` en `getPublicState()` y ese botón no sale.
+Si una fase no tiene reloj, el anfitrión ve un botón **Continuar** que llama a `onTimeout()`. Si lo que se espera es a un jugador, devuelve `sinReloj: true` en `getPublicState()` y ese botón no sale. Con `continuar: 'Siguiente ronda'` cambias su texto.
 
 También se puede exportar `heredar(memoria, historial)`, que rellena el historial con las salas guardadas la primera vez que se crea.
 

@@ -161,6 +161,7 @@ Con más de 12 personas, elige 20 o 30 respuestas para que salga más gente. Las
 - El capitán escribe una pista: **una sola palabra y un número** («mar, 3»). No vale una palabra del tablero ni una muy parecida. Piensa sin reloj: el tiempo para adivinar empieza cuando la da.
 - Su equipo toca una palabra y pulsa **Votar**. Se destapa cuando la vota más de la mitad. Pueden destapar una más que el número, o **Plantarse**.
 - Si la palabra es suya, siguen. Si es de nadie o del rival, se acaba el turno. Si es el carbón, pierden el tablero.
+- Al acabar cada turno el juego se para. El anfitrión pulsa **Pasar el turno** cuando estéis listos.
 - Gana quien destapa antes todas las suyas. Se puede jugar un tablero o al mejor de tres, con capitanes distintos.
 - El anfitrión puede anular una pista que no valga, cambiar de capitán y dar más o menos tiempo.
 - En el ranking de la noche, cada persona suma 25 puntos por palabra destapada de su equipo y 250 si gana.

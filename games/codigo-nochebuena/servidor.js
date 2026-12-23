@@ -4,7 +4,7 @@ const EQUIPOS = ['estrellas', 'abetos'];
 const NOMBRES = { estrellas: 'Estrellas', abetos: 'Abetos' };
 const rival = (e) => (e === EQUIPOS[0] ? EQUIPOS[1] : EQUIPOS[0]);
 const CASILLAS = 25, PRIMERO = 9, SEGUNDO = 8, NADIE = 7, LARGO = 20, MAX_TURNOS = 30;
-const TRANSICIONES = { inicio: ['capitanes'], capitanes: ['pista'], pista: ['pista', 'adivinar', 'finTablero'], adivinar: ['pista', 'finTablero'], finTablero: ['capitanes', 'podio'], podio: [] };
+const TRANSICIONES = { inicio: ['capitanes'], capitanes: ['pista'], pista: ['pista', 'adivinar', 'finTablero'], adivinar: ['finTurno', 'finTablero'], finTurno: ['pista'], finTablero: ['capitanes', 'podio'], podio: [] };
 const barajar = (l, azar) => { const a = [...l]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(azar() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
 export function validarContenido(c) {
@@ -46,8 +46,9 @@ export class Codigo {
   onTimeout() {
     const S = this.S;
     if (S.fase === 'capitanes') this.#repartir();
-    else if (S.fase === 'pista') this.#pasarTurno({ tipo: 'salto', equipo: S.equipo }); // sin reloj: solo si el anfitrión salta
-    else if (S.fase === 'adivinar') this.#pasarTurno({ tipo: 'tiempo', equipo: S.equipo });
+    else if (S.fase === 'pista') this.#cerrarTurno({ tipo: 'salto', equipo: S.equipo }); // sin reloj: solo si el anfitrión salta
+    else if (S.fase === 'finTurno') this.#pasarTurno();
+    else if (S.fase === 'adivinar') this.#cerrarTurno({ tipo: 'tiempo', equipo: S.equipo });
     else if (S.fase === 'finTablero') { if (this.#ultimoTablero()) this.#acabar(); else this.#nuevoTablero(); }
   }
   onPlayerJoin() { this.ctx.cambio(); }
@@ -118,8 +119,8 @@ export class Codigo {
   #ir(fase) {
     const S = this.S; if (!TRANSICIONES[S.fase].includes(fase)) throw new Error(`Transición no permitida: ${S.fase} -> ${fase}`);
     S.fase = fase; S.nFase++; S.n++; S.votos = {};
-    if (fase === 'podio' || fase === 'pista') this.ctx.pararTiempo(); // el capitán piensa sin prisa; el reloj arranca con la pista
-    else this.ctx.iniciarTiempo(({ capitanes: 40, finTablero: 25 }[fase] || S.segundos) * 1000);
+    // Solo hay reloj para elegir capitán y para adivinar. Lo demás espera al capitán (pista) o al anfitrión (finTurno, finTablero).
+    if (fase === 'capitanes') this.ctx.iniciarTiempo(40_000); else if (fase === 'adivinar') this.ctx.iniciarTiempo(S.segundos * 1000); else this.ctx.pararTiempo();
     this.ctx.cambio();
   }
   #nuevoTablero() {
@@ -144,7 +145,7 @@ export class Codigo {
   #falta(id) {
     const S = this.S;
     if (S.fase === 'capitanes') { for (const e of EQUIPOS) if (S.capitan[e] === id && !this.#conectados(e).some((p) => p.id === id)) S.capitan[e] = null; }
-    else if (['pista', 'adivinar'].includes(S.fase)) {
+    else if (['pista', 'adivinar', 'finTurno'].includes(S.fase)) {
       // Solo se releva al capitán si queda alguien más para adivinar; si no, se le espera.
       for (const e of EQUIPOS) {
         const c = S.capitan[e], j = this.ctx.jugador(c); const falta = !j || j.equipo !== e || (c === id && !j.conectado);
@@ -159,7 +160,7 @@ export class Codigo {
     for (const p of l) if (S.votos[p.id] !== undefined) cuenta.set(S.votos[p.id], (cuenta.get(S.votos[p.id]) || 0) + 1);
     const [gana] = [...cuenta].find(([, n]) => n * 2 > l.length) || [];
     if (gana === undefined) return;
-    if (gana === 'plantarse') this.#pasarTurno({ tipo: 'plantarse', equipo: S.equipo }); else this.#destapar(gana);
+    if (gana === 'plantarse') this.#cerrarTurno({ tipo: 'plantarse', equipo: S.equipo }); else this.#destapar(gana);
   }
   #destapar(i) {
     const S = this.S, c = S.casillas[i], e = S.equipo; c.vista = true; S.pista.usada = true; S.ultima = { tipo: c.tipo, texto: c.texto, equipo: e }; S.votos = {}; S.n++;
@@ -167,16 +168,18 @@ export class Codigo {
     this.ctx.efecto({ tipo: 'destapar', bien: c.tipo === e, carbon: c.tipo === 'carbon' });
     if (c.tipo === 'carbon') return this.#cerrarTablero(rival(e), 'carbon');
     for (const q of EQUIPOS) if (!this.#faltan(q)) return this.#cerrarTablero(q, 'completo');
-    if (c.tipo !== e) return this.#pasarTurno(S.ultima);
+    if (c.tipo !== e) return this.#cerrarTurno(S.ultima);
     S.pista.aciertos++; S.quedanIntentos--; const x = (S.est[S.capitan[e]] ??= { pistas: 0 }); x.pistas++;
-    if (!S.quedanIntentos) return this.#pasarTurno(S.ultima);
+    if (!S.quedanIntentos) return this.#cerrarTurno(S.ultima);
     return this.ctx.iniciarTiempo(S.segundos * 1000);
   }
-  #pasarTurno(ultima) {
-    const S = this.S; S.ultima = ultima; S.pista = null; S.equipo = rival(S.equipo); S.turnos++;
+  /** Acaba el turno. El siguiente equipo no empieza hasta que el anfitrión pulsa el botón. */
+  #cerrarTurno(ultima) {
+    const S = this.S; S.ultima = ultima; S.turnos++;
     if (S.turnos >= MAX_TURNOS) { const [a, b] = EQUIPOS.map((e) => this.#faltan(e)); this.#cerrarTablero(a === b ? null : a < b ? EQUIPOS[0] : EQUIPOS[1], 'turnos'); return; }
-    this.#ir('pista');
+    if (S.fase === 'pista') this.#pasarTurno(); else this.#ir('finTurno'); // si ha saltado al capitán, ya ha decidido pasar
   }
+  #pasarTurno() { const S = this.S; if (S.fase === 'finTurno') S.ultima = null; S.pista = null; S.equipo = rival(S.equipo); this.#ir('pista'); }
   #cerrarTablero(gana, motivo) { const S = this.S; S.fin = { gana, motivo }; if (gana) S.ganados[gana]++; S.empieza = rival(S.empieza); this.#ir('finTablero'); }
   #ultimoTablero() { const S = this.S; return S.tablero >= S.maxTableros || EQUIPOS.some((e) => S.ganados[e] * 2 > S.maxTableros); }
   #acabar() {
@@ -202,6 +205,7 @@ export class Codigo {
       case 'capitanes': return papel ? '¿Quién será vuestro capitán?' : 'Cada equipo elige capitán en el móvil.';
       case 'pista': return papel?.capitan && mio ? 'Tu turno: da una pista.' : mio ? `${cap} está pensando vuestra pista.` : `Turno de ${los}: ${cap} piensa una pista.`;
       case 'adivinar': return papel?.capitan && mio ? 'Tu equipo decide. ¡Cara de póquer!' : mio ? '¿Qué palabras son? Habladlo y votad.' : `${los} está adivinando.`;
+      case 'finTurno': return mio ? 'Se acaba vuestro turno.' : `Se acaba el turno de ${los}.`;
       case 'finTablero': { const f = S.fin; if (!f.gana) return 'Tablero empatado.'; return f.motivo === 'carbon' ? `¡Carbón! El tablero es para ${NOMBRES[f.gana]}.` : `¡${NOMBRES[f.gana]} gana el tablero!`; }
       case 'podio': return S.ganador ? `¡Gana el equipo ${NOMBRES[S.ganador]}!` : '¡Empate!';
       default: return '';
@@ -210,7 +214,9 @@ export class Codigo {
   getPublicState() {
     const S = this.S; const todo = ['finTablero', 'podio'].includes(S.fase); const votos = S.fase === 'adivinar' ? this.#adivinan(S.equipo).map((p) => S.votos[p.id]) : [];
     return {
-      fase: S.fase, nFase: S.nFase, n: S.n, sinReloj: S.fase === 'pista', instruccion: this.#instruccion(null), relato: this.#relato(), tablero: S.tablero, maxTableros: S.maxTableros, equipo: ['pista', 'adivinar'].includes(S.fase) ? S.equipo : null,
+      fase: S.fase, nFase: S.nFase, n: S.n, sinReloj: S.fase === 'pista',
+      continuar: S.fase === 'finTurno' ? `Pasar el turno a ${NOMBRES[rival(S.equipo)]}` : S.fase !== 'finTablero' ? null : this.#ultimoTablero() ? 'Ver el resultado' : 'Siguiente tablero',
+      instruccion: this.#instruccion(null), relato: this.#relato(), tablero: S.tablero, maxTableros: S.maxTableros, equipo: ['pista', 'adivinar', 'finTurno'].includes(S.fase) ? S.equipo : null,
       casillas: S.casillas.map((c, i) => ({ texto: c.texto, vista: c.vista, tipo: c.vista || todo ? c.tipo : null, votos: votos.filter((v) => v === i).length })),
       faltan: S.casillas.length ? { estrellas: this.#faltan('estrellas'), abetos: this.#faltan('abetos') } : null, ganados: S.ganados,
       capitanes: Object.fromEntries(EQUIPOS.map((e) => [e, S.capitan[e] ? this.#nombre(S.capitan[e]) : null])),
@@ -222,7 +228,7 @@ export class Codigo {
   getPlayerState(id) {
     const S = this.S, p = this.ctx.jugador(id);
     if (!p || !EQUIPOS.includes(p.equipo)) return { equipo: null, puede: false, instruccion: 'Elige equipo para entrar en la partida.' };
-    const capitan = S.capitan[p.equipo] === id, turno = p.equipo === S.equipo; const reparte = ['pista', 'adivinar'].includes(S.fase);
+    const capitan = S.capitan[p.equipo] === id, turno = p.equipo === S.equipo; const reparte = ['pista', 'adivinar', 'finTurno'].includes(S.fase);
     return {
       equipo: p.equipo, capitan, instruccion: this.#instruccion({ equipo: p.equipo, capitan }), hecho: S.fase === 'adivinar' && S.votos[id] !== undefined,
       puede: S.fase === 'capitanes' ? !S.capitan[p.equipo] : S.fase === 'pista' ? turno && capitan : S.fase === 'adivinar' && turno && !S.saben[id],
