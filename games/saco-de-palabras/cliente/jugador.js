@@ -9,7 +9,7 @@ export function crearVista(api) {
     const e = y.escribe;
     if (e.mias) return h('section', { class: 'saco-caja', 'data-k': 'hecho', role: 'status' }, h('p', null, 'Tus palabras ya están en el saco:'), h('ul', { class: 'saco-acertadas' }, e.mias.map((t) => h('li', null, t))), p.progreso && h('p', { class: 'nota' }, `${p.progreso.hechos} de ${p.progreso.total} listos`));
     return h('form', { class: 'saco-caja', 'data-k': 'form', onsubmit: (ev) => { ev.preventDefault(); enviar('escribir', { palabras: [...ev.currentTarget.querySelectorAll('input')].map((i) => i.value) }); } },
-      Array.from({ length: e.cuantas }, (_, i) => h('label', { 'data-k': `l${i}` }, `Palabra ${i + 1}`, h('input', { name: `p${i}`, maxlength: 32, autocomplete: 'off' }))), h('p', { class: 'nota' }, 'Valen anécdotas y personas de la familia. Todas saldrán en las tres rondas.'), h('button', { type: 'submit', class: 'boton grande' }, 'Al saco'));
+      Array.from({ length: e.cuantas }, (_, i) => h('label', { 'data-k': `l${i}` }, `Palabra ${i + 1}`, h('input', { name: `p${i}`, maxlength: 32, autocomplete: 'off' }))), h('p', { class: 'nota' }, 'Valen anécdotas y personas de la familia. ' + (p.distintas ? 'Se repartirán entre las tres rondas.' : 'Todas saldrán en las tres rondas.')), h('button', { type: 'submit', class: 'boton grande' }, 'Al saco'));
   }
   const tarjeta = (y) => h('p', { class: 'saco-tarjeta', 'data-k': `t${y.carta.n}`, 'aria-live': 'assertive' }, y.carta.texto);
   function turno(p, y) {

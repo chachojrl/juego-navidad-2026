@@ -8,7 +8,7 @@ const con = (extra, f) => async () => { const a = await servidor(extra); const c
 
 describe('el saco de palabras y la elección de juego', { concurrency: 4 }, () => {
 for (const n of [4, 10, 30]) test(`partida completa con ${n} jugadores`, con({ aceleracion: 60 }, async (a, cs) => {
-  const l = await salaDe(a.url, n, { ...SACO, opciones: { palabras: n === 10 ? 'propias' : 'juego', cartas: 18 } }); cs.push(...l); l.forEach((c) => automatizar(c)); const tele = new Cliente(a.url); cs.push(tele); await tele.pedir('tele:conectar', { codigo: l[0].codigo });
+  const l = await salaDe(a.url, n, { ...SACO, opciones: { palabras: n === 10 ? 'propias' : 'juego', cartas: 18, reparto: n === 4 ? 'mismas' : 'distintas' } }); cs.push(...l); l.forEach((c) => automatizar(c)); const tele = new Cliente(a.url); cs.push(tele); await tele.pedir('tele:conectar', { codigo: l[0].codigo });
   const sala = a.gestor.salas.get(l[0].codigo); const fugas = [];
   const mirar = (c, id) => { const antes = c.alEstado; c.alEstado = (e) => { const y = e.yo?.juego; if (e.juego?.fase === 'turno' && ((!id && e.juego.carta) || (id && y?.papel === 'equipo' && y.carta))) fugas.push(id || 'tele'); antes?.(e); }; }; mirar(tele); l.forEach((c) => mirar(c, c.id));
   assert.ok((await l[0].mandar('empezar')).ok); await fin(l); for (const c of l) assert.deepEqual(c.errores, []); assert.deepEqual(fugas, []);

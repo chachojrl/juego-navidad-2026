@@ -134,13 +134,14 @@ Todo está en `games/duelo-generaciones/contenido/`, en JSON que se edita con el
 ## Cómo se juega a El saco de palabras
 
 - Dos equipos mezclados, Estrellas y Abetos. Por turnos, una persona ve palabras en su móvil y su equipo las adivina **en voz alta** antes de que acabe el tiempo.
-- Se juega tres veces con las mismas palabras: con frases, con **una sola palabra** y con **mímica**. Cada ronda acaba al vaciar el saco.
+- Hay tres rondas: con frases, con **una sola palabra** y con **mímica**. Cada ronda acaba al vaciar el saco.
+- Cada ronda trae palabras nuevas. En los ajustes se puede elegir «Las mismas en las tres»: la mímica es más fácil, porque ya las conocéis.
 - Quien explica pulsa **¡Acertada!**, **Pasar** o **Deshacer**. Cada acierto es un punto para el equipo.
 - El equipo rival ve la palabra para vigilar. Si lo vota más de la mitad, pita **falta** y la palabra vuelve al saco.
 - Las palabras pueden ser las del juego, las que escribáis vosotros (anécdotas, motes, familiares) o mitad y mitad.
 - En el ranking de la noche, cada persona suma 10 puntos por acierto de su equipo y 40 por cada uno que consigue explicando.
 
-Las palabras están en `games/saco-de-palabras/contenido/palabras.json`. Tampoco se repiten hasta agotarse: hay para siete partidas de 30.
+Las palabras están en `games/saco-de-palabras/contenido/palabras.json`. Tampoco se repiten hasta agotarse: hay 1199, para unas 22 partidas normales (18 palabras por ronda).
 
 ## Cómo se juega a ¿Quién lo dijo?
 

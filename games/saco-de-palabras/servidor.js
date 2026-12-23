@@ -1,16 +1,17 @@
-// El saco de palabras: tres rondas con las mismas palabras. La adivinanza ocurre en voz alta;
+// El saco de palabras: tres rondas, con palabras nuevas en cada una o con las mismas. La adivinanza ocurre en voz alta;
 // el servidor reparte tarjetas, lleva el reloj y cuenta los puntos. Cumple el contrato común de juegos.
 const EQUIPOS = ['estrellas', 'abetos'];
 const NOMBRES = { estrellas: 'Estrellas', abetos: 'Abetos' };
 const rival = (e) => (e === EQUIPOS[0] ? EQUIPOS[1] : EQUIPOS[0]);
 export const RONDAS = [
   { nombre: 'Con frases', regla: 'Di lo que quieras menos la palabra, una parte de ella o su traducción.' },
-  { nombre: 'Una sola palabra', regla: 'Solo puedes decir una palabra por tarjeta. Son las mismas de antes.' },
-  { nombre: 'Mímica', regla: 'Solo gestos: sin hablar ni hacer ruidos. Son las mismas palabras.' },
+  { nombre: 'Una sola palabra', regla: 'Solo puedes decir una palabra por tarjeta.' },
+  { nombre: 'Mímica', regla: 'Solo gestos: sin hablar ni hacer ruidos.' },
 ];
-const SEGUNDOS = { escribir: 90, ronda: 20, preparar: 40, finTurno: 10 };
+const SEGUNDOS = { ronda: 20, preparar: 40, finTurno: 10 };
 const MAX_TURNOS_RONDA = 16; // si el saco no se vacía, la ronda acaba igualmente
 const LARGO = 32;
+const MIMABLES = ['acciones', 'animales', 'oficios', 'casa', 'deportes', 'personajes', 'navidad']; // lo que mejor se hace con gestos
 const TRANSICIONES = {
   inicio: ['escribir', 'ronda'], escribir: ['ronda'], ronda: ['preparar'], preparar: ['turno'], turno: ['finTurno'],
   finTurno: ['preparar', 'ronda', 'podio'], podio: [],
@@ -42,7 +43,7 @@ export class Saco {
   init() {
     const o = this.ctx.opciones;
     this.S = {
-      fase: 'inicio', nFase: 0, ronda: 0, totalRondas: RONDAS.length, segundos: [30, 45, 60].includes(o.segundos) ? o.segundos : 45,
+      fase: 'inicio', nFase: 0, distintas: o.reparto !== 'mismas', ronda: 0, totalRondas: RONDAS.length, segundos: [30, 45, 60].includes(o.segundos) ? o.segundos : 45,
       cartas: [], saco: [], escritas: {}, porPersona: 0, equipo: EQUIPOS[Math.floor(this.ctx.azar() * 2)], turnosRonda: 0,
       actor: null, veces: {}, turno: null, puntos: { estrellas: 0, abetos: 0 }, porRonda: [], est: {}, dificultad: {}, ganador: null, podio: null,
     };
@@ -50,7 +51,7 @@ export class Saco {
   start() {
     const modo = this.ctx.opciones.palabras;
     if (modo !== 'mezcla' && modo !== 'propias') return this.#llenarSaco();
-    const quieren = modo === 'mezcla' ? this.total / 2 : this.total;
+    const todas = this.total * (this.S.distintas ? RONDAS.length : 1); const quieren = modo === 'mezcla' ? todas / 2 : todas;
     this.S.porPersona = Math.min(6, Math.max(1, Math.ceil(quieren / Math.max(1, this.#activos().length))));
     return this.#ir('escribir');
   }
@@ -93,7 +94,7 @@ export class Saco {
   // ---------- Controles del anfitrión ----------
   getHostControls() {
     const S = this.S; if (S.fase === 'podio') return [];
-    return [S.fase === 'turno' && S.cartas.filter((c) => !c.fuera).length > 6 && 'quitar', S.fase === 'preparar' && this.#conectados(S.equipo).length > 1 && 'relevo',
+    return [S.fase === 'turno' && this.#deRonda().length > 6 && 'quitar', S.fase === 'preparar' && this.#conectados(S.equipo).length > 1 && 'relevo',
       S.segundos < 90 && 'calma', S.segundos > 30 && 'prisa', S.fase !== 'escribir' && S.ronda + 1 < S.totalRondas && 'acortar'].filter(Boolean);
   }
   onHostAction(id) {
@@ -156,7 +157,7 @@ export class Saco {
   }
 
   // ---------- Interior ----------
-  get total() { return [18, 30, 42].includes(this.ctx.opciones.cartas) ? this.ctx.opciones.cartas : 30; }
+  get total() { return [12, 18, 30, 42].includes(this.ctx.opciones.cartas) ? this.ctx.opciones.cartas : 18; }
   #activos() { return this.ctx.jugadores().filter((p) => p.conectado && EQUIPOS.includes(p.equipo)); }
   #conectados(e) { return this.#activos().filter((p) => p.equipo === e); }
   #nombre(id) { return this.ctx.jugador(id)?.nombre || 'Nadie'; }
@@ -164,7 +165,7 @@ export class Saco {
   #ir(fase) {
     const S = this.S; if (!TRANSICIONES[S.fase].includes(fase)) throw new Error(`Transición no permitida: ${S.fase} -> ${fase}`);
     S.fase = fase; S.nFase++;
-    if (fase === 'podio') this.ctx.pararTiempo(); else this.ctx.iniciarTiempo((fase === 'turno' ? S.segundos : SEGUNDOS[fase]) * 1000);
+    if (fase === 'podio') this.ctx.pararTiempo(); else this.ctx.iniciarTiempo((fase === 'turno' ? S.segundos : fase === 'escribir' ? 40 + 20 * S.porPersona : SEGUNDOS[fase]) * 1000);
     this.ctx.cambio();
   }
   /** Alguien ya no puede seguir con lo que hacía: se ha ido o ha cambiado de equipo. */
@@ -188,25 +189,36 @@ export class Saco {
     const S = this.S, t = S.turno; const n = S.saco.shift();
     S.saco.push(n); S.dificultad[n] = (S.dificultad[n] || 0) + 1; t.n++; t.pasadas++; t.faltas = {};
   }
+  /** Mete en el saco lo que ha escrito la gente y arranca. */
   #llenarSaco() {
-    const S = this.S, { azar, clave, memoria, historial } = this.ctx; const claves = new Set(); const cartas = [];
-    const meter = (c) => { const k = clave(c.texto); if (cartas.length < this.total && !claves.has(k)) { claves.add(k); cartas.push(c); } };
-    // Las propias entran por turnos, una de cada persona, para que nadie se quede fuera.
+    const S = this.S, { azar, clave } = this.ctx; const claves = new Set(); const rondas = S.distintas ? RONDAS.length : 1;
+    // Por turnos, una de cada persona, para que nadie se quede fuera.
     const listas = barajar(Object.entries(S.escritas), azar); const max = Math.max(0, ...listas.map(([, l]) => l.length));
-    for (let i = 0; i < max; i++) for (const [autor, l] of listas) if (l[i]) meter({ texto: l[i], autor });
-    const usadas = (memoria.usadas ??= []); const vistas = (historial.vistas ??= []);
-    const cuando = (id) => (usadas.includes(id) ? 1e6 : 0) + vistas.indexOf(id); // nuevas primero; luego, las más antiguas
-    const orden = barajar(this.ctx.contenido.palabras, azar).sort((a, b) => cuando(a.id) - cuando(b.id));
-    for (const p of orden) {
-      if (cartas.length >= this.total) break;
-      const antes = cartas.length; meter({ texto: p.texto, autor: null }); if (cartas.length === antes) continue;
+    for (let i = 0; i < max; i++) for (const [autor, l] of listas) {
+      const k = l[i] && clave(l[i]); if (!k || claves.has(k) || S.cartas.length >= this.total * rondas) continue;
+      claves.add(k); S.cartas.push({ texto: l[i], autor, ronda: S.cartas.length % rondas });
+    }
+    S.escritas = {}; this.#empezarRonda();
+  }
+  /** Completa la ronda con palabras del juego. Se cogen al empezar cada ronda: si la partida se acorta, no se gastan. */
+  #completar() {
+    const S = this.S, { azar, clave, memoria, historial } = this.ctx; const claves = new Set(S.cartas.map((c) => clave(c.texto)));
+    const usadas = (memoria.usadas ??= []); const vistas = (historial.vistas ??= []); const mimica = S.distintas && S.ronda === 2;
+    // Nuevas primero (en mímica, las que se prestan a ello); después, las que hace más tiempo que salieron.
+    const cuando = (p) => { const i = vistas.indexOf(p.id); return (usadas.includes(p.id) ? 1e6 : 0) + (i < 0 && mimica && !MIMABLES.includes(p.categoria) ? -0.5 : i); };
+    let faltan = this.total - this.#deRonda().length;
+    for (const [p] of barajar(this.ctx.contenido.palabras, azar).map((x) => [x, cuando(x)]).sort((a, b) => a[1] - b[1])) {
+      if (faltan <= 0) break;
+      const k = clave(p.texto); if (claves.has(k)) continue;
+      claves.add(k); faltan--; S.cartas.push({ texto: p.texto, autor: null, ronda: S.ronda });
       if (!usadas.includes(p.id)) usadas.push(p.id);
       const i = vistas.indexOf(p.id); if (i >= 0) vistas.splice(i, 1); vistas.push(p.id);
     }
-    S.cartas = barajar(cartas, azar); S.escritas = {}; this.#empezarRonda();
   }
+  /** Tarjetas en juego esta ronda: las suyas o, si se repiten, todas. */
+  #deRonda() { const S = this.S; return S.cartas.map((_, i) => i).filter((i) => !S.cartas[i].fuera && (!S.distintas || S.cartas[i].ronda === S.ronda)); }
   #empezarRonda() {
-    const S = this.S; S.saco = barajar(S.cartas.map((_, i) => i).filter((i) => !S.cartas[i].fuera), this.ctx.azar);
+    const S = this.S; if (S.distintas || !S.ronda) this.#completar(); S.saco = barajar(this.#deRonda(), this.ctx.azar);
     S.turnosRonda = 0; S.turno = null; S.porRonda[S.ronda] = { estrellas: 0, abetos: 0 }; this.#ir('ronda');
   }
   /** Le toca a quien menos veces haya explicado. */
@@ -266,7 +278,7 @@ export class Saco {
       fase: S.fase, nFase: S.nFase, instruccion: this.#instruccion(null), ronda: S.ronda, totalRondas: S.totalRondas, regla: RONDAS[S.ronda], reglas: RONDAS,
       equipo: ['preparar', 'turno', 'finTurno'].includes(S.fase) ? S.equipo : null, actor: ['preparar', 'turno', 'finTurno'].includes(S.fase) ? { id: S.actor, nombre: this.#nombre(S.actor) } : null,
       puntos: S.fase === 'turno' ? { ...S.puntos, [S.equipo]: S.puntos[S.equipo] + t.aciertos.length } : S.puntos, porRonda: S.porRonda, segundos: S.segundos,
-      quedan: S.saco.length, total: S.cartas.filter((c) => !c.fuera).length, progreso: activos.length ? { hechos: activos.filter((p) => S.escritas[p.id]).length, total: activos.length } : null,
+      quedan: S.saco.length, total: this.#deRonda().length, distintas: !!S.distintas, progreso: activos.length ? { hechos: activos.filter((p) => S.escritas[p.id]).length, total: activos.length } : null,
       turno: t && ['turno', 'finTurno'].includes(S.fase) ? { aciertos: t.aciertos.map((i) => S.cartas[i].texto), pasadas: t.pasadas, pitadas: t.pitadas, faltas: Object.keys(t.faltas).length } : null,
       finDeRonda: S.fase === 'finTurno' && this.finDeRonda, ganador: S.ganador, podio: S.podio,
     };
