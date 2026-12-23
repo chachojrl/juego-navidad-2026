@@ -194,3 +194,12 @@ test('tras un duelo en el último turno, la ronda final no arrastra su marcador'
   let vista = false; for (let i = 0; i < 200 && S.fase !== 'podio'; i++) { m.j.onTimeout(); const p = m.j.getPublicState(); if (S.fase === 'dueloPregunta') vista = !!p.duelo; if (S.final) assert.ok(!p.duelo, S.fase); if (S.fase === 'campanadaFin') assert.match(p.instruccion, /Nadie ha acertado/); }
   assert.ok(vista); assert.equal(S.fase, 'podio');
 });
+
+test('en el duelo, cada equipo ve lo que elige su duelista y nadie más lo ve', () => {
+  const m = montar({ jovenes: 3, mayores: 3 }).empezar(); const S = m.atacar('duelo'); m.j.onTimeout(); assert.equal(S.fase, 'dueloPregunta');
+  const J = S.duelo.reps.jovenes, M = S.duelo.reps.mayores; const de = (e, r) => m.de(e).find((p) => p.id !== r).id; const amigo = de('jovenes', J), rivalV = de('mayores', M);
+  assert.equal(m.j.getPlayerState(amigo).companero.respuesta, null); m.hacer(J, 'responder', { opcion: 2 });
+  assert.equal(m.j.getPlayerState(amigo).companero.respuesta, 2); assert.equal(m.j.getPlayerState(rivalV).companero.respuesta, null); assert.equal(m.j.getPlayerState(M).companero, null);
+  assert.equal(m.j.getPublicState().q.respondieron, undefined); assert.doesNotMatch(JSON.stringify(m.j.getPlayerState(rivalV)), /"respuesta":2/);
+  m.hacer(M, 'responder', { opcion: 1 }); assert.deepEqual(m.j.getPublicState().q.respondieron, { [J]: 2, [M]: 1 }); assert.equal(m.j.getPlayerState(amigo).companero, null);
+});

@@ -64,7 +64,7 @@ export default {
         j.puntuarPregunta(); j.S.q.revelada = true; d.ronda++;
         j.ir('dueloFin');
       },
-      instruccion: (j, p) => (p && j.S.q.ids.includes(p.id) ? '¡Responde! Si empatáis, gana el más rápido.' : `Pregunta ${j.S.duelo.ronda + 1} de 3. Solo responden los duelistas.`),
+      instruccion: (j, p) => (p && j.S.q.ids.includes(p.id) ? '¡Responde! Si empatáis, gana el más rápido.' : `Pregunta ${j.S.duelo.ronda + 1} de 3. ${p && j.S.duelo.reps[p.equipo] ? `Juega ${j.nombresDuelo()[p.equipo]} por vuestro equipo.` : 'Solo responden los duelistas.'}`),
     },
     dueloFin: {
       fin(j) {

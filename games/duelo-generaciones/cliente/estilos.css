@@ -44,3 +44,8 @@
 .meta { padding: 10px 12px; border-left: 4px solid var(--luz); background: var(--noche); font-size: 0.95rem; } .tele-lado .meta { font-size: 1.15rem; }
 .en-juego { display: grid; gap: 8px; } .en-juego li { padding: 10px 12px; border: 2px solid var(--linea); border-radius: 10px; }
 .tuto-meta { display: grid; gap: 18px; }
+.eligieron { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; margin-left: auto; min-width: 0; max-width: 52%; }
+.eligio { display: inline-flex; align-items: center; gap: 6px; min-width: 0; max-width: 100%; padding: 3px 10px; border-radius: 16px; background: var(--color); color: var(--tinta); font-size: 0.9rem; font-weight: 700; } .eligio .icono { flex: none; } .eligio > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.companero { display: flex; align-items: center; gap: 10px; padding: 12px; border: 2px solid var(--color); border-radius: 12px; font-weight: 700; }
+.cuerpo, .prueba { grid-template-columns: minmax(0, 1fr); } .opcion-fija { min-width: 0; } .opcion-fija > span:not(.eligieron):not(.letra) { min-width: 0; }
+.opciones:has(.eligieron) { grid-template-columns: minmax(0, 1fr); }

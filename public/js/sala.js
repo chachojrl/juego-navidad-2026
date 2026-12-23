@@ -76,7 +76,7 @@ function vestibulo() {
   return h('main', { class: 'vestibulo', 'data-k': 'vestibulo' },
     h('section', { class: 'invita', 'data-k': 'invita' },
       h('div', null, h('h1', null, 'Sala ', h('span', { class: 'codigo' }, s.codigo)), h('p', null, 'Escanead el código o abrid ', h('strong', { class: 'direccion' }, `${url}/sala/${s.codigo}`)),
-        h('p', null, h('a', { class: 'enlace-tele', href: `/pantalla/${s.codigo}`, target: '_blank', rel: 'noopener' }, icono('tele'), 'Abrir la pantalla para la tele'))),
+        h('p', null, h('a', { class: 'enlace-tele', href: `/pantalla/${s.codigo}`, target: '_blank', rel: 'noopener' }, icono('tele'), 'Abrir el tablero en otra pestaña')), h('p', { class: 'nota' }, 'En el ordenador o la tele, abrid la misma dirección y pulsad «Solo mostrar el tablero».')),
       h('img', { class: 'qr', src: `/qr/${s.codigo}.svg`, alt: `Código QR para entrar en la sala ${s.codigo}`, width: 132, height: 132 })),
     a && catalogo.length > 1 && h('section', { class: 'bloque', 'data-k': 'catalogo' }, h('h2', null, 'Elige juego'), h('div', { class: 'catalogo' }, catalogo.map((j) => h('button', { type: 'button', 'data-k': j.id, class: `ficha juego ${j.id === s.juegoId ? 'elegido' : ''}`, 'aria-pressed': String(j.id === s.juegoId), onclick: () => orden('juego', { id: j.id }) }, h('strong', null, j.nombre), h('span', null, j.descripcion))))),
     m ? h('section', { class: 'bloque', 'data-k': 'juego' }, h('h2', null, m.nombre), h('p', null, m.descripcion), h('p', { class: 'nota' }, `Dura ${m.duracion}. Mínimo ${m.minJugadores} jugadores.`),
@@ -90,9 +90,10 @@ function vestibulo() {
       : h('p', { class: 'empezar', 'data-k': 'empezar' }, 'El anfitrión empezará cuando estéis todos.'),
     h('section', { class: 'bloque', 'data-k': 'gente' }, h('h2', null, `En la sala: ${s.jugadores.length}`), lista({ control: a })),
     ranking(),
-    h('section', { class: 'bloque salida', 'data-k': 'salida' }, h('button', { class: 'enlace', type: 'button', onclick: () => pedirConfirmacion('¿Salir de la sala? Perderás tus puntos.', 'Salir de la sala', salir) }, 'Salir de la sala'),
+    h('section', { class: 'bloque salida', 'data-k': 'salida' }, s.jugadores.length > 1 && h('button', { class: 'enlace', type: 'button', 'data-k': 'solo', onclick: () => pedirConfirmacion(`Este dispositivo dejará de jugar y mostrará el tablero.${a ? ' El mando pasará a otra persona.' : ''}`, 'Mostrar el tablero', soloTablero) }, 'Dejar de jugar y mostrar aquí el tablero'), h('button', { class: 'enlace', type: 'button', onclick: () => pedirConfirmacion('¿Salir de la sala? Perderás tus puntos.', 'Salir de la sala', salir) }, 'Salir de la sala'),
       a && h('button', { class: 'enlace', type: 'button', onclick: () => pedirConfirmacion('¿Cerrar la sala para todos?', 'Cerrar la sala', () => orden('cerrar')) }, 'Cerrar la sala')));
 }
+async function soloTablero() { const r = await mandar('sala:salir'); if (r.ok) { sesion.borrar(codigo); location.href = `/pantalla/${codigo}`; } }
 async function salir() { const r = await mandar('sala:salir'); if (r.ok) { sesion.borrar(codigo); location.href = '/'; } }
 
 function barra() {
@@ -144,7 +145,7 @@ function ver() {
   if (fuera) { const [t, d] = FUERA[fuera] || FUERA.anfitrion; pintar(raiz, h('main', { class: 'centrado', 'data-k': 'fuera' }, h('h1', null, t), h('p', null, d), h('p', null, h('a', { class: 'boton', href: fuera === 'otra-pestana' ? location.pathname : '/' }, fuera === 'otra-pestana' ? 'Seguir en esta pestaña' : 'Ir al inicio')))); return; }
   if (entrando) {
     pintar(raiz, h('main', { class: 'centrado', 'data-k': 'entrar' }, h('form', { class: 'ficha formulario', onsubmit: entrar, novalidate: true }, h('h1', null, 'Sala ', h('span', { class: 'codigo' }, codigo)), h('label', null, '¿Cómo te llamas?', h('input', { name: 'nombre', maxlength: 16, autocomplete: 'nickname', 'aria-describedby': 'aviso' })),
-      h('p', { id: 'aviso', class: 'error', role: 'alert' }, errorEntrada), h('button', { class: 'boton grande', type: 'submit' }, 'Entrar'), h('a', { class: 'enlace', href: '/' }, 'Usar otro código')))); return;
+      h('p', { id: 'aviso', class: 'error', role: 'alert' }, errorEntrada), h('button', { class: 'boton grande', type: 'submit' }, 'Entrar'), h('a', { class: 'enlace', href: `/pantalla/${codigo}` }, 'Solo mostrar el tablero, sin jugar'), h('a', { class: 'enlace', href: '/' }, 'Usar otro código')))); return;
   }
   if (!estado) { pintar(raiz, h('main', { class: 'centrado', 'data-k': 'espera' }, h('p', { role: 'status' }, 'Entrando en la sala…'))); return; }
   const s = estado.sala; let cuerpo;

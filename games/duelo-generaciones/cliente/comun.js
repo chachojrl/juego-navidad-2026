@@ -88,3 +88,6 @@ export function meta(p, e) {
   const d = e && p.puntos[e] - p.puntos[otroEquipo(e)];
   return h('p', { class: 'meta', 'data-k': 'meta' }, h('strong', null, 'Objetivo: acabar con más puntos que el rival. '), !e ? '' : d > 0 ? `Vais ganando por ${d}. ` : d < 0 ? `Vais perdiendo por ${-d}. ` : 'Vais empatados. ', resto);
 }
+
+/** En el resultado de cada pregunta del duelo, quién eligió cada opción. */
+export const eligieron = (p) => (i) => p.duelo && p.q.revelada && h('span', { class: 'eligieron' }, LISTA.filter((e) => p.q.respondieron[p.duelo.reps[e]] === i).map((e) => h('span', { 'data-k': e, class: `eligio eq-${e}` }, icono(EQ[e].icono), h('span', null, p.duelo.nombres[e]))));

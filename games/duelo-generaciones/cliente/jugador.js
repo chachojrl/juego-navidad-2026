@@ -1,6 +1,6 @@
 import { h } from '/js/dom.js';
 import { icono } from '/js/iconos.js';
-import { EQ, LISTA, COMODIN, SORPRESA, LETRAS, plural, pct, marcador, cuadricula, opcionesFijas, resumen, recuento, premiosLista, etiquetas, enJuego, meta } from './comun.js';
+import { EQ, LISTA, COMODIN, SORPRESA, LETRAS, plural, pct, marcador, cuadricula, opcionesFijas, resumen, recuento, premiosLista, etiquetas, enJuego, meta, eligieron } from './comun.js';
 import { glifo } from './dibujos.js';
 
 export function crearVista(api) {
@@ -32,7 +32,10 @@ export function crearVista(api) {
   }
   function test(p, y) {
     const q = p.q; const cab = [etiquetas(p, q), h('h2', { class: 'pregunta', 'data-k': 'preg' }, q.texto)];
-    if (q.revelada) return h('section', { class: 'prueba', 'data-k': 'test' }, cab, opcionesFijas(q, (i) => y.respuesta === i && h('span', { class: 'tuya' }, 'Tu respuesta')), h('p', { class: 'explica', 'data-k': 'exp' }, q.explicacion));
+    if (q.revelada) return h('section', { class: 'prueba', 'data-k': 'test' }, cab, opcionesFijas(q, p.duelo ? eligieron(p) : (i) => y.respuesta === i && h('span', { class: 'tuya' }, 'Tu respuesta')), h('p', { class: 'explica', 'data-k': 'exp' }, q.explicacion));
+    const c = y.companero;
+    if (c) return h('section', { class: 'prueba', 'data-k': 'test' }, cab, h('p', { class: `companero eq-${y.equipo}`, role: 'status', 'data-k': 'comp' }, icono(EQ[y.equipo].icono), h('span', null, c.respuesta !== null ? `${c.nombre} ha elegido la ${LETRAS[c.respuesta]}` : c.conectado ? `${c.nombre} está pensando…` : `${c.nombre} se ha quedado sin conexión`)),
+      opcionesFijas(q, (i) => c.respuesta === i && h('span', { class: 'eligieron' }, h('span', { class: `eligio eq-${y.equipo}` }, icono(EQ[y.equipo].icono), h('span', null, c.nombre)))), h('p', { class: 'nota' }, 'Esto solo lo ve vuestro equipo.'));
     if (!y.puede) return h('section', { class: 'prueba', 'data-k': 'test' }, cab, opcionesFijas(q));
     return h('section', { class: 'prueba', 'data-k': 'test' }, cab, h('div', { class: `opciones ${q.opciones.some((o) => o.length > 34) ? 'largas' : ''}`, 'data-k': 'opsb' }, q.opciones.map((o, i) => {
       const fuera = q.ocultas.includes(i);

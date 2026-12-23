@@ -467,6 +467,12 @@ export class Duelo {
     this.ctx.terminar();
   }
 
+  /** Lo que hace el duelista propio, solo para su equipo. No dice si ha acertado. */
+  companeroDuelo(e) {
+    const p = this.ctx.jugador(this.S.duelo.reps[e]);
+    return p && { nombre: p.nombre, conectado: p.conectado, respuesta: this.S.q.respuestas[p.id]?.op ?? null };
+  }
+
   // ---------- Vistas (aquí se decide qué es secreto) ----------
   nombresDuelo() { return Object.fromEntries(EQUIPOS.map((e) => [e, this.ctx.jugador(this.S.duelo.reps[e])?.nombre || 'Nadie'])); }
   getPublicState() {
@@ -507,6 +513,7 @@ export class Duelo {
       escribe: f === 'diccEscribir' && e === S.dicc.escritores ? { definicion: S.dicc.palabra.definicion, texto: S.dicc.textos[id] ?? null } : null,
       orden: ['linea', 'roboLinea'].includes(f) ? S.linea.ordenes[id] ?? null : null,
       intento: f === 'pista' ? (S.pista.intentos[id]?.paso ? '' : S.pista.intentos[id]?.texto ?? null) : null,
+      companero: f === 'dueloPregunta' && !puede ? this.companeroDuelo(e) : null,
       comodines: activo ? COMODINES.map((t) => {
         const v = S.votosComodin[t] || {};
         return { tipo: t, quedan: S.comodines[e][t], bloqueo: this.bloqueo(e, t), votos: this.deEquipo(v, e).length, hacenFalta: Math.floor(this.conectados(e).length / 2) + 1, mio: v[id] ?? null };

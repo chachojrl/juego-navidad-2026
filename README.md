@@ -37,7 +37,7 @@ Verás un QR y varias direcciones. **No cierres esa ventana** en toda la noche.
 
 1. En tu móvil u ordenador, abre la dirección «Para todos» y pulsa **Crear sala**. Quien la crea es el anfitrión.
 2. Los demás escanean el QR de la sala o escriben la dirección y el código de 5 letras.
-3. En la tele, abre `/pantalla/CODIGO` (hay un enlace en la sala). Vale un portátil por HDMI o el navegador de la tele.
+3. En el ordenador o la tele, abre la misma dirección, pulsa **Solo mostrar el tablero** y escribe el código. Enseña el tablero y los resultados, pero no juega ni cuenta como jugador. Puede ser el mismo ordenador que hace de servidor (`http://localhost:3000`).
 4. Cada uno elige equipo y el anfitrión pulsa **Empezar la partida**.
 
 El botón **?** explica el objetivo y las reglas en cualquier momento.

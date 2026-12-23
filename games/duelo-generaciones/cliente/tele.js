@@ -1,6 +1,6 @@
 import { h } from '/js/dom.js';
 import { icono } from '/js/iconos.js';
-import { EQ, LISTA, COMODIN, SORPRESA, plural, pct, marcador, pueblo, opcionesFijas, resumen, recuento, premiosLista, etiquetas, enJuego, meta } from './comun.js';
+import { EQ, LISTA, COMODIN, SORPRESA, plural, pct, marcador, pueblo, opcionesFijas, resumen, recuento, premiosLista, etiquetas, enJuego, meta, eligieron } from './comun.js';
 import { glifo } from './dibujos.js';
 
 export function crearVista(api) {
@@ -12,7 +12,7 @@ export function crearVista(api) {
   function lado(p) {
     if (p.q) {
       const q = p.q; return [p.duelo && h('div', { class: 'rivales', 'data-k': 'riv' }, LISTA.map((e) => cara(p, e))), etiquetas(p, q), h('h2', { class: 'pregunta', 'data-k': 'pr' }, q.texto),
-        opcionesFijas(q), q.revelada && h('p', { class: 'explica', 'data-k': 'ex' }, q.explicacion), p.final && p.final.pct && h('div', { class: 'barras', 'data-k': 'ba' }, LISTA.map((e) => h('p', { 'data-k': e, class: `eq-${e}`, vars: { '--p': String(p.final.pct[e]) } }, h('span', null, `${EQ[e].nombre}: ${pct(p.final.pct[e])} de acierto`), h('strong', null, `+${p.final.reparto[e]}`)))), progreso(p)];
+        opcionesFijas(q, eligieron(p)), q.revelada && h('p', { class: 'explica', 'data-k': 'ex' }, q.explicacion), p.final && p.final.pct && h('div', { class: 'barras', 'data-k': 'ba' }, LISTA.map((e) => h('p', { 'data-k': e, class: `eq-${e}`, vars: { '--p': String(p.final.pct[e]) } }, h('span', null, `${EQ[e].nombre}: ${pct(p.final.pct[e])} de acierto`), h('strong', null, `+${p.final.reparto[e]}`)))), progreso(p)];
     }
     switch (p.fase) {
       case 'tutorial': return [h('p', { class: 'palabra' }, 'Tutorial en el móvil'), h('ol', { class: 'pistas' }, ['El objetivo es acabar con más puntos que el otro equipo.', 'Votad una casilla pegada a vuestro territorio.', 'Superad la prueba para encenderla. Si falláis, el rival puede robarla.', 'Apostad si os veis fuertes y usad bien los comodines.', 'Gana quien tenga más puntos tras la Última campanada.'].map((t) => h('li', null, t))), progreso(p)];
