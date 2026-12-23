@@ -74,7 +74,7 @@ export default {
         preguntar(j, d.palabra, rival(d.escritores), trolas);
         j.ir('diccAdivinar');
       },
-      instruccion: (j, p) => (p?.equipo === j.S.dicc.escritores ? 'Inventa una definición falsa pero creíble para engañar al otro equipo.' : `${j.nombre(j.S.dicc.escritores)} están inventando definiciones falsas. Id pensando qué puede significar.`),
+      instruccion: (j, p) => (p?.equipo === j.S.dicc.escritores ? 'Inventa una definición falsa pero creíble para engañar al otro equipo.' : `${j.los(j.S.dicc.escritores)} están inventando definiciones falsas. Id pensando qué puede significar.`),
     },
     diccAdivinar: {
       participan: (j) => j.conectados(j.S.q.equipo), acciones: ['responder', 'comodin'],
@@ -84,7 +84,7 @@ export default {
     roboDiccionario: {
       participan: (j) => j.conectados(j.S.q.equipo), acciones: ['responder', 'comodin'],
       fin(j) { const r = resolver(j); j.finRobo(r.ok, null); },
-      instruccion: (j, p) => (p?.equipo === j.S.q.equipo ? '¡Podéis robar! Encontrad el significado de esta otra palabra.' : `${j.nombre(j.S.q.equipo)} intentan robar con otra palabra.`),
+      instruccion: (j, p) => (p?.equipo === j.S.q.equipo ? '¡Podéis robar! Encontrad el significado de esta otra palabra.' : `${j.los(j.S.q.equipo)} intentan robar con otra palabra.`),
     },
   },
 };

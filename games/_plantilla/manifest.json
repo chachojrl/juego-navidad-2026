@@ -1,0 +1,11 @@
+{
+  "id": "mi-juego",
+  "nombre": "Mi juego",
+  "descripcion": "Una frase que explique de qué va.",
+  "minJugadores": 2,
+  "duracion": "5 minutos",
+  "opciones": [
+    { "id": "rondas", "etiqueta": "Rondas", "defecto": 3, "valores": [
+      { "valor": 3, "etiqueta": "3 rondas" }, { "valor": 5, "etiqueta": "5 rondas" } ] }
+  ]
+}

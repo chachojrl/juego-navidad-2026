@@ -33,7 +33,7 @@ export class Cliente {
   equipo(e) { return this.pedir('sala:equipo', { equipo: e }); }
   mandar(orden, d = {}) { return this.pedir('anfitrion', { orden, ...d }); }
   jugar(tipo, datos = {}) { return this.pedir('juego:accion', { tipo, datos }); }
-  cortar() { this.s.disconnect(); }
+  cortar() { this.cortes = (this.cortes || 0) + 1; this.s.disconnect(); }
 }
 
 const uno = (l) => l[Math.floor(Math.random() * l.length)];
@@ -53,10 +53,11 @@ export function automatizar(c, { retraso = 25 } = {}) {
     d.roboLinea = d.linea;
     const [t, x] = d[p.fase]?.() || ['responder', { opcion: libre() }];
     let r = await c.jugar(t, x);
-    if (!r.ok && t === 'responder' && /opción/.test(r.error)) r = await c.jugar(t, { opcion: libre() });
+    // Un compañero acaba de usar el 50/50: espera al estado nuevo, como haría una persona, y elige otra.
+    if (!r.ok && t === 'responder' && /opción/.test(r.error)) { await espera(80); r = await c.jugar(t, { opcion: libre() }); }
     if (!r.ok && !/fase ha cambiado|no es para ti|pausa|Ninguna|ninguna|otro equipo|Ya has/.test(r.error)) c.errores.push(`${p.fase}: ${r.error}`);
   };
-  c.alEstado = (e) => { c.vistos.push(e.juego?.fase); actuar(e).catch((x) => c.errores.push(x.message)); };
+  c.alEstado = (e) => { c.vistos.push(e.juego?.fase); const n = c.cortes; actuar(e).catch((x) => { if (n === c.cortes) c.errores.push(x.message); }); }; // un corte a propósito deja acciones sin respuesta
 }
 /** Sala con n bots repartidos en dos equipos. */
 export async function salaDe(url, n, { corta = true, tutorial = true } = {}) {

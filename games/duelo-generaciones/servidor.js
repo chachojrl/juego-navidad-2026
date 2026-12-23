@@ -59,7 +59,7 @@ const FASES = {
       const i = masVotada(votos, (l) => j.unoDe(l)) ?? j.casillaSegura(posibles);
       j.empezarAtaque(i);
     },
-    instruccion: (j, p) => (p?.equipo === j.S.atacante ? 'Vota qué casilla queréis atacar.' : `${j.nombre(j.S.atacante)} están eligiendo casilla.`),
+    instruccion: (j, p) => (p?.equipo === j.S.atacante ? 'Vota qué casilla queréis atacar.' : `${j.los(j.S.atacante)} están eligiendo casilla.`),
   },
   anuncio: {
     fin: (j) => {
@@ -82,7 +82,7 @@ const FASES = {
   },
   relampagoFin: {
     fin: (j) => j.apuestaOPrueba(),
-    instruccion: (j) => (j.S.relampago.ganador ? `${j.nombre(j.S.relampago.ganador)} ganan 100 puntos. Ahora, la prueba de la casilla.` : 'Nadie se lleva el relámpago. Ahora, la prueba de la casilla.'),
+    instruccion: (j) => (j.S.relampago.ganador ? `${j.los(j.S.relampago.ganador)} ganan 100 puntos. Ahora, la prueba de la casilla.` : 'Nadie se lleva el relámpago. Ahora, la prueba de la casilla.'),
   },
   apuesta: {
     participan: (j) => j.conectados(j.S.ataque.equipo), hecho: haVotado,
@@ -99,11 +99,11 @@ const FASES = {
       j.S.ataque.apuesta = masVotada(v, (l) => Math.min(...l)) ?? 0; // empate: la más prudente
       j.iniciarPrueba();
     },
-    instruccion: (j, p) => (p?.equipo === j.S.ataque.equipo ? 'Vota cuántos puntos apostáis: si superáis la prueba los ganáis; si no, los perdéis.' : `${j.nombre(j.S.ataque.equipo)} deciden su apuesta.`),
+    instruccion: (j, p) => (p?.equipo === j.S.ataque.equipo ? 'Vota cuántos puntos apostáis: si superáis la prueba los ganáis; si no, los perdéis.' : `${j.los(j.S.ataque.equipo)} deciden su apuesta.`),
   },
   avisoRobo: {
     fin: (j) => PRUEBAS[j.S.ataque.tipo].robar(j),
-    instruccion: (j) => `¡Han fallado! ${j.nombre(rival(j.S.ataque.equipo))} pueden robar la casilla por la mitad de puntos.`,
+    instruccion: (j) => `¡Han fallado! ${j.los(rival(j.S.ataque.equipo))} pueden robar la casilla por la mitad de puntos.`,
   },
   resultado: {
     fin: (j) => j.nuevoTurno(),
@@ -141,9 +141,9 @@ const FASES = {
   },
   subitaFin: {
     fin: (j) => (j.S.muerte.ganador ? j.acabar() : j.subita()),
-    instruccion: (j) => (j.S.muerte.ganador ? `¡${j.nombre(j.S.muerte.ganador)} deshacen el empate!` : 'Seguís empatados. ¡Otra pregunta!'),
+    instruccion: (j) => (j.S.muerte.ganador ? `¡${j.los(j.S.muerte.ganador)} deshacen el empate!` : 'Seguís empatados. ¡Otra pregunta!'),
   },
-  podio: { fin() {}, instruccion: (j) => `¡Ganan ${j.nombre(j.S.ganador)}! Feliz Nochebuena a todos.` },
+  podio: { fin() {}, instruccion: (j) => `¡Ganan los ${j.nombre(j.S.ganador)}! Feliz Nochebuena a todos.` },
   ...pregunta.fases, ...diccionario.fases, ...linea.fases, ...duelo.fases, ...pistas.fases,
 };
 export { FASES, TRANSICIONES };
@@ -206,6 +206,7 @@ export class Duelo {
 
   // ---------- Utilidades ----------
   nombre(e) { return NOMBRES[e]; }
+  los(e) { return `Los ${NOMBRES[e]}`; }
   unoDe(l) { return l[Math.floor(this.ctx.azar() * l.length)]; }
   miembros(e) { return this.ctx.jugadores().filter((p) => p.equipo === e); }
   conectados(e) { return this.miembros(e).filter((p) => p.conectado); }
@@ -344,10 +345,10 @@ export class Duelo {
       S.remontada[e] = true; r.remontada = { equipo: e, comodin: this.regalarComodin(e) };
       this.ctx.efecto({ tipo: 'remontada', equipo: e });
     }
-    const quien = ganador && this.nombre(ganador);
-    r.frase = !ganador ? `Nadie se lleva ${c.lugar}. Todo queda como estaba.`
-      : modo === 'robo' ? `¡Robo! ${quien} se quedan ${c.lugar} y suman ${puntos} puntos.`
-        : `${quien} ${r.cambia ? 'encienden' : 'defienden'} ${c.lugar} y suman ${puntos} puntos.`;
+    const quien = ganador && this.los(ganador);
+    r.frase = !ganador ? `Nadie se lleva la casilla «${c.lugar}». Todo queda como estaba.`
+      : modo === 'robo' ? `¡Robo! ${quien} se quedan la casilla «${c.lugar}» y suman ${puntos} puntos.`
+        : `${quien} ${r.cambia ? 'encienden' : 'defienden'} la casilla «${c.lugar}» y suman ${puntos} puntos.`;
     S.resultado = r;
     this.ir('resultado');
   }

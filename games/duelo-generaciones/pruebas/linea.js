@@ -47,12 +47,12 @@ export default {
     linea: {
       participan, hecho, acciones,
       fin(j) { const r = resolver(j); j.finAtaque(r.ok, r.detalle); },
-      instruccion: (j, p) => (p?.equipo === j.S.linea.equipo ? 'Toca los hechos en orden, del más antiguo al más reciente.' : `${j.nombre(j.S.linea.equipo)} están ordenando la historia. Si fallan, os toca.`),
+      instruccion: (j, p) => (p?.equipo === j.S.linea.equipo ? 'Toca los hechos en orden, del más antiguo al más reciente.' : `${j.los(j.S.linea.equipo)} están ordenando la historia. Si fallan, os toca.`),
     },
     roboLinea: {
       participan, hecho, acciones,
       fin(j) { const r = resolver(j); j.revelar(ficha(j)); j.finRobo(r.ok, r.detalle); },
-      instruccion: (j, p) => (p?.equipo === j.S.linea.equipo ? '¡Podéis robar! Ordena los mismos hechos, del más antiguo al más reciente.' : `${j.nombre(j.S.linea.equipo)} intentan robar la casilla.`),
+      instruccion: (j, p) => (p?.equipo === j.S.linea.equipo ? '¡Podéis robar! Ordena los mismos hechos, del más antiguo al más reciente.' : `${j.los(j.S.linea.equipo)} intentan robar la casilla.`),
     },
   },
 };

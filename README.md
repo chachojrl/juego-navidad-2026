@@ -1,0 +1,134 @@
+# Nochebuena 2026: juegos en familia
+
+Una web de juegos para la noche del 24. **Un ordenador hace de servidor** y los demás entran con el navegador del móvil, sin instalar nada. La tele puede mostrar el tablero. Una vez instalado, no necesita internet, solo la wifi de casa.
+
+Primer juego: **Duelo de generaciones**, Jóvenes contra Mayores (de 2 a 30 personas, 35 a 45 minutos).
+
+## Instalar (hazlo hoy, con internet)
+
+### 1. Instala Node.js (versión 20 o posterior)
+
+- **Windows y macOS:** entra en <https://nodejs.org>, descarga la versión **LTS** y pulsa «Siguiente» hasta el final.
+- **Linux (Ubuntu, Debian):** `sudo apt install nodejs npm`. Si `node -v` muestra una versión menor que 20, usa el instalador de <https://nodejs.org>.
+
+### 2. Descarga esta carpeta
+
+En GitHub: botón verde **Code**, **Download ZIP**, y descomprímelo. En Windows usa «Extraer todo»; no lo abras dentro del ZIP.
+
+### 3. Abre una terminal en la carpeta
+
+- **Windows:** abre la carpeta en el Explorador, escribe `cmd` en la barra de direcciones y pulsa Intro.
+- **macOS:** abre Terminal, escribe `cd ` (con un espacio), arrastra la carpeta a la ventana y pulsa Intro.
+- **Linux:** clic derecho en la carpeta, «Abrir en una terminal».
+
+### 4. Instala las piezas (solo la primera vez)
+
+```bash
+npm install --omit=dev
+```
+
+## Jugar
+
+```bash
+npm start
+```
+
+Verás un QR y varias direcciones. **No cierres esa ventana** en toda la noche.
+
+1. En tu móvil u ordenador, abre la dirección «Para todos» y pulsa **Crear sala**. Quien la crea es el anfitrión.
+2. Los demás escanean el QR de la sala o escriben la dirección y el código de 5 letras.
+3. En la tele, abre `/pantalla/CODIGO` (hay un enlace en la sala). Vale un portátil por HDMI o el navegador de la tele.
+4. Cada uno elige equipo y el anfitrión pulsa **Empezar la partida**.
+
+El botón de la corona abre los controles del anfitrión: pausar, saltar fase, mover o expulsar jugadores y cerrar la sala. El sonido empieza apagado; se activa con el altavoz.
+
+Para apagar: `Ctrl + C` en la terminal. Las salas se guardan en `data/`. Si el servidor se reinicia, la partida vuelve **en pausa** y el anfitrión pulsa **Reanudar**.
+
+### Ensayo de cinco minutos (muy recomendable)
+
+Haz esto **antes** de que llegue la familia: arranca, entra con dos móviles por la wifi, crea una sala y juega un turno. Así descubres hoy los problemas de cortafuegos.
+
+## Si algo no va
+
+### Los móviles no cargan la página
+
+Comprueba en este orden:
+
+1. **Misma wifi.** El ordenador y los móviles en la misma red. Quita los datos móviles si el teléfono avisa de que «esta wifi no tiene internet».
+2. **Dirección completa**, con `http://` y el número final: `http://192.168.1.37:3000`. No sirve `https://` ni `localhost` (eso solo funciona en el propio ordenador).
+3. **Cortafuegos:**
+   - **Windows:** la primera vez pregunta si permites Node.js. Marca **Redes privadas** y acepta. Si dijiste que no: Inicio, «Permitir una aplicación a través de Firewall de Windows», «Cambiar la configuración», busca *Node.js JavaScript Runtime* y marca «Privada». Comprueba también que tu wifi está como red **Privada** (Configuración, Red e Internet, Propiedades de la wifi).
+   - **macOS:** Ajustes del Sistema, Red, Firewall. Si está activo, en Opciones permite las conexiones entrantes de `node`.
+   - **Linux con ufw:** `sudo ufw allow 3000/tcp`
+   - Los antivirus con cortafuegos propio (Norton, McAfee, Avast...) también pueden bloquear.
+4. **Wifi de invitados.** Suele impedir que los dispositivos se vean entre sí («aislamiento de clientes» o «AP isolation»). Usad todos la wifi principal. Si no hay manera, crea un punto de acceso con un móvil y conecta a él el ordenador y los demás.
+
+### El QR lleva a una dirección que no funciona (IP incorrecta)
+
+Pasa con VPN, máquinas virtuales o si hay cable y wifi a la vez. Prueba las otras direcciones que muestra la terminal, y apaga la VPN. Para buscar la IP a mano: `ipconfig` en Windows, `ipconfig getifaddr en0` en macOS o `hostname -I` en Linux; suele empezar por `192.168.`. Luego copia `.env.example` como `.env` y escribe:
+
+```
+PUBLIC_URL=http://192.168.1.37:3000
+```
+
+Reinicia el servidor. Si el router cambia la IP a mitad de la noche, reinicia y volved a escanear: la sala sigue ahí, pero cada persona tendrá que entrar de nuevo con otro nombre, porque el navegador guarda la sesión por dirección.
+
+### El ordenador se duerme y se corta todo
+
+Enchúfalo y desactiva la suspensión esta noche:
+
+- **Windows:** Configuración, Sistema, Energía, «Suspender»: Nunca. No bajes la tapa.
+- **macOS:** en otra terminal, `caffeinate -d` mientras jugáis. No bajes la tapa.
+- **Linux:** Configuración, Energía, «Suspensión automática»: No.
+
+### Otros
+
+| Qué pasa | Qué hacer |
+|---|---|
+| «El puerto 3000 ya está ocupado» | El servidor ya está abierto en otra ventana. Si no, pon `PORT=3001` en `.env` |
+| «npm no se reconoce» | Node.js no está instalado o la terminal se abrió antes. Ciérrala y ábrela otra vez |
+| En Windows, «la ejecución de scripts está deshabilitada» | Usa `cmd` en vez de PowerShell |
+| A alguien se le apaga la pantalla | Al desbloquear vuelve solo a su sitio. Puede alargar el bloqueo automático en los ajustes del móvil |
+| Alguien ha perdido su sesión y su nombre está ocupado | El anfitrión expulsa al «sin conexión» y esa persona vuelve a entrar |
+| El anfitrión se ha ido | A los 60 segundos el control pasa a otra persona. Lo recupera al volver |
+| Una fase se eterniza | Controles del anfitrión, «Saltar fase» |
+| Un juego no aparece | Lee la terminal: dice qué archivo está mal |
+
+## Cómo se juega a Duelo de generaciones
+
+- Por turnos, un equipo vota una casilla pegada a su territorio y supera una prueba. Si falla en las tres primeras pruebas, el rival puede **robar** por la mitad de puntos.
+- **Pruebas:** Pregunta cruzada, Diccionario trampa, Línea temporal, Duelo 1 contra 1 y Pista a pista.
+- **Comodines** (se activan si los vota más de la mitad del equipo): 50/50, Tiempo extra y Escudo.
+- Tres casillas esconden una sorpresa. Quien pierde por más de 500 puntos recibe un comodín extra, una vez.
+- Al final: cinco preguntas de la **Última campanada** y recuento del pueblo (150 por fila o columna completa, 50 por casilla de la mayor zona unida).
+
+Detalles que decidimos por sencillez:
+
+- La casilla inicial de cada equipo no se puede atacar.
+- En el robo del Diccionario trampa se usa **otra palabra**, porque los rivales ya conocían la primera.
+- En Pista a pista gana el equipo con mayor porcentaje de aciertos en la pista; si empatan, el más rápido.
+- **Línea temporal:** con cinco hechos es imposible acertar exactamente cuatro posiciones (si cuatro están bien, la quinta también). «4 de 5» equivale, por tanto, a acertarlo todo. Si os parece duro, elige «Amable, 3 de 5» en los ajustes de la partida.
+
+### Cambiar preguntas y tiempos
+
+Todo está en `games/duelo-generaciones/contenido/`, en JSON que se edita con el Bloc de notas (guarda en UTF-8). `ajustes.json` tiene los segundos de cada fase. Reinicia al terminar. Si falta una coma, el juego se desactiva y la terminal dice en qué archivo.
+
+## Configuración (.env)
+
+Es opcional; copia `.env.example` como `.env`. No hay contraseñas ni claves.
+
+`FORCE_HTTPS=false` es lo correcto en casa. Si lo pones en `true` **necesitas un certificado** (`TLS_CERT_FILE` y `TLS_KEY_FILE`): el servidor hablará solo HTTPS y no arrancará sin ellos. Con un certificado casero, cada móvil mostraría un aviso de seguridad.
+
+Esto está pensado para la wifi de casa: no lo publiques en internet.
+
+## Para desarrollar
+
+```bash
+npm install
+```
+
+```bash
+npm test
+```
+
+`npm test` incluye partidas completas jugadas por bots con 2, 10 y 30 jugadores. Tarda menos de un minuto. Para añadir juegos, lee [CREAR_JUEGO.md](CREAR_JUEGO.md).

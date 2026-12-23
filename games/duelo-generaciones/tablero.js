@@ -14,7 +14,7 @@ export function barajar(lista, azar) {
 
 export function crearTablero(ajustes, azar) {
   const libres = [...Array(LADO * LADO).keys()].filter((i) => !Object.values(BASES).includes(i));
-  const lugares = barajar(ajustes.lugares.map((n, k) => [n, k]), azar);
+  const lugares = barajar(ajustes.lugares, azar);
   const niveles = barajar([...Array(9).fill(1), ...Array(8).fill(2), ...Array(6).fill(3)], azar);
   const cats = barajar(libres.map((_, i) => CATEGORIAS[i % 5]), azar);
   const sorpresas = barajar(libres, azar).slice(0, 3);
@@ -22,8 +22,8 @@ export function crearTablero(ajustes, azar) {
   return [...Array(LADO * LADO).keys()].map((i) => {
     const equipoBase = EQUIPOS.find((e) => BASES[e] === i);
     if (equipoBase) return { i, base: true, lugar: ajustes.bases[equipoBase], dibujo: equipoBase, categoria: null, nivel: 0, dueno: equipoBase, sorpresa: null, vista: false, escudo: 0 };
-    const k = libres.indexOf(i); const [lugar, dibujo] = lugares[k % lugares.length];
-    return { i, base: false, lugar, dibujo, categoria: cats[k], nivel: niveles[k], dueno: null,
+    const k = libres.indexOf(i); const lugar = lugares[k % lugares.length];
+    return { i, base: false, lugar, dibujo: lugar, categoria: cats[k], nivel: niveles[k], dueno: null,
       sorpresa: tipos[sorpresas.indexOf(i)] ?? null, vista: false, escudo: 0 };
   });
 }

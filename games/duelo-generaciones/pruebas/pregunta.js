@@ -24,7 +24,7 @@ export default {
     roboPregunta: {
       participan: (j) => j.conectados(j.S.q.equipo), acciones: ['responder', 'comodin'],
       fin(j) { const r = j.recuento(j.S.q.equipo); j.puntuarPregunta(); j.finRobo(supera(r.ok, r.total), r); },
-      instruccion: (j, p) => (p?.equipo === j.S.q.equipo ? '¡Podéis robar! Responde a la misma pregunta.' : `${j.nombre(j.S.q.equipo)} intentan robar la casilla. Silencio…`),
+      instruccion: (j, p) => (p?.equipo === j.S.q.equipo ? '¡Podéis robar! Responde a la misma pregunta.' : `${j.los(j.S.q.equipo)} intentan robar la casilla. Silencio…`),
     },
   },
 };

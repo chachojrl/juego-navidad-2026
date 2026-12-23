@@ -1,0 +1,7 @@
+[
+  { "id": "1", "texto": "¿Turrón duro o blando?", "opciones": ["Duro", "Blando"] },
+  { "id": "2", "texto": "¿Roscón con nata o sin nata?", "opciones": ["Con nata", "Sin nata"] },
+  { "id": "3", "texto": "¿Papá Noel o Reyes Magos?", "opciones": ["Papá Noel", "Reyes Magos"] },
+  { "id": "4", "texto": "¿Árbol o belén?", "opciones": ["Árbol", "Belén"] },
+  { "id": "5", "texto": "¿Villancicos o silencio?", "opciones": ["Villancicos", "Silencio"] }
+]
