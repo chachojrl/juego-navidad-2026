@@ -63,6 +63,10 @@ Comprueba en este orden:
    - Los antivirus con cortafuegos propio (Norton, McAfee, Avast...) también pueden bloquear.
 4. **Wifi de invitados.** Suele impedir que los dispositivos se vean entre sí («aislamiento de clientes» o «AP isolation»). Usad todos la wifi principal. Si no hay manera, crea un punto de acceso con un móvil y conecta a él el ordenador y los demás.
 
+### El móvil no lee el QR de la terminal
+
+Escribe a mano la dirección «Para todos», o abre `http://localhost:3000` en el ordenador y crea la sala: ahí sale un QR grande y nítido.
+
 ### El QR lleva a una dirección que no funciona (IP incorrecta)
 
 Pasa con VPN, máquinas virtuales o si hay cable y wifi a la vez. Prueba las otras direcciones que muestra la terminal, y apaga la VPN. Para buscar la IP a mano: `ipconfig` en Windows, `ipconfig getifaddr en0` en macOS o `hostname -I` en Linux; suele empezar por `192.168.`. Luego copia `.env.example` como `.env` y escribe:

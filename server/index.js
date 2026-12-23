@@ -2,6 +2,16 @@ import QRCode from 'qrcode';
 import { crearApp } from './app.js';
 import { direcciones, urlBase } from './red.js';
 
+/** QR con colores de fondo: los bloques de texto dejan huecos entre líneas en la Terminal de macOS y no se leen. */
+function qrTerminal(texto) {
+  const { size, data } = QRCode.create(texto, { errorCorrectionLevel: 'L' }).modules; const M = 3; let r = '';
+  for (let y = -M; y < size + M; y++) {
+    for (let x = -M; x < size + M; x++) r += (x >= 0 && y >= 0 && x < size && y < size && data[y * size + x]) ? '\x1b[48;5;16m  ' : '\x1b[48;5;231m  ';
+    r += '\x1b[0m\n';
+  }
+  return r;
+}
+
 async function arrancar() {
   const a = await crearApp();
   const puerto = await a.escuchar();
@@ -10,7 +20,7 @@ async function arrancar() {
   const otras = direcciones().map((d) => ({ ...d, url: `${esquema}://${d.ip}:${puerto}` })).filter((d) => d.url !== principal);
 
   console.log('\n🎄  NOCHEBUENA 2026 — el servidor está en marcha\n');
-  console.log(await QRCode.toString(principal, { type: 'terminal', small: true, errorCorrectionLevel: 'L' }));
+  console.log(qrTerminal(principal));
   console.log(`   Para todos (misma wifi):   ${principal}`);
   console.log(`   En este ordenador:         ${esquema}://localhost:${puerto}`);
   for (const o of otras) console.log(`   Si la primera no va:       ${o.url}   (${o.nombre})`);
