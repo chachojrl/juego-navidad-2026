@@ -53,7 +53,13 @@ export function automatizar(c, { retraso = 25 } = {}) {
   const actuar = async (e) => {
     const p = e.juego, y = e.yo?.juego;
     if (!p || !y?.puede || y.hecho || e.sala.pausa) return;
-    const clave = `${p.fase}:${p.nFase}`; if (ultima === clave) return;
+    const clave = p.casillas ? `${p.nFase}:${p.n}` : `${p.fase}:${p.nFase}`; if (ultima === clave) return;
+    if (p.casillas) { // «Código Nochebuena»: cada paso tiene su número y todo el equipo vota lo mismo
+      ultima = `${p.nFase}:${p.n}`; const libres = p.casillas.map((_, i) => i).filter((i) => !p.casillas[i].vista);
+      const [t, d] = p.fase === 'capitanes' ? ['capitan', {}] : p.fase === 'pista' ? ['pista', { texto: `Zeta${p.n}`, numero: 1 + (p.n % 3) }] : ['votar', { n: p.n, valor: libres[(p.n * 7) % libres.length] }];
+      const r = await c.jugar(t, d); if (!r.ok && !/fase ha cambiado|adelantado|otro equipo|otra persona|ya no se puede|pausa|visto la clave/.test(r.error)) c.errores.push(`${p.fase}: ${r.error}`);
+      return;
+    }
     if (p.fase === 'secretos') { ultima = clave; for (let q; (q = c.estado.juego.fase === 'secretos' && c.estado.yo.juego.hoja?.pregunta) && !c.quieto;) { const r = await c.jugar(Math.random() < 0.15 ? 'cambiar' : 'escribir', { pregunta: q.id, texto: `Secreto ${Math.floor(Math.random() * 1e9)}` }); if (!r.ok && !/ya ha pasado|Ya has contestado|fase ha cambiado|pausa/.test(r.error)) { c.errores.push(`secretos: ${r.error}`); return; } await espera(retraso / 2); } return; }
     if (p.fase === 'turno') { ultima = clave; await explicar(clave); return; } ultima = clave;
     await espera(Math.random() * retraso); if (c.quieto) return;

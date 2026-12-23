@@ -7,6 +7,7 @@ Quien crea la sala elige a qué se juega, y puede cambiar entre partidas sin per
 - **Duelo de generaciones**: concurso de Jóvenes contra Mayores (de 2 a 30 personas, 35 a 45 minutos).
 - **El saco de palabras**: uno explica y su equipo adivina en voz alta, con frases, con una palabra y con mímica (de 4 a 30 personas, unos 25 minutos).
 - **¿Quién lo dijo?**: cada uno responde en secreto a preguntas sobre su vida y los equipos adivinan de quién es cada respuesta (de 4 a 30 personas, 15 a 25 minutos).
+- **Código Nochebuena**: el capitán da una pista de una palabra y su equipo busca las suyas en un tablero de 25, sin tocar el carbón (de 4 a 30 personas, 15 a 20 minutos por tablero).
 
 ## Instalar (hazlo hoy, con internet)
 
@@ -42,7 +43,7 @@ Verás un QR y varias direcciones. **No cierres esa ventana** en toda la noche.
 1. En tu móvil u ordenador, abre la dirección «Para todos» y pulsa **Crear sala**. Quien la crea es el anfitrión y elige el juego.
 2. Los demás escanean el QR de la sala o escriben la dirección y el código de 5 letras.
 3. En el ordenador o la tele, abre la misma dirección, pulsa **Solo mostrar el tablero** y escribe el código. Enseña el tablero y los resultados, pero no juega ni cuenta como jugador. Puede ser el mismo ordenador que hace de servidor (`http://localhost:3000`).
-4. Cada uno elige equipo (en El saco de palabras y ¿Quién lo dijo?, el anfitrión también puede repartirlos al azar) y el anfitrión pulsa **Empezar la partida**.
+4. Cada uno elige equipo (menos en Duelo de generaciones, el anfitrión también puede repartirlos al azar) y el anfitrión pulsa **Empezar la partida**.
 
 El botón **?** explica el objetivo y las reglas en cualquier momento.
 
@@ -154,6 +155,18 @@ Las palabras están en `games/saco-de-palabras/contenido/palabras.json`. Tampoco
 
 Con más de 12 personas, elige 20 o 30 respuestas para que salga más gente. Las 100 preguntas están en `games/quien-lo-dijo/contenido/preguntas.json`. Las respuestas solo se guardan en la copia de la sala, en vuestro ordenador, y se borran con ella.
 
+## Cómo se juega a Código Nochebuena
+
+- Hay 25 palabras a la vista: 9 del equipo que empieza, 8 del otro, 7 de nadie y una de **carbón**. Solo los capitanes ven en su móvil de quién es cada una.
+- El capitán escribe una pista: **una sola palabra y un número** («mar, 3»). No vale una palabra del tablero ni una muy parecida.
+- Su equipo toca una palabra y pulsa **Votar**. Se destapa cuando la vota más de la mitad. Pueden destapar una más que el número, o **Plantarse**.
+- Si la palabra es suya, siguen. Si es de nadie o del rival, se acaba el turno. Si es el carbón, pierden el tablero.
+- Gana quien destapa antes todas las suyas. Se puede jugar un tablero o al mejor de tres, con capitanes distintos.
+- El anfitrión puede anular una pista que no valga, cambiar de capitán y dar más o menos tiempo.
+- En el ranking de la noche, cada persona suma 25 puntos por palabra destapada de su equipo y 250 si gana.
+
+Las 581 palabras están en `games/codigo-nochebuena/contenido/palabras.json`: dan para 23 tableros sin repetir. Es mejor con la tele encendida, para que todos miren el mismo tablero.
+
 ## Configuración (.env)
 
 Es opcional; copia `.env.example` como `.env`. No hay contraseñas ni claves.
@@ -172,4 +185,4 @@ npm install
 npm test
 ```
 
-`npm test` incluye partidas completas jugadas por bots con 2, 10 y 30 jugadores (4, 10 y 30 en los otros dos juegos). Tarda menos de un minuto. Para añadir juegos, lee [CREAR_JUEGO.md](CREAR_JUEGO.md).
+`npm test` incluye partidas completas jugadas por bots con 2, 10 y 30 jugadores (4, 10 y 30 en los otros tres juegos). Tarda menos de un minuto. Para añadir juegos, lee [CREAR_JUEGO.md](CREAR_JUEGO.md).
