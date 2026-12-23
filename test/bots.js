@@ -54,6 +54,7 @@ export function automatizar(c, { retraso = 25 } = {}) {
     const p = e.juego, y = e.yo?.juego;
     if (!p || !y?.puede || y.hecho || e.sala.pausa) return;
     const clave = `${p.fase}:${p.nFase}`; if (ultima === clave) return;
+    if (p.fase === 'secretos') { ultima = clave; for (let q; (q = c.estado.juego.fase === 'secretos' && c.estado.yo.juego.hoja?.pregunta) && !c.quieto;) { const r = await c.jugar(Math.random() < 0.15 ? 'cambiar' : 'escribir', { pregunta: q.id, texto: `Secreto ${Math.floor(Math.random() * 1e9)}` }); if (!r.ok && !/ya ha pasado|Ya has contestado|fase ha cambiado|pausa/.test(r.error)) { c.errores.push(`secretos: ${r.error}`); return; } await espera(retraso / 2); } return; }
     if (p.fase === 'turno') { ultima = clave; await explicar(clave); return; } ultima = clave;
     await espera(Math.random() * retraso); if (c.quieto) return;
     const libre = () => uno(p.q.opciones.map((_, i) => i).filter((i) => !c.estado.juego.q?.ocultas?.includes(i)));
@@ -61,13 +62,14 @@ export function automatizar(c, { retraso = 25 } = {}) {
     if (com && Math.random() < 0.3) await c.jugar('comodin', { tipo: com.tipo });
     const d = { tutorial: () => ['listo'], elegir: () => ['votar', { valor: uno(p.atacables) }], apuesta: () => ['votar', { valor: 0 }], dueloPrediccion: () => ['votar', { valor: uno(['jovenes', 'mayores']) }],
       escribir: () => ['escribir', { palabras: Array.from({ length: y.escribe.cuantas }, () => `Cosa ${Math.floor(Math.random() * 1e6)}`) }], preparar: () => ['listo'],
+      votar: () => ['votar', { n: p.nFase, valor: uno(p.carta.opciones.filter((o) => o.id !== c.id)).id }],
       diccEscribir: () => ['escribir', { texto: `Cosa inventada número ${Math.random()}` }], linea: () => ['ordenar', { orden: [0, 1, 2, 3, 4].sort(() => Math.random() - 0.5) }], pista: () => ['intentar', Math.random() < 0.5 ? { paso: true } : { texto: 'Turrón' }] };
     d.roboLinea = d.linea;
     const [t, x] = d[p.fase]?.() || ['responder', { opcion: libre() }];
     let r = await c.jugar(t, x);
     // Un compañero acaba de usar el 50/50: espera al estado nuevo, como haría una persona, y elige otra.
     if (!r.ok && t === 'responder' && /opción/.test(r.error)) { await espera(80); r = await c.jugar(t, { opcion: libre() }); }
-    if (!r.ok && !/fase ha cambiado|no es para ti|pausa|Ninguna|ninguna|otro equipo|Ya has/.test(r.error)) c.errores.push(`${p.fase}: ${r.error}`);
+    if (!r.ok && !/fase ha cambiado|ya ha pasado|no es para ti|pausa|Ninguna|ninguna|otro equipo|Ya has/.test(r.error)) c.errores.push(`${p.fase}: ${r.error}`);
   };
   c.alEstado = (e) => { c.vistos.push(e.juego?.fase); const n = c.cortes; actuar(e).catch((x) => { if (n === c.cortes) c.errores.push(x.message); }); }; // un corte a propósito deja acciones sin respuesta
 }

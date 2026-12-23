@@ -1,0 +1,34 @@
+{
+  "id": "quien-lo-dijo",
+  "nombre": "¿Quién lo dijo?",
+  "descripcion": "Cada uno responde en secreto a preguntas sobre su vida. Después, los equipos intentan adivinar de quién es cada respuesta.",
+  "minJugadores": 4,
+  "minPorEquipo": 2,
+  "equiposAlAzar": true,
+  "duracion": "15 a 25 minutos",
+  "equipos": [
+    { "id": "estrellas", "nombre": "Estrellas", "icono": "estrella", "color": "#ffc247" },
+    { "id": "abetos", "nombre": "Abetos", "icono": "abeto", "color": "#8fe3b0" }
+  ],
+  "ayuda": {
+    "objetivo": "Descubrir quién ha escrito cada respuesta. Gana el equipo que mejor conozca a la familia.",
+    "resumen": ["Contesta en secreto a unas preguntas sobre ti. Di la verdad, pero sin que se note que eres tú.", "Sale una respuesta sin nombre y cada uno vota en su móvil de quién es.", "Se descubre al autor, que cuenta la historia.", "Gana el equipo con más puntos."],
+    "secciones": [
+      { "titulo": "Al escribir", "puntos": ["No pongas tu nombre.", "Si una pregunta no te gusta, pulsa «Cambiar pregunta».", "Las respuestas se leen delante de todos: no escribas nada que no quieras contar."] },
+      { "titulo": "Al votar", "puntos": ["Podéis hablarlo con vuestro equipo, pero cada uno vota lo suyo.", "Puedes cambiar el voto hasta que hayan votado todos o se acabe el tiempo.", "Si la respuesta es tuya, disimula: tú no votas."] },
+      { "titulo": "Puntos", "puntos": ["Cada equipo gana hasta 100 puntos por respuesta, según qué parte del equipo acierte. Así da igual ser más o menos.", "Si nadie del equipo rival descubre al autor, su equipo suma 50 más.", "Si empatáis, ganáis los dos equipos."] }
+    ]
+  },
+  "controles": [
+    { "id": "quitar", "etiqueta": "Quitar esta respuesta", "ayuda": "Se pasa a otra sin puntuar ni decir de quién es" },
+    { "id": "acortar", "etiqueta": "Que sea la última", "ayuda": "La partida acaba tras esta respuesta" }
+  ],
+  "opciones": [
+    { "id": "rondas", "etiqueta": "Cuántas respuestas salen", "defecto": 12, "valores": [
+      { "valor": 8, "etiqueta": "8, partida corta" }, { "valor": 12, "etiqueta": "12" }, { "valor": 20, "etiqueta": "20" }, { "valor": 30, "etiqueta": "30, para grupos grandes" } ] },
+    { "id": "historia", "etiqueta": "Tiempo para contar la historia", "defecto": 0, "valores": [
+      { "valor": 0, "etiqueta": "Cuando diga el anfitrión" }, { "valor": 20, "etiqueta": "20 segundos" }, { "valor": 40, "etiqueta": "40 segundos" } ] },
+    { "id": "temas", "etiqueta": "Temas de las preguntas", "tipo": "varias", "minimo": 1, "defecto": ["infancia", "gustos", "anecdotas", "navidad", "imagina"], "valores": [
+      { "valor": "infancia", "etiqueta": "De pequeños" }, { "valor": "gustos", "etiqueta": "Gustos y manías" }, { "valor": "anecdotas", "etiqueta": "Anécdotas" }, { "valor": "navidad", "etiqueta": "Navidad" }, { "valor": "imagina", "etiqueta": "Imagina que…" } ] }
+  ]
+}

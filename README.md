@@ -6,6 +6,7 @@ Quien crea la sala elige a qué se juega, y puede cambiar entre partidas sin per
 
 - **Duelo de generaciones**: concurso de Jóvenes contra Mayores (de 2 a 30 personas, 35 a 45 minutos).
 - **El saco de palabras**: uno explica y su equipo adivina en voz alta, con frases, con una palabra y con mímica (de 4 a 30 personas, unos 25 minutos).
+- **¿Quién lo dijo?**: cada uno responde en secreto a preguntas sobre su vida y los equipos adivinan de quién es cada respuesta (de 4 a 30 personas, 15 a 25 minutos).
 
 ## Instalar (hazlo hoy, con internet)
 
@@ -41,7 +42,7 @@ Verás un QR y varias direcciones. **No cierres esa ventana** en toda la noche.
 1. En tu móvil u ordenador, abre la dirección «Para todos» y pulsa **Crear sala**. Quien la crea es el anfitrión y elige el juego.
 2. Los demás escanean el QR de la sala o escriben la dirección y el código de 5 letras.
 3. En el ordenador o la tele, abre la misma dirección, pulsa **Solo mostrar el tablero** y escribe el código. Enseña el tablero y los resultados, pero no juega ni cuenta como jugador. Puede ser el mismo ordenador que hace de servidor (`http://localhost:3000`).
-4. Cada uno elige equipo (en El saco de palabras, el anfitrión también puede repartirlos al azar) y el anfitrión pulsa **Empezar la partida**.
+4. Cada uno elige equipo (en El saco de palabras y ¿Quién lo dijo?, el anfitrión también puede repartirlos al azar) y el anfitrión pulsa **Empezar la partida**.
 
 El botón **?** explica el objetivo y las reglas en cualquier momento.
 
@@ -141,6 +142,17 @@ Todo está en `games/duelo-generaciones/contenido/`, en JSON que se edita con el
 
 Las palabras están en `games/saco-de-palabras/contenido/palabras.json`. Tampoco se repiten hasta agotarse: hay para siete partidas de 30.
 
+## Cómo se juega a ¿Quién lo dijo?
+
+- Cada persona contesta en secreto entre una y cinco preguntas. Si una no le gusta, pulsa **Cambiar pregunta**.
+- Sale una respuesta sin nombre y cada uno vota de quién es, entre seis personas como mucho. Se puede hablar con el equipo. El autor no vota y disimula.
+- Al descubrirse, el autor cuenta la historia y el anfitrión pulsa **Continuar**. En los ajustes se puede poner un reloj de 20 o 40 segundos.
+- Cada equipo gana hasta 100 puntos según qué parte acierte. Si nadie del equipo rival descubre al autor, su equipo suma 50.
+- En el ranking de la noche, cada persona suma 50 puntos por acierto y 150 si gana su equipo.
+- El anfitrión puede quitar una respuesta que no venga a cuento: no se dice de quién era.
+
+Con más de 12 personas, elige 20 o 30 respuestas para que salga más gente. Las 100 preguntas están en `games/quien-lo-dijo/contenido/preguntas.json`. Las respuestas solo se guardan en la copia de la sala, en vuestro ordenador, y se borran con ella.
+
 ## Configuración (.env)
 
 Es opcional; copia `.env.example` como `.env`. No hay contraseñas ni claves.
@@ -159,4 +171,4 @@ npm install
 npm test
 ```
 
-`npm test` incluye partidas completas jugadas por bots con 2, 10 y 30 jugadores (4, 10 y 30 en El saco de palabras). Tarda menos de un minuto. Para añadir juegos, lee [CREAR_JUEGO.md](CREAR_JUEGO.md).
+`npm test` incluye partidas completas jugadas por bots con 2, 10 y 30 jugadores (4, 10 y 30 en los otros dos juegos). Tarda menos de un minuto. Para añadir juegos, lee [CREAR_JUEGO.md](CREAR_JUEGO.md).

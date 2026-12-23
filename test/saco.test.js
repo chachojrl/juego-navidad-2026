@@ -16,7 +16,7 @@ for (const n of [4, 10, 30]) test(`partida completa con ${n} jugadores`, con({ a
 }));
 test('quien crea la sala elige juego y puede cambiar entre partidas sin perder el ranking', con({ aceleracion: 60 }, async (a, cs) => {
   const h = new Cliente(a.url); cs.push(h); const r = await h.crear('Ana', null); await hasta(() => h.estado); assert.equal(h.estado.sala.juegoId, null); assert.equal(h.estado.sala.impedimento, 'Elige un juego.'); assert.equal((await h.mandar('empezar')).ok, false);
-  assert.deepEqual(r.catalogo.map((j) => j.id).sort(), ['duelo-generaciones', 'saco-de-palabras']); assert.equal((await h.mandar('juego', { id: '../x' })).ok, false);
+  assert.deepEqual(r.catalogo.map((j) => j.id).sort(), ['duelo-generaciones', 'quien-lo-dijo', 'saco-de-palabras']); assert.equal((await h.mandar('juego', { id: '../x' })).ok, false);
   for (const n of ['Leo', 'Eva', 'Teo']) { const c = new Cliente(a.url); cs.push(c); await c.unirse(r.codigo, n); } assert.equal((await cs[1].mandar('juego', { id: 'saco-de-palabras' })).ok, false); assert.equal((await cs[1].mandar('repartir')).ok, false);
   await h.mandar('juego', { id: 'saco-de-palabras' }); await h.mandar('opcion', { id: 'cartas', valor: 18 }); assert.equal((await h.equipo('jovenes')).ok, false); assert.ok((await h.mandar('repartir')).ok); await hasta(() => h.estado.sala.jugadores.every((j) => j.equipo));
   assert.equal(h.estado.sala.jugadores.filter((j) => j.equipo === 'abetos').length, 2); cs.forEach((c) => automatizar(c)); assert.ok((await h.mandar('empezar')).ok); assert.equal((await h.mandar('juego', { id: 'duelo-generaciones' })).ok, false); assert.equal((await h.mandar('repartir')).ok, false); await fin(cs);
