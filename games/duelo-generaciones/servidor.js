@@ -126,7 +126,7 @@ const FASES = {
   },
   campanadaFin: {
     fin: (j) => (j.S.final.ronda < RONDAS_FINAL ? j.campanada() : j.recuentoFinal()),
-    instruccion: (j) => `Reparto: Jóvenes ${j.S.final.reparto.jovenes}, Mayores ${j.S.final.reparto.mayores}.`,
+    instruccion: (j) => { const { jovenes: a, mayores: b } = j.S.final.reparto; return a + b ? `Reparto: Jóvenes ${a}, Mayores ${b}.` : 'Nadie ha acertado: esta vez no se reparten puntos.'; },
   },
   recuento: {
     fin(j) { if (j.S.puntos.jovenes === j.S.puntos.mayores) j.subita(); else j.acabar(); },
@@ -435,7 +435,7 @@ export class Duelo {
 
   // ---------- Final ----------
   campanada() {
-    const S = this.S; S.ataque = null; S.resultado = null; S.revelaciones = [];
+    const S = this.S; Object.assign(S, { ataque: null, resultado: null, duelo: null, revelaciones: [] });
     S.final ??= { ronda: 0, orden: barajar([...EQUIPOS, ...EQUIPOS, this.unoDe(EQUIPOS)], this.ctx.azar) };
     const nivel = [1, 1, 2, 2, 3][S.final.ronda];
     S.q = this.nuevaPregunta(this.mazo.pregunta(S.final.orden[S.final.ronda], { nivel }), {});
@@ -487,7 +487,7 @@ export class Duelo {
       } : null,
       dicc: f === 'diccEscribir' ? { palabra: S.dicc.palabra.palabra, escritores: S.dicc.escritores } : null,
       linea: ['linea', 'roboLinea'].includes(f) ? { titulo: S.linea.titulo, hechos: S.linea.hechos, equipo: S.linea.equipo } : null,
-      duelo: S.duelo && { reps: S.duelo.reps, nombres: this.nombresDuelo(), ronda: S.duelo.ronda, aciertos: S.duelo.aciertos },
+      duelo: S.duelo && !FASES_FINALES.includes(f) && { reps: S.duelo.reps, nombres: this.nombresDuelo(), ronda: S.duelo.ronda, aciertos: S.duelo.aciertos },
       pista: f === 'pista' ? { n: S.pista.n, tipo: S.pista.x.tipo, pistas: S.pista.x.pistas.slice(0, S.pista.n) } : null,
       relampago: f === 'relampagoFin' ? S.relampago : null,
       resultado: f === 'resultado' ? { ...S.resultado, revelaciones: S.revelaciones } : null,

@@ -188,3 +188,9 @@ test('cambiar de equipo a mitad de fase anula su voto', () => {
   const m = montar({ jovenes: 2, mayores: 2 }).empezar(); const S = m.j.S; const p = m.de(S.atacante)[0]; m.hacer(p.id, 'votar', { valor: m.j.getPublicState().atacables[0] });
   p.equipo = rival(p.equipo); m.j.onTeamChange(p.id); assert.ok(!(p.id in S.votos)); assert.equal(m.j.getPlayerState(p.id).puede, false);
 });
+
+test('tras un duelo en el último turno, la ronda final no arrastra su marcador', () => {
+  const m = montar({ jovenes: 2, mayores: 2, opciones: { turnos: 6 } }).empezar(); const S = m.j.S; S.turno = S.totalTurnos; m.atacar('duelo');
+  let vista = false; for (let i = 0; i < 200 && S.fase !== 'podio'; i++) { m.j.onTimeout(); const p = m.j.getPublicState(); if (S.fase === 'dueloPregunta') vista = !!p.duelo; if (S.final) assert.ok(!p.duelo, S.fase); if (S.fase === 'campanadaFin') assert.match(p.instruccion, /Nadie ha acertado/); }
+  assert.ok(vista); assert.equal(S.fase, 'podio');
+});
