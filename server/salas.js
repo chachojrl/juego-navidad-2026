@@ -1,6 +1,7 @@
 import { randomInt, randomBytes, createHash, timingSafeEqual } from 'node:crypto';
 import { limpiarTexto, clave } from './texto.js';
 import { Partida } from './partida.js';
+import { AVATARES, avatarLibre } from './avatares.js';
 import { sumarMeritos, montarGala, seguirGala, verGala, galaValida } from './gala.js';
 
 export const ALFABETO = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'; // sin 0/O ni 1/I/L
@@ -39,7 +40,7 @@ export class Sala {
       'Ya hay alguien con ese nombre en la sala. Prueba con otro o añade un apodo.');
     const token = randomBytes(24).toString('hex');
     const j = {
-      id: randomBytes(5).toString('hex'), nombre, tokenHash: resumen(token), equipo: null, puntos: 0, victorias: 0,
+      id: randomBytes(5).toString('hex'), nombre, tokenHash: resumen(token), equipo: null, avatar: avatarLibre([...this.jugadores.values()]), puntos: 0, victorias: 0,
       conectado: true, presente: true, entro: Date.now(), gracia: null,
     };
     this.jugadores.set(j.id, j);
@@ -111,6 +112,10 @@ export class Sala {
     if (!this.jugadores.size) { this.gestor.cerrar(this, 'vacia'); return; }
     this.#pausarSiVacia();
     this.cambio();
+  }
+  elegirAvatar(id, avatar) {
+    const j = this.jugadores.get(id); exigir(j && AVATARES.includes(avatar), 'Ese dibujo no existe.');
+    if (j.avatar !== avatar) { j.avatar = avatar; this.cambio(); }
   }
   elegirEquipo(id, equipo, { porAnfitrion = false } = {}) {
     const j = this.jugadores.get(id);
@@ -263,7 +268,7 @@ export class Sala {
     return {
       gala, codigo: this.codigo, estado: this.estado, anfitrionId: this.anfitrionId, juegoId: this.juegoId, opciones: this.opciones,
       impedimento: p ? null : this.impedimento(), jugadas: this.jugadas,
-      jugadores: [...this.jugadores.values()].map(({ id, nombre, equipo, puntos, victorias, conectado }) => ({ id, nombre, equipo, puntos: callar ? null : puntos, victorias: callar ? null : victorias, conectado })),
+      jugadores: [...this.jugadores.values()].map(({ id, nombre, equipo, avatar, puntos, victorias, conectado }) => ({ id, nombre, equipo, avatar, puntos: callar ? null : puntos, victorias: callar ? null : victorias, conectado })),
       pausa: p?.motivoPausa || null, tiempo: p ? p.tiempo.estado() : null, controles: p ? p.controles() : [],
     };
   }
@@ -277,7 +282,7 @@ export class Sala {
   }
   restaurar(d) {
     Object.assign(this, { creada: d.creada, actividad: d.actividad, propietarioId: d.propietarioId, anfitrionId: d.anfitrionId, memoria: d.memoria || {}, jugadas: d.jugadas || 0, meritos: d.meritos || {}, gala: galaValida(d.gala) ? d.gala : null });
-    for (const j of d.jugadores) this.jugadores.set(j.id, { ...j, conectado: false, presente: false, gracia: null });
+    for (const j of d.jugadores) this.jugadores.set(j.id, { ...j, avatar: AVATARES.includes(j.avatar) ? j.avatar : avatarLibre([...this.jugadores.values()]), conectado: false, presente: false, gracia: null });
     if (this.gestor.juegos.has(d.juegoId)) { this.fijarJuego(d.juegoId); Object.assign(this.opciones, d.opciones); }
     if (d.partida && this.juego) {
       try { const p = this.#nuevaPartida(); p.restaurar(d.partida); this.partida = p; }

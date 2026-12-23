@@ -1,9 +1,10 @@
-import { h, pintar, menosMovimiento } from './dom.js';
+import { h, pintar, menosMovimiento, cifra } from './dom.js';
 import { conectar, sesion, codigoDeRuta } from './conexion.js';
 import { reloj, ponerTiempo, alUltimosSegundos } from './reloj.js';
 import { sonidos } from './sonidos.js';
 import { confeti } from './confeti.js';
 import { icono } from './iconos.js';
+import { AVATARES, avatar } from './avatares.js';
 import { vistaGala, efectoGala } from './gala.js';
 
 const codigo = codigoDeRuta(); const raiz = document.getElementById('sala'); const avisos = document.getElementById('avisos');
@@ -56,7 +57,7 @@ const chapa = (id) => { const e = equipoDe(id); return e ? h('span', { class: `c
 function lista({ control = false, mover = true } = {}) {
   const eq = (manifiesto() || {}).equipos || [];
   return h('ul', { class: 'gente', 'data-k': 'gente' }, estado.sala.jugadores.map((j) => h('li', { 'data-k': j.id, class: j.conectado ? '' : 'ausente' },
-    h('span', { class: 'gente-nombre' }, j.nombre, j.id === estado.sala.anfitrionId && h('span', { class: 'marca', title: 'Anfitrión' }, icono('corona'), h('span', { class: 'solo-lector' }, ' (anfitrión)')), j.id === estado.yo.id && ' (tú)', !j.conectado && h('span', { class: 'nota' }, ' sin conexión')),
+    h('span', { class: 'gente-nombre' }, avatar(j.avatar), j.nombre, j.id === estado.sala.anfitrionId && h('span', { class: 'marca', title: 'Anfitrión' }, icono('corona'), h('span', { class: 'solo-lector' }, ' (anfitrión)')), j.id === estado.yo.id && ' (tú)', !j.conectado && h('span', { class: 'nota' }, ' sin conexión')),
     eq.length > 0 && chapa(j.equipo),
     control && h('span', { class: 'gente-control' },
       mover && eq.filter((e) => e.id !== j.equipo).map((e) => h('button', { class: 'mini', type: 'button', 'data-k': e.id, onclick: () => orden('mover', { jugador: j.id, equipo: e.id }), 'aria-label': `Pasar a ${j.nombre} a ${e.nombre}` }, `A ${e.nombre}`)),
@@ -70,9 +71,10 @@ const cajaConfirmar = () => confirmar && h('div', { class: 'velo encima', 'data-
 
 function ranking() {
   const l = [...estado.sala.jugadores].sort((a, b) => b.puntos - a.puntos); if (!estado.sala.jugadas || estado.sala.gala) return null;
-  return h('section', { class: 'bloque', 'data-k': 'ranking' }, h('h2', null, 'Ranking de la noche'), h('ol', { class: 'ranking' }, l.map((j) => h('li', { 'data-k': j.id }, h('span', null, j.nombre), h('strong', null, `${j.puntos} puntos`)))));
+  return h('section', { class: 'bloque', 'data-k': 'ranking' }, h('h2', null, 'Ranking de la noche'), h('ol', { class: 'ranking' }, l.map((j) => h('li', { 'data-k': j.id }, h('span', null, avatar(j.avatar), j.nombre), h('strong', null, cifra(j.puntos), ' puntos')))));
 }
 function cambiarVarias(o, v) { const l = estado.sala.opciones[o.id]; orden('opcion', { id: o.id, valor: l.includes(v) ? l.filter((x) => x !== v) : [...l, v] }); }
+const misDibujos = () => h('details', { class: 'dibujos', 'data-k': 'dibujos' }, h('summary', null, avatar(yo().avatar), h('span', null, 'Cambiar mi dibujo')), h('div', { class: 'dibujos-todos' }, Object.entries(AVATARES).map(([id, a]) => h('button', { type: 'button', 'data-k': id, class: yo().avatar === id ? 'elegido' : '', 'aria-pressed': String(yo().avatar === id), 'aria-label': a[0], title: a[0], onclick: () => { sonidos.tocar('toque'); mandar('sala:avatar', { avatar: id }); } }, avatar(id)))));
 function vestibulo() {
   const m = manifiesto(), s = estado.sala, a = mando(); const eq = (m && m.equipos) || [];
   return h('main', { class: 'vestibulo', 'data-k': 'vestibulo' },
@@ -87,6 +89,7 @@ function vestibulo() {
       h('div', { class: 'equipos' }, eq.map((e) => h('button', { type: 'button', 'data-k': e.id, class: `equipo eq-${e.id} ${yo().equipo === e.id ? 'elegido' : ''}`, vars: color(e), 'aria-pressed': String(yo().equipo === e.id), onclick: () => { sonidos.tocar('toque'); mandar('sala:equipo', { equipo: e.id }); } },
         icono(e.icono), h('strong', null, e.nombre), h('span', null, `${s.jugadores.filter((j) => j.equipo === e.id).length} dentro`)))),
       a && m.equiposAlAzar && s.jugadores.length > 1 && h('button', { type: 'button', class: 'boton claro', 'data-k': 'azar', onclick: () => orden('repartir') }, 'Repartir equipos al azar')),
+    misDibujos(),
     a && m && m.opciones.length > 0 && h('section', { class: 'bloque', 'data-k': 'opciones' }, h('h2', null, 'Ajustes de la partida'), m.opciones.map((o) => h('fieldset', { class: 'opcion', 'data-k': o.id }, h('legend', null, o.etiqueta),
       h('div', { class: 'opcion-valores' }, o.valores.map((v) => { const varias = o.tipo === 'varias', si = varias ? s.opciones[o.id].includes(v.valor) : s.opciones[o.id] === v.valor; return h('button', { type: 'button', 'data-k': String(v.valor), 'aria-pressed': String(si), class: `pestana ${varias ? 'varias' : ''} ${si ? 'elegido' : ''}`, onclick: () => (varias ? cambiarVarias(o, v.valor) : orden('opcion', { id: o.id, valor: v.valor })) }, v.etiqueta); }))))),
     a ? h('div', { class: 'empezar', 'data-k': 'empezar' }, s.impedimento && h('p', null, s.impedimento), h('button', { class: 'boton grande', type: 'button', disabled: !!s.impedimento, onclick: () => orden('empezar') }, 'Empezar la partida'))

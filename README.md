@@ -51,6 +51,8 @@ El botón de la corona abre los controles del anfitrión: pausar, saltar fase, d
 
 Antes de empezar también elige los ajustes. En Duelo de generaciones son la duración, el tiempo para pensar, qué pruebas salen, si hay apuestas y el **paso entre pruebas**: automático o «Cuando diga el anfitrión», que deja las respuestas en pantalla hasta que pulse **Continuar**. El sonido empieza apagado; se activa con el altavoz.
 
+Cada persona recibe un dibujo navideño al entrar y puede cambiarlo en la sala, en **Cambiar mi dibujo**. En la tele, cada una es una casa del pueblo nevado: la ventana se enciende mientras está conectada.
+
 Para cerrar la noche, el anfitrión pulsa **Empezar la gala** en la sala (o **Acabar la noche con la gala** al terminar una partida). Va abriendo regalos: los premios de los juegos a los que habéis jugado y después el tercer, segundo y primer puesto. Al acabar se puede volver a la sala y seguir jugando.
 
 Para apagar: `Ctrl + C` en la terminal. Las salas se guardan en `data/`. Si el servidor se reinicia, la partida vuelve **en pausa** y el anfitrión pulsa **Reanudar**.

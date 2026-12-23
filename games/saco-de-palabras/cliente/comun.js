@@ -1,9 +1,9 @@
-import { h } from '/js/dom.js';
+import { h, cifra } from '/js/dom.js';
 import { icono } from '/js/iconos.js';
 export const EQ = { estrellas: { nombre: 'Estrellas', icono: 'estrella' }, abetos: { nombre: 'Abetos', icono: 'abeto' } };
 export const LISTA = ['estrellas', 'abetos'];
 export const plural = (n, uno, varios) => `${n} ${n === 1 ? uno : varios}`;
-export const marcador = (p) => h('div', { class: 'saco-marcador', 'data-k': 'marcador' }, LISTA.map((e) => h('div', { 'data-k': e, class: `saco-marca eq-${e} ${p.equipo === e ? 'turno' : ''}` }, icono(EQ[e].icono), h('span', null, EQ[e].nombre), h('strong', null, String(p.puntos[e])))));
+export const marcador = (p) => h('div', { class: 'saco-marcador', 'data-k': 'marcador' }, LISTA.map((e) => h('div', { 'data-k': e, class: `saco-marca eq-${e} ${p.equipo === e ? 'turno' : ''}` }, icono(EQ[e].icono), h('span', null, EQ[e].nombre), h('strong', null, cifra(p.puntos[e])))));
 export const rondas = (p) => h('ol', { class: 'saco-rondas', 'data-k': 'rondas' }, p.reglas.slice(0, p.totalRondas).map((r, i) => h('li', { 'data-k': String(i), class: i === p.ronda ? 'actual' : i < p.ronda ? 'hecha' : '', 'aria-current': i === p.ronda ? 'step' : null }, h('strong', null, r.nombre), i === p.ronda && h('span', null, r.regla),
   i < p.ronda && p.porRonda[i] && h('span', null, `Estrellas ${p.porRonda[i].estrellas}, Abetos ${p.porRonda[i].abetos}`))));
 export const saco = (p) => h('p', { class: 'saco-quedan', 'data-k': 'quedan' }, p.quedan ? `${p.quedan === 1 ? 'Queda' : 'Quedan'} ${plural(p.quedan, 'palabra', 'palabras')} en el saco` : 'El saco está vacío');

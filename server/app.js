@@ -176,6 +176,7 @@ export async function crearApp(extra = {}) {
       return { codigo: sala.codigo, url: url(), catalogo };
     });
     oir('sala:equipo', (d) => { const { sala, jugador } = aqui(); sala.elegirEquipo(jugador.id, d.equipo); });
+    oir('sala:avatar', (d) => { const { sala, jugador } = aqui(); sala.elegirAvatar(jugador.id, d.avatar); });
     oir('sala:salir', () => { const { sala, jugador } = aqui(); soltar(socket); sala.quitar(jugador.id); });
     oir('anfitrion', (d) => { const { sala, jugador } = aqui(); sala.ordenar(jugador.id, d.orden, d); });
     oir('juego:accion', (d) => {

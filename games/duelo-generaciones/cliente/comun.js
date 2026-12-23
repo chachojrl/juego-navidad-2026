@@ -1,5 +1,5 @@
 // Piezas que comparten el móvil y la tele.
-import { h, s } from '/js/dom.js';
+import { h, s, cifra } from '/js/dom.js';
 import { icono } from '/js/iconos.js';
 import { dibujo, glifo, trazoGlifo } from './dibujos.js';
 
@@ -11,7 +11,7 @@ export const plural = (n, uno, varios) => `${n} ${n === 1 ? uno : varios}`;
 export const pct = (x) => `${Math.round(x * 100)} %`;
 
 export const marcador = (p, sala) => h('div', { class: 'marcador', 'data-k': 'marcador' }, LISTA.map((e) => h('div', { 'data-k': e, class: `marca-eq eq-${e} ${p.atacante === e && !p.final && !p.podio ? 'turno' : ''}` },
-  icono(EQ[e].icono), h('span', { class: 'marca-nombre' }, EQ[e].nombre), h('strong', null, String(p.puntos[e])),
+  icono(EQ[e].icono), h('span', { class: 'marca-nombre' }, EQ[e].nombre), h('strong', null, cifra(p.puntos[e])),
   sala && h('span', { class: 'marca-comodines' }, Object.keys(COMODIN).map((c) => h('span', { 'data-k': c, class: p.comodines[e][c] ? '' : 'gastado', title: COMODIN[c].nombre }, glifo(c), h('span', { class: 'solo-lector' }, `${COMODIN[c].nombre}: ${p.comodines[e][c]}`), p.comodines[e][c] > 1 && String(p.comodines[e][c])))))));
 
 const quien = (c) => (c.dueno ? EQ[c.dueno].nombre : 'libre');

@@ -98,3 +98,7 @@ También se puede exportar `validarContenido(contenido)`, que lanza un error si 
 7. No uses en el navegador funciones que exijan HTTPS (`crypto.randomUUID`, portapapeles, Wake Lock, service workers).
 
 `games/duelo-generaciones` es un ejemplo completo con equipos, votaciones y cinco pruebas en módulos separados. `games/saco-de-palabras` es más corto y enseña información distinta a cada equipo: buen punto de partida.
+
+## Cifras que suben solas
+
+En las vistas, `cifra(valor)` de `/js/dom.js` pinta un número que corre hasta su valor nuevo. Úsalo para los marcadores.

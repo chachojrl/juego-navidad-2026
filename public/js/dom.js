@@ -58,7 +58,18 @@ function hijos(padre, nuevos) {
 export function pintar(padre, ...contenido) {
   const caja = document.createElement('div');
   montar(caja, null, contenido);
-  hijos(padre, Array.from(caja.childNodes));
+  hijos(padre, Array.from(caja.childNodes)); padre.querySelectorAll('[data-sube]').forEach(subir);
+}
+
+/** Una cifra que corre hasta su nuevo valor en vez de cambiar de golpe. */
+export const cifra = (v) => h('span', { 'data-fijo': true, 'data-sube': v }, String(v));
+function subir(el) {
+  const meta = Number(el.getAttribute('data-sube')); if (el._meta === meta) return;
+  const nueva = el._meta === undefined, de = Number(el.textContent) || 0; el._meta = meta;
+  if (nueva || Math.abs(meta - de) <= 3 || document.hidden || menosMovimiento()) { el.textContent = String(meta); return; }
+  const t0 = performance.now(); const fin = setTimeout(() => { if (el._meta === meta) el.textContent = String(meta); }, 1100); // por si el navegador deja de animar
+  const paso = (t) => { if (el._meta !== meta) { clearTimeout(fin); return; } const x = Math.max(0, Math.min(1, (t - t0) / 900)); el.textContent = String(Math.round(de + (meta - de) * (1 - (1 - x) ** 3))); if (x < 1) requestAnimationFrame(paso); };
+  requestAnimationFrame(paso);
 }
 
 export const menosMovimiento = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;

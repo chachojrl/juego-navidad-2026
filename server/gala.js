@@ -2,7 +2,7 @@
 // El núcleo no sabe de juegos: cada uno declara "premios" en su manifiesto y entrega los méritos al terminar.
 const PUESTOS = { 1: 'Primer puesto', 2: 'Segundo puesto', 3: 'Tercer puesto' };
 const cuantos = (n, uno, varios) => `${n} ${n === 1 ? uno : varios}`;
-const persona = ({ id, nombre }) => ({ id, nombre });
+const persona = ({ id, nombre, avatar }) => ({ id, nombre, avatar });
 const numero = (x) => (Number.isFinite(x) && x > 0 ? x : 0);
 
 /** Suma a la sala los méritos de una partida. Con «mejor», se guarda el máximo en vez de la suma. */
