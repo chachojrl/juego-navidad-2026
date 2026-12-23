@@ -24,6 +24,8 @@ export function validarManifiesto(m, carpeta) {
   }
   m.controles ??= [];
   exigir(Array.isArray(m.controles) && m.controles.every((c) => ID.test(c.id || '') && c.etiqueta), '"controles" necesita "id" y "etiqueta" en cada uno');
+  m.premios ??= [];
+  exigir(Array.isArray(m.premios) && m.premios.every((p) => ID.test(p.id || '') && ['titulo', 'uno', 'varios'].every((k) => typeof p[k] === 'string' && p[k])), '"premios" necesita "id", "titulo", "uno" y "varios" en cada uno');
   if (m.ayuda) {
     const textos = (l) => Array.isArray(l) && l.every((t) => typeof t === 'string');
     exigir(typeof m.ayuda.objetivo === 'string', '"ayuda" necesita "objetivo"');

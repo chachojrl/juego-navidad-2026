@@ -84,8 +84,9 @@ export class Saco {
   restore(d) { if (!d || !(d.fase in TRANSICIONES)) throw new Error('estado guardado no reconocido'); this.S = d; }
   getResults() {
     const { puntos: p, est } = this.S; const max = Math.max(p.estrellas, p.abetos);
+    const de = (k) => Object.fromEntries(Object.entries(est).map(([id, e]) => [id, e[k]]));
     return {
-      ganador: this.S.ganador,
+      ganador: this.S.ganador, meritos: { explicador: de('aciertos'), racha: de('mejor') },
       jugadores: this.ctx.jugadores().filter((j) => EQUIPOS.includes(j.equipo)).map((j) => ({ id: j.id, puntos: (est[j.id]?.aciertos || 0) * 40 + p[j.equipo] * 10, gana: max > 0 && p[j.equipo] === max })),
     };
   }

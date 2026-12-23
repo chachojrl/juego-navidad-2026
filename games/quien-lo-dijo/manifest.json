@@ -19,6 +19,10 @@
       { "titulo": "Puntos", "puntos": ["Cada equipo gana hasta 100 puntos por respuesta, según qué parte del equipo acierte. Así da igual ser más o menos.", "Si nadie del equipo rival descubre al autor, su equipo suma 50 más.", "Si empatáis, ganáis los dos equipos."] }
     ]
   },
+  "premios": [
+    {"id": "detective", "titulo": "Detective de la familia", "uno": "secreto descubierto", "varios": "secretos descubiertos"},
+    {"id": "misterio", "titulo": "Cara de póquer", "uno": "persona no le ha pillado", "varios": "personas no le han pillado"}
+  ],
   "controles": [
     { "id": "quitar", "etiqueta": "Quitar esta respuesta", "ayuda": "Se pasa a otra sin puntuar ni decir de quién es" },
     { "id": "acortar", "etiqueta": "Que sea la última", "ayuda": "La partida acaba tras esta respuesta" }

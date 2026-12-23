@@ -20,6 +20,10 @@
       { "titulo": "Final", "puntos": ["Cada ronda termina cuando se vacía el saco.", "Si empatáis, ganáis los dos equipos."] }
     ]
   },
+  "premios": [
+    {"id": "explicador", "titulo": "Quien mejor explica", "uno": "palabra adivinada", "varios": "palabras adivinadas"},
+    {"id": "racha", "titulo": "El turno de oro", "uno": "palabra en un solo turno", "varios": "palabras en un solo turno", "mejor": true}
+  ],
   "controles": [
     { "id": "quitar", "etiqueta": "Quitar esta palabra", "ayuda": "No vuelve a salir en la partida" },
     { "id": "relevo", "etiqueta": "Que explique otro", "ayuda": "Otra persona del mismo equipo" },

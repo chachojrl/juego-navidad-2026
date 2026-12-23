@@ -4,6 +4,7 @@ import { reloj, ponerTiempo, alUltimosSegundos } from './reloj.js';
 import { sonidos } from './sonidos.js';
 import { confeti } from './confeti.js';
 import { icono } from './iconos.js';
+import { vistaGala, efectoGala } from './gala.js';
 
 const codigo = codigoDeRuta(); const raiz = document.getElementById('sala'); const avisos = document.getElementById('avisos');
 let estado = null, catalogo = [], url = '', fuera = null, cortado = false, entrando = !sesion.leer(codigo), errorEntrada = '', panel = false, ayuda = false, confirmar = null;
@@ -16,7 +17,7 @@ const { socket, pedir } = conectar(async () => {
   if (r.ok) { catalogo = r.catalogo; url = r.url; entrando = false; ver(); } else if (!r.corte) { if (r.caducada || /No hay ninguna sala/.test(r.error)) sesion.borrar(codigo); estado = null; entrando = true; errorEntrada = r.error; ver(); }
 });
 socket.on('estado', (e) => { estado = e; ponerTiempo(e.sala.tiempo); ver(); });
-socket.on('efecto', (e) => { if (vista && vista.efecto) vista.efecto(e); });
+socket.on('efecto', (e) => { if (efectoGala(e, false)) return; if (vista && vista.efecto) vista.efecto(e); });
 socket.on('aviso', avisar);
 socket.on('fuera', (m) => { fuera = m; if (m !== 'otra-pestana') sesion.borrar(codigo); socket.disconnect(); ver(); });
 socket.on('disconnect', () => { cortado = true; ver(); });
@@ -52,13 +53,13 @@ const equipoDe = (id) => ((manifiesto() || {}).equipos || []).find((e) => e.id =
 const color = (e) => (e.color ? { '--color': e.color } : null); // el color de cada equipo lo pone su manifiesto
 const chapa = (id) => { const e = equipoDe(id); return e ? h('span', { class: `chapa eq-${id}`, vars: color(e) }, icono(e.icono), e.nombre) : h('span', { class: 'chapa sin' }, 'Sin equipo'); };
 
-function lista({ control = false } = {}) {
+function lista({ control = false, mover = true } = {}) {
   const eq = (manifiesto() || {}).equipos || [];
   return h('ul', { class: 'gente', 'data-k': 'gente' }, estado.sala.jugadores.map((j) => h('li', { 'data-k': j.id, class: j.conectado ? '' : 'ausente' },
     h('span', { class: 'gente-nombre' }, j.nombre, j.id === estado.sala.anfitrionId && h('span', { class: 'marca', title: 'Anfitrión' }, icono('corona'), h('span', { class: 'solo-lector' }, ' (anfitrión)')), j.id === estado.yo.id && ' (tú)', !j.conectado && h('span', { class: 'nota' }, ' sin conexión')),
     eq.length > 0 && chapa(j.equipo),
     control && h('span', { class: 'gente-control' },
-      eq.filter((e) => e.id !== j.equipo).map((e) => h('button', { class: 'mini', type: 'button', 'data-k': e.id, onclick: () => orden('mover', { jugador: j.id, equipo: e.id }), 'aria-label': `Pasar a ${j.nombre} a ${e.nombre}` }, `A ${e.nombre}`)),
+      mover && eq.filter((e) => e.id !== j.equipo).map((e) => h('button', { class: 'mini', type: 'button', 'data-k': e.id, onclick: () => orden('mover', { jugador: j.id, equipo: e.id }), 'aria-label': `Pasar a ${j.nombre} a ${e.nombre}` }, `A ${e.nombre}`)),
       j.id !== estado.yo.id && j.conectado && h('button', { class: 'mini', type: 'button', 'data-k': 'm', onclick: () => pedirConfirmacion(`¿Dar el mando a ${j.nombre}? Dejarás de ser el anfitrión.`, 'Dar el mando', () => orden('ceder', { jugador: j.id })), 'aria-label': `Dar el mando a ${j.nombre}` }, 'Dar el mando'),
       j.id !== estado.yo.id && h('button', { class: 'mini peligro', type: 'button', 'data-k': 'x', onclick: () => pedirConfirmacion(`¿Expulsar a ${j.nombre}?`, 'Expulsar', () => orden('expulsar', { jugador: j.id })), 'aria-label': `Expulsar a ${j.nombre}` }, 'Expulsar')))));
 }
@@ -68,7 +69,7 @@ const cajaConfirmar = () => confirmar && h('div', { class: 'velo encima', 'data-
     h('button', { class: 'boton', type: 'button', onclick: () => { const { fn } = confirmar; confirmar = null; fn(); ver(); } }, confirmar.boton))));
 
 function ranking() {
-  const l = [...estado.sala.jugadores].sort((a, b) => b.puntos - a.puntos); if (!estado.sala.jugadas) return null;
+  const l = [...estado.sala.jugadores].sort((a, b) => b.puntos - a.puntos); if (!estado.sala.jugadas || estado.sala.gala) return null;
   return h('section', { class: 'bloque', 'data-k': 'ranking' }, h('h2', null, 'Ranking de la noche'), h('ol', { class: 'ranking' }, l.map((j) => h('li', { 'data-k': j.id }, h('span', null, j.nombre), h('strong', null, `${j.puntos} puntos`)))));
 }
 function cambiarVarias(o, v) { const l = estado.sala.opciones[o.id]; orden('opcion', { id: o.id, valor: l.includes(v) ? l.filter((x) => x !== v) : [...l, v] }); }
@@ -90,6 +91,7 @@ function vestibulo() {
       h('div', { class: 'opcion-valores' }, o.valores.map((v) => { const varias = o.tipo === 'varias', si = varias ? s.opciones[o.id].includes(v.valor) : s.opciones[o.id] === v.valor; return h('button', { type: 'button', 'data-k': String(v.valor), 'aria-pressed': String(si), class: `pestana ${varias ? 'varias' : ''} ${si ? 'elegido' : ''}`, onclick: () => (varias ? cambiarVarias(o, v.valor) : orden('opcion', { id: o.id, valor: v.valor })) }, v.etiqueta); }))))),
     a ? h('div', { class: 'empezar', 'data-k': 'empezar' }, s.impedimento && h('p', null, s.impedimento), h('button', { class: 'boton grande', type: 'button', disabled: !!s.impedimento, onclick: () => orden('empezar') }, 'Empezar la partida'))
       : h('p', { class: 'empezar', 'data-k': 'empezar' }, 'El anfitrión empezará cuando estéis todos.'),
+    a && s.jugadas > 0 && h('section', { class: 'gala-entrada', 'data-k': 'gala-e' }, h('h2', null, 'Gala final'), h('p', null, 'Para cerrar la noche: premios de todos los juegos y el podio. Mejor con el tablero en la tele.'), h('button', { type: 'button', class: 'boton claro', onclick: () => orden('gala') }, 'Empezar la gala')),
     h('section', { class: 'bloque', 'data-k': 'gente' }, h('h2', null, `En la sala: ${s.jugadores.length}`), lista({ control: a })),
     ranking(),
     h('section', { class: 'bloque salida', 'data-k': 'salida' }, s.jugadores.length > 1 && h('button', { class: 'enlace', type: 'button', 'data-k': 'solo', onclick: () => pedirConfirmacion(`Este dispositivo dejará de jugar y mostrará el tablero.${a ? ' El mando pasará a otra persona.' : ''}`, 'Mostrar el tablero', soloTablero) }, 'Dejar de jugar y mostrar aquí el tablero'), h('button', { class: 'enlace', type: 'button', onclick: () => pedirConfirmacion('¿Salir de la sala? Perderás tus puntos.', 'Salir de la sala', salir) }, 'Salir de la sala'),
@@ -101,7 +103,7 @@ async function salir() { const r = await mandar('sala:salir'); if (r.ok) { sesio
 function barra() {
   return h('header', { class: 'barra', 'data-k': 'barra' }, h('span', { class: 'barra-sala' }, 'Sala ', h('strong', null, codigo)), reloj(),
     h('button', { type: 'button', class: 'redondo', 'aria-pressed': String(sonidos.activo), 'aria-label': sonidos.activo ? 'Silenciar los sonidos' : 'Activar los sonidos', onclick: () => { sonidos.alternar(); ver(); } }, icono(sonidos.activo ? 'sonido' : 'silencio')),
-    (manifiesto() || {}).ayuda && h('button', { type: 'button', class: 'redondo', 'data-k': 'ayuda', 'aria-label': 'Cómo se juega', onclick: abrirAyuda }, icono('ayuda')),
+    !estado.sala.gala && (manifiesto() || {}).ayuda && h('button', { type: 'button', class: 'redondo', 'data-k': 'ayuda', 'aria-label': 'Cómo se juega', onclick: abrirAyuda }, icono('ayuda')),
     estado.sala.estado !== 'vestibulo' && h('button', { type: 'button', class: 'redondo', 'data-k': 'panel', 'aria-expanded': String(panel), 'aria-label': mando() ? 'Controles del anfitrión' : 'Jugadores y sala', onclick: () => { panel = !panel; ver(); const t = raiz.querySelector('.panel h2'); if (panel && t) t.focus(); } }, icono(mando() ? 'corona' : 'ajustes')));
 }
 let volverA = null;
@@ -119,6 +121,10 @@ function hojaAyuda() {
 /** Pantallas sin reloj: el anfitrión marca el paso. */
 let ultimoPaso = 0; // un doble toque no puede saltarse también la pantalla siguiente
 const paso = () => { if (Date.now() - ultimoPaso < 700) return; ultimoPaso = Date.now(); orden('saltar'); };
+function gala() {
+  const g = estado.sala.gala; const abajo = h('div', { class: 'continuar', 'data-k': 'abajo' }, !mando() ? h('p', { class: 'nota' }, g.boton ? 'El anfitrión va abriendo los regalos.' : '¡Feliz Nochebuena!') : g.boton ? h('button', { type: 'button', class: 'boton grande', 'data-k': 'b', onclick: () => orden('seguirGala', { paso: g.paso }) }, g.boton) : h('button', { type: 'button', class: 'boton grande claro', 'data-k': 'v', onclick: () => orden('vestibulo') }, 'Volver a la sala'));
+  return vistaGala(g, { yo: estado.yo.id, abajo });
+}
 function continuar() {
   const s = estado.sala; if (s.estado !== 'jugando' || s.pausa || s.tiempo.activo || estado.juego.sinReloj) return null; // sinReloj: se espera a un jugador, no al anfitrión
   return mando() ? h('div', { class: 'continuar', 'data-k': 'continuar' }, h('button', { class: 'boton grande', type: 'button', onclick: paso }, estado.juego.continuar || 'Continuar')) : h('p', { class: 'continuar nota', 'data-k': 'continuar', role: 'status' }, 'Seguimos cuando lo diga el anfitrión.');
@@ -134,9 +140,9 @@ function hoja() {
       h('button', { class: 'boton claro', type: 'button', 'data-k': 's', disabled: !!s.pausa, onclick: y(() => orden('saltar')) }, 'Saltar fase'),
       h('button', { class: 'boton claro', type: 'button', 'data-k': 't', disabled: !s.tiempo.activo, onclick: y(() => orden('tiempo')) }, '30 segundos más'),
       ((manifiesto() || {}).controles || []).map((c) => h('button', { class: 'boton claro doble', type: 'button', 'data-k': `c-${c.id}`, disabled: !!s.pausa || !s.controles.includes(c.id), onclick: y(() => orden('control', { id: c.id })) }, h('span', null, c.etiqueta), c.ayuda && h('span', { class: 'menor' }, c.ayuda)))],
-    h('button', { class: 'boton claro', type: 'button', 'data-k': 'v', onclick: () => (s.estado === 'resultados' ? (orden('vestibulo'), cerrar()) : pedirConfirmacion('¿Dejar la partida sin terminar?', 'Volver a la sala', () => { orden('vestibulo'); panel = false; })) }, 'Volver a la sala'),
+    h('button', { class: 'boton claro', type: 'button', 'data-k': 'v', onclick: () => (s.estado !== 'jugando' ? (orden('vestibulo'), cerrar()) : pedirConfirmacion('¿Dejar la partida sin terminar?', 'Volver a la sala', () => { orden('vestibulo'); panel = false; })) }, 'Volver a la sala'),
     h('button', { class: 'boton claro', type: 'button', 'data-k': 'c', onclick: () => pedirConfirmacion('¿Cerrar la sala para todos?', 'Cerrar la sala', () => orden('cerrar')) }, 'Cerrar la sala')),
-    lista({ control: a }), ranking(), h('button', { class: 'enlace', type: 'button', onclick: () => pedirConfirmacion('¿Salir de la sala? Perderás tus puntos.', 'Salir de la sala', salir) }, 'Salir de la sala')));
+    lista({ control: a, mover: !s.gala }), ranking(), h('button', { class: 'enlace', type: 'button', onclick: () => pedirConfirmacion('¿Salir de la sala? Perderás tus puntos.', 'Salir de la sala', salir) }, 'Salir de la sala')));
 }
 const PAUSAS = { anfitrion: 'El anfitrión ha pausado la partida.', reinicio: 'El servidor se ha reiniciado. La partida sigue donde estaba.', vacia: 'Esperando a que vuelva alguien.' };
 function pausa() {
@@ -153,11 +159,12 @@ function ver() {
   }
   if (!estado) { pintar(raiz, h('main', { class: 'centrado', 'data-k': 'espera' }, h('p', { role: 'status' }, 'Entrando en la sala…'))); return; }
   const s = estado.sala; let cuerpo;
-  if (!estado.juego) { cuerpo = vestibulo(); panel = false; }
+  if (s.gala) cuerpo = gala();
+  else if (!estado.juego) { cuerpo = vestibulo(); panel = false; }
   else if (vista && vistaDe === s.juegoId) cuerpo = h('main', { class: `juego-${s.juegoId}`, 'data-k': 'juego' }, vista.pintar(estado));
   else { cuerpo = h('main', { class: 'centrado', 'data-k': 'cargando' }, h('p', null, 'Preparando el juego…')); prepararVista(s.juegoId); }
   if (!estado.juego && vista) { if (vista.desmontar) vista.desmontar(); vista = null; vistaDe = null; }
   pintar(raiz, barra(), cortado && h('p', { class: 'corte', role: 'status', 'data-k': 'corte' }, 'Sin conexión. Volviendo a la sala…'), pausa(), cuerpo,
-    s.estado === 'resultados' && mando() && h('div', { class: 'empezar', 'data-k': 'otra' }, h('button', { class: 'boton grande', type: 'button', onclick: () => orden('vestibulo') }, catalogo.length > 1 ? 'Jugar otra vez o cambiar de juego' : 'Volver a la sala')), continuar(), hoja(), hojaAyuda(), cajaConfirmar());
+    s.estado === 'resultados' && mando() && h('div', { class: 'empezar', 'data-k': 'otra' }, h('button', { class: 'boton grande', type: 'button', onclick: () => orden('vestibulo') }, catalogo.length > 1 ? 'Jugar otra vez o cambiar de juego' : 'Volver a la sala'), h('button', { class: 'boton claro', type: 'button', 'data-k': 'g', onclick: () => pedirConfirmacion('¿Empezar la gala final? Abre los premios de la noche.', 'Empezar la gala', () => orden('gala')) }, 'Acabar la noche con la gala')), continuar(), hoja(), hojaAyuda(), cajaConfirmar());
 }
 ver();

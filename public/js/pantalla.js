@@ -4,6 +4,7 @@ import { reloj, ponerTiempo, alUltimosSegundos } from './reloj.js';
 import { sonidos } from './sonidos.js';
 import { confeti } from './confeti.js';
 import { icono } from './iconos.js';
+import { vistaGala, efectoGala } from './gala.js';
 
 const codigo = codigoDeRuta(); const raiz = document.getElementById('pantalla');
 let estado = null, catalogo = [], url = '', error = '', cortado = false, vista = null, vistaDe = null, cargando = null, cerrada = false;
@@ -13,7 +14,7 @@ const { socket } = (() => {
   return c;
 })();
 socket.on('estado', (e) => { estado = e; ponerTiempo(e.sala.tiempo); ver(); });
-socket.on('efecto', (e) => { if (vista && vista.efecto) vista.efecto(e); });
+socket.on('efecto', (e) => { if (efectoGala(e, true)) return; if (vista && vista.efecto) vista.efecto(e); });
 socket.on('aviso', (t) => { const n = h('p', { class: 'aviso' }, t); document.getElementById('avisos').appendChild(n); setTimeout(() => n.remove(), 6000); });
 socket.on('fuera', () => { cerrada = true; socket.disconnect(); ver(); });
 socket.on('disconnect', () => { cortado = true; ver(); });
@@ -44,7 +45,7 @@ function ver() {
   if (cerrada || error) { pintar(raiz, h('main', { class: 'centrado', 'data-k': 'x' }, h('h1', null, cerrada ? 'La sala se ha cerrado' : 'No encuentro esa sala'), h('p', null, cerrada ? '¡Gracias por jugar! Feliz Nochebuena.' : error), h('p', null, h('a', { class: 'boton', href: '/' }, 'Ir al inicio')))); return; }
   if (!estado) { pintar(raiz, h('main', { class: 'centrado', 'data-k': 'e' }, h('p', { role: 'status' }, 'Conectando con la sala…'))); return; }
   let cuerpo; const s = estado.sala;
-  if (!estado.juego) { cuerpo = vestibulo(); vista = null; vistaDe = null; } else if (vista && vistaDe === s.juegoId) cuerpo = h('main', { class: `juego-${s.juegoId} tele-juego`, 'data-k': 'j' }, vista.pintar(estado)); else { cuerpo = h('main', { class: 'centrado', 'data-k': 'c' }, h('p', null, 'Preparando el juego…')); preparar(s.juegoId); }
+  if (s.gala) { cuerpo = vistaGala(s.gala); vista = null; vistaDe = null; } else if (!estado.juego) { cuerpo = vestibulo(); vista = null; vistaDe = null; } else if (vista && vistaDe === s.juegoId) cuerpo = h('main', { class: `juego-${s.juegoId} tele-juego`, 'data-k': 'j' }, vista.pintar(estado)); else { cuerpo = h('main', { class: 'centrado', 'data-k': 'c' }, h('p', null, 'Preparando el juego…')); preparar(s.juegoId); }
   pintar(raiz, cuerpo, (s.pausa || cortado) && h('div', { class: 'tele-pausa', 'data-k': 'p', role: 'status' }, h('strong', null, cortado ? 'Reconectando…' : 'En pausa')), pie());
 }
 ver();

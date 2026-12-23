@@ -63,8 +63,9 @@ export class QuienLoDijo {
   restore(d) { if (!d || !(d.fase in TRANSICIONES)) throw new Error('estado guardado no reconocido'); this.S = d; }
   getResults() {
     const { puntos: p, est } = this.S; const max = Math.max(p.estrellas, p.abetos);
+    const de = (f) => Object.fromEntries(Object.entries(est).map(([id, e]) => [id, f(e)]));
     return {
-      ganador: this.S.ganador,
+      ganador: this.S.ganador, meritos: { detective: de((e) => e.aciertos), misterio: de((e) => e.posibles - e.descubierto) },
       jugadores: this.#equipados().map((j) => { const gana = max > 0 && p[j.equipo] === max; return { id: j.id, puntos: (est[j.id]?.aciertos || 0) * 50 + (gana ? 150 : 0), gana }; }),
     };
   }

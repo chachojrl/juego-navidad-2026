@@ -235,8 +235,9 @@ export class Duelo {
   serialize() { return this.S; }
   restore(d) { if (!FASES[d?.fase]) throw new Error('estado guardado no reconocido'); this.S = d; }
   getResults() {
+    const de = (k) => Object.fromEntries(Object.entries(this.S.est).map(([id, e]) => [id, e[k]]));
     return {
-      ganador: this.S.ganador,
+      ganador: this.S.ganador, meritos: { aciertos: de('aciertos'), duelos: de('duelosGanados'), trolas: de('enganados') },
       jugadores: this.ctx.jugadores().filter((p) => p.equipo && this.S.est[p.id]).map((p) => ({ id: p.id, puntos: Math.round(this.S.est[p.id].puntos), gana: p.equipo === this.S.ganador })),
     };
   }

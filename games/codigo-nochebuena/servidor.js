@@ -60,7 +60,7 @@ export class Codigo {
   restore(d) { if (!d || !(d.fase in TRANSICIONES)) throw new Error('estado guardado no reconocido'); this.S = d; }
   getResults() {
     const S = this.S;
-    return { ganador: S.ganador, jugadores: this.ctx.jugadores().filter((j) => EQUIPOS.includes(j.equipo)).map((j) => { const gana = j.equipo === S.ganador; return { id: j.id, puntos: S.palabras[j.equipo] * 25 + (gana ? 250 : 0), gana }; }) };
+    return { ganador: S.ganador, meritos: { capitan: Object.fromEntries(Object.entries(S.est).map(([id, x]) => [id, x.pistas])) }, jugadores: this.ctx.jugadores().filter((j) => EQUIPOS.includes(j.equipo)).map((j) => { const gana = j.equipo === S.ganador; return { id: j.id, puntos: S.palabras[j.equipo] * 25 + (gana ? 250 : 0), gana }; }) };
   }
 
   // ---------- Controles del anfitrión ----------

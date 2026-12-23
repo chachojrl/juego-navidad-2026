@@ -202,6 +202,11 @@
       }
     ]
   },
+  "premios": [
+    {"id": "aciertos", "titulo": "El cerebro de la noche", "uno": "respuesta acertada", "varios": "respuestas acertadas"},
+    {"id": "duelos", "titulo": "Fiera de los duelos", "uno": "duelo ganado", "varios": "duelos ganados"},
+    {"id": "trolas", "titulo": "El premio a la trola", "uno": "trola colada", "varios": "trolas coladas"}
+  ],
   "controles": [
     {
       "id": "cambiar",

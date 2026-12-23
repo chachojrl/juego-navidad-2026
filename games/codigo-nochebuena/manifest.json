@@ -20,6 +20,9 @@
       { "titulo": "Final", "puntos": ["Gana el tablero quien destapa todas las suyas o si el rival destapa el carbón.", "Podéis jugar un tablero o al mejor de tres. En cada uno se cambia de capitán."] }
     ]
   },
+  "premios": [
+    {"id": "capitan", "titulo": "Capitán de la noche", "uno": "palabra acertada con sus pistas", "varios": "palabras acertadas con sus pistas"}
+  ],
   "controles": [
     { "id": "anular", "etiqueta": "Anular la pista", "ayuda": "El capitán tendrá que dar otra" },
     { "id": "relevo", "etiqueta": "Cambiar de capitán", "ayuda": "En el equipo que está jugando" },

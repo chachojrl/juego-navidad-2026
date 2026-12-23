@@ -1,6 +1,7 @@
 import { randomInt, randomBytes, createHash, timingSafeEqual } from 'node:crypto';
 import { limpiarTexto, clave } from './texto.js';
 import { Partida } from './partida.js';
+import { sumarMeritos, montarGala, seguirGala, verGala, galaValida } from './gala.js';
 
 export const ALFABETO = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'; // sin 0/O ni 1/I/L
 export const MAX_NOMBRE = 16;
@@ -20,10 +21,11 @@ export class Sala {
     this.jugadores = new Map();
     this.propietarioId = null; this.anfitrionId = null;
     this.juegoId = null; this.opciones = {}; this.memoria = {}; this.partida = null; this.jugadas = 0;
+    this.meritos = {}; this.gala = null;
     this.relevo = null;
   }
   get cfg() { return this.gestor.cfg; }
-  get estado() { return !this.partida ? 'vestibulo' : this.partida.terminada ? 'resultados' : 'jugando'; }
+  get estado() { return this.gala ? 'gala' : !this.partida ? 'vestibulo' : this.partida.terminada ? 'resultados' : 'jugando'; }
   get juego() { return this.gestor.juegos.get(this.juegoId) || null; }
 
   cambio() { this.actividad = Date.now(); this.gestor.alCambiar(this); }
@@ -125,6 +127,7 @@ export class Sala {
   ordenar(quien, orden, d = {}) {
     exigir(quien === this.anfitrionId, 'Solo el anfitrión puede hacer eso.');
     const p = this.partida;
+    exigir(!this.gala || !['juego', 'opcion', 'empezar', 'repartir', 'mover'].includes(orden), 'Terminad primero la gala.');
     switch (orden) {
       case 'juego': {
         exigir(!p, 'Termina primero la partida actual.');
@@ -168,7 +171,16 @@ export class Sala {
         this.propietarioId = j.id; this.anfitrionId = j.id; clearTimeout(this.relevo); this.relevo = null;
         this.#anunciar(`Ahora el anfitrión es ${j.nombre}.`); break;
       }
-      case 'vestibulo': exigir(p, 'Ya estáis en la sala.'); p.destruir(); this.partida = null; break;
+      case 'gala':
+        exigir(!this.gala, 'La gala ya ha empezado.'); exigir(!p || p.terminada, 'Termina primero la partida actual.'); exigir(this.jugadas > 0, 'Jugad al menos una partida antes de la gala.');
+        p?.destruir(); this.partida = null; this.gala = montarGala(this); break;
+      case 'seguirGala': {
+        exigir(this.gala, 'La gala no ha empezado.'); const v = verGala(this.gala);
+        if (d.paso !== v.paso || v.tipo === 'final') break; // un doble toque no abre dos regalos
+        this.gestor.alEfecto(this, seguirGala(this.gala)); break;
+      }
+      case 'vestibulo': if (this.gala) { this.gala = null; break; }
+        exigir(p, 'Ya estáis en la sala.'); p.destruir(); this.partida = null; break;
       case 'mover':
         this.elegirEquipo(d.jugador, d.equipo, { porAnfitrion: true });
         if (p) this.#anunciar(`El anfitrión pasa a ${this.jugadores.get(d.jugador).nombre} a ${this.juego.manifiesto.equipos.find((e) => e.id === d.equipo).nombre}.`);
@@ -241,29 +253,30 @@ export class Sala {
       j.puntos += Math.max(0, Math.round(Number(f.puntos) || 0));
       if (f.gana) j.victorias++;
     }
+    sumarMeritos(this, this.juego, r.meritos);
     this.cambio();
   }
 
   // ---------- Vistas ----------
   publico() {
-    const p = this.partida;
+    const p = this.partida, gala = this.gala && verGala(this.gala); const callar = gala && gala.tipo !== 'final'; // en la gala, los puntos no se saben hasta el podio
     return {
-      codigo: this.codigo, estado: this.estado, anfitrionId: this.anfitrionId, juegoId: this.juegoId, opciones: this.opciones,
+      gala, codigo: this.codigo, estado: this.estado, anfitrionId: this.anfitrionId, juegoId: this.juegoId, opciones: this.opciones,
       impedimento: p ? null : this.impedimento(), jugadas: this.jugadas,
-      jugadores: [...this.jugadores.values()].map(({ id, nombre, equipo, puntos, victorias, conectado }) => ({ id, nombre, equipo, puntos, victorias, conectado })),
+      jugadores: [...this.jugadores.values()].map(({ id, nombre, equipo, puntos, victorias, conectado }) => ({ id, nombre, equipo, puntos: callar ? null : puntos, victorias: callar ? null : victorias, conectado })),
       pausa: p?.motivoPausa || null, tiempo: p ? p.tiempo.estado() : null, controles: p ? p.controles() : [],
     };
   }
   serializar() {
     return {
       version: 1, codigo: this.codigo, creada: this.creada, actividad: this.actividad, propietarioId: this.propietarioId,
-      anfitrionId: this.anfitrionId, juegoId: this.juegoId, opciones: this.opciones, memoria: this.memoria, jugadas: this.jugadas,
+      anfitrionId: this.anfitrionId, juegoId: this.juegoId, opciones: this.opciones, memoria: this.memoria, jugadas: this.jugadas, meritos: this.meritos, gala: this.gala,
       jugadores: [...this.jugadores.values()].map(({ gracia, conectado, presente, ...j }) => j),
       partida: this.partida?.serializar() || null,
     };
   }
   restaurar(d) {
-    Object.assign(this, { creada: d.creada, actividad: d.actividad, propietarioId: d.propietarioId, anfitrionId: d.anfitrionId, memoria: d.memoria || {}, jugadas: d.jugadas || 0 });
+    Object.assign(this, { creada: d.creada, actividad: d.actividad, propietarioId: d.propietarioId, anfitrionId: d.anfitrionId, memoria: d.memoria || {}, jugadas: d.jugadas || 0, meritos: d.meritos || {}, gala: galaValida(d.gala) ? d.gala : null });
     for (const j of d.jugadores) this.jugadores.set(j.id, { ...j, conectado: false, presente: false, gracia: null });
     if (this.gestor.juegos.has(d.juegoId)) { this.fijarJuego(d.juegoId); Object.assign(this.opciones, d.opciones); }
     if (d.partida && this.juego) {

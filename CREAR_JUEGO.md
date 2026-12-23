@@ -32,6 +32,7 @@ Solo la carpeta `cliente/` es accesible desde el navegador. No pongas ahí respu
   - Con `"tipo": "varias"` se pueden marcar varios valores: `defecto` es una lista y `minimo` fija cuántos deben quedar.
 - `ayuda` (muy recomendable): `{ "objetivo": "...", "resumen": ["..."], "secciones": [{ "titulo": "...", "puntos": ["..."] }] }`. Sale en la sala, en la tele antes de empezar y en el botón **?**.
 - `controles` (opcional): botones propios para el anfitrión, `[{ "id", "etiqueta", "ayuda" }]`. Necesitan los métodos `getHostControls` y `onHostAction`.
+- `premios` (opcional): premios para la gala final, `[{ "id", "titulo", "uno", "varios" }]`. `uno` y `varios` son la unidad («acierto», «aciertos»). Se suman los de todas las partidas; con `"mejor": true` cuenta solo la mejor. Lo que ha hecho cada persona se entrega en `getResults().meritos`.
 - `equipos` (opcional): `[{ "id", "nombre", "icono" }]`. Si existe, la sala muestra el selector de equipo y el anfitrión puede mover gente. `minPorEquipo` fija el mínimo por equipo. Los iconos están en `public/js/iconos.js`. Con `"color": "#ffc247"` (claro, porque lleva texto oscuro encima) das color a cada equipo en la sala. Con `"equiposAlAzar": true` el anfitrión puede repartirlos por sorteo.
 
 ## Contrato del servidor
@@ -51,7 +52,7 @@ Solo la carpeta `cliente/` es accesible desde el navegador. No pongas ahí respu
 | `getPlayerState(id)` | Lo que ve solo esa persona |
 | `serialize()` | Estado en JSON para la copia de seguridad |
 | `restore(datos)` | Recupera ese estado tras un reinicio |
-| `getResults()` | Al terminar: `{ jugadores: [{ id, puntos, gana }] }` para el ranking |
+| `getResults()` | Al terminar: `{ jugadores: [{ id, puntos, gana }] }` para el ranking. Con `premios`, añade `meritos: { idPremio: { idJugador: numero } }` |
 
 Métodos opcionales:
 
