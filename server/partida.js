@@ -14,6 +14,7 @@ export class Partida {
     this.ctx = {
       opciones: { ...sala.opciones }, contenido: juego.contenido,
       memoria: (sala.memoria[juego.id] ??= {}),
+      historial: sala.gestor.historialDe(juego.id), // compartido por todas las salas
       jugadores: () => [...sala.jugadores.values()].map(vista),
       jugador: (id) => vista(sala.jugadores.get(id)) || null,
       azar, limpiarTexto, clave,

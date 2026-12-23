@@ -119,7 +119,9 @@ Detalles que decidimos por sencillez:
 
 ### ¿Se repiten las preguntas?
 
-Dentro de la **misma sala**, no hasta que se agotan: hay para unas seis partidas completas. Para jugar otra, pulsa **Volver a la sala** y empieza de nuevo. Una **sala nueva** no recuerda lo que salió en las anteriores, así que puede repetir. Las salas se borran tras 6 horas sin actividad.
+No hasta que se agotan, aunque cambiéis de sala o reiniciéis el servidor: hay para unas seis partidas completas. Después vuelven primero las que hace más tiempo que salieron.
+
+El ordenador lo apunta en `data/historial.json`, sin nombres ni datos de nadie. Para empezar de cero, apaga el servidor y borra ese archivo.
 
 ### Cambiar preguntas y tiempos
 

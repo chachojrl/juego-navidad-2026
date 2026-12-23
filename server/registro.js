@@ -45,7 +45,7 @@ function leerJson(archivo) {
 
 /** Contexto de mentira para comprobar que un juego se puede crear. */
 const ctxVacio = (contenido) => ({
-  opciones: {}, contenido, memoria: {}, jugadores: () => [], jugador: () => null, azar: Math.random,
+  opciones: {}, contenido, memoria: {}, historial: {}, jugadores: () => [], jugador: () => null, azar: Math.random,
   iniciarTiempo() {}, pararTiempo() {}, ampliarTiempo() {}, transcurrido: () => 0,
   cambio() {}, efecto() {}, terminar() {}, limpiarTexto: (t) => String(t), clave: (t) => String(t),
 });
@@ -78,7 +78,7 @@ export async function cargarJuegos(dir, registrar = console) {
       const faltan = METODOS.filter((k) => typeof prueba?.[k] !== 'function');
       exigir(!faltan.length, `faltan métodos del contrato: ${faltan.join(', ')}`);
       if (manifiesto.controles.length) for (const k of ['getHostControls', 'onHostAction']) exigir(typeof prueba[k] === 'function', `hay "controles" pero falta ${k}`);
-      juegos.set(id, { id, manifiesto, contenido, crear: mod.crear, dirCliente: path.join(base, 'cliente') });
+      juegos.set(id, { id, manifiesto, contenido, crear: mod.crear, heredar: mod.heredar, dirCliente: path.join(base, 'cliente') });
     } catch (e) {
       fallidos.push({ id, error: e.message });
       registrar.error(`⚠️  Juego "${id}" desactivado: ${e.message}`);

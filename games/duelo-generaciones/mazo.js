@@ -1,8 +1,18 @@
 import { barajar } from './tablero.js';
 
-/** Reparte contenido sin repetir en la sala hasta agotarlo. `usados` vive en la memoria de la sala. */
+const VISTOS = 'vistos';
+/** Al estrenar el historial, aprovecha lo que recuerdan las salas guardadas. */
+export function heredar(memoria, historial) {
+  const v = (historial[VISTOS] ??= []);
+  for (const id of memoria?.usados || []) if (!v.includes(id)) v.push(id);
+}
+
+/**
+ * Reparte contenido sin repetir en la sala hasta agotarlo (`usados`, memoria de la sala).
+ * Entre salas da prioridad a lo que nadie ha visto y, si ya salió todo, a lo más antiguo (`vistos`, historial común).
+ */
 export class Mazo {
-  constructor(contenido, memoria, azar) { this.c = contenido; this.usados = (memoria.usados ??= []); this.azar = azar; }
+  constructor(contenido, memoria, azar, historial = {}) { this.c = contenido; this.vistos = (historial[VISTOS] ??= []); this.usados = (memoria.usados ??= []); this.azar = azar; }
   /** Busca por nivel y categoría; si no queda, relaja la categoría, luego el nivel y, agotado todo, vuelve a empezar. */
   sacar(lista, { nivel, categoria } = {}) {
     let quedan = lista.filter((x) => !this.usados.includes(x.id));
@@ -11,10 +21,15 @@ export class Mazo {
       for (let i = this.usados.length - 1; i >= 0; i--) if (ids.has(this.usados[i])) this.usados.splice(i, 1);
       quedan = lista;
     }
+    const nuevas = quedan.filter((x) => !this.vistos.includes(x.id));
+    if (nuevas.length) quedan = nuevas;
+    else { const cuando = new Map(this.vistos.map((id, i) => [id, i])); quedan = [...quedan].sort((a, b) => cuando.get(a.id) - cuando.get(b.id)).slice(0, Math.ceil(quedan.length / 3)); }
     const coste = (x) => (nivel ? Math.abs(x.dificultad - nivel) * 10 : 0) + (categoria && x.categoria !== categoria ? 1 : 0);
     const min = Math.min(...quedan.map(coste));
     const [x] = barajar(quedan.filter((q) => coste(q) === min), this.azar);
     this.usados.push(x.id);
+    const i = this.vistos.indexOf(x.id); if (i >= 0) this.vistos.splice(i, 1);
+    this.vistos.push(x.id);
     return x;
   }
   pregunta(generacion, filtro) { return this.sacar(this.c[`preguntas-${generacion}`], filtro); }

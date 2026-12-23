@@ -1,7 +1,7 @@
 // Duelo de generaciones: máquina de estados. Cumple el contrato común de juegos.
 import { EQUIPOS, rival, TURNOS_ESCUDO, barajar, crearTablero, atacables, nivelAtaque, valor, bonusTablero } from './tablero.js';
 import { masVotada, porcentaje, repartir, mereceRemontada } from './reglas.js';
-import { Mazo, validarContenido } from './mazo.js';
+import { Mazo, validarContenido, heredar } from './mazo.js';
 import { premios, frases } from './estadisticas.js';
 import pregunta from './pruebas/pregunta.js';
 import diccionario from './pruebas/diccionario.js';
@@ -9,7 +9,7 @@ import linea from './pruebas/linea.js';
 import duelo from './pruebas/duelo.js';
 import pistas from './pruebas/pistas.js';
 
-export { validarContenido };
+export { validarContenido, heredar };
 export const PRUEBAS = { pregunta, diccionario, linea, duelo, pistas };
 export const APUESTAS = [0, 100, 200];
 const COMODINES = ['cincuenta', 'tiempo', 'escudo'];
@@ -252,7 +252,7 @@ export class Duelo {
   est(id) {
     return (this.S.est[id] ??= { puntos: 0, respuestas: 0, aciertos: 0, ms: 0, trolas: 0, enganados: 0, escritas: 0, picadas: 0, duelos: 0, duelosGanados: 0, predicciones: 0, prediccionesOk: 0, posiciones: 0, lineas: 0, pistasOk: 0, votos: 0, cambios: 0 });
   }
-  get mazo() { return new Mazo(this.ctx.contenido, this.ctx.memoria, this.ctx.azar); }
+  get mazo() { return new Mazo(this.ctx.contenido, this.ctx.memoria, this.ctx.azar, this.ctx.historial); }
   duracion(fase) { return this.ctx.contenido.ajustes.tiempos[fase] * 1000 * this.ritmo; }
   get ritmo() { return this.S.ritmo ?? (Number(this.ctx.opciones.ritmo) || 1); }
 

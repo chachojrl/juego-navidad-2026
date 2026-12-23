@@ -274,11 +274,14 @@ export class Sala {
 export class GestorSalas {
   constructor({ cfg, juegos, almacen, eventos = {} }) {
     this.cfg = cfg; this.juegos = juegos; this.almacen = almacen; this.salas = new Map();
+    const h = almacen?.leerHistorial() ?? null; this.historial = h || {}; this.historialNuevo = !h;
     const nada = () => {};
     this.eventos = { cambio: nada, efecto: nada, expulsar: nada, avisar: nada, cerrar: nada, ...eventos };
     this.limpieza = setInterval(() => this.limpiar(), 60_000); this.limpieza.unref();
   }
-  alCambiar(s) { if (!this.salas.has(s.codigo)) return; this.almacen?.programar(s.codigo, () => this.salas.has(s.codigo) && s.serializar()); this.eventos.cambio(s); }
+  /** Memoria de un juego común a todas las salas. No guarda nombres ni datos de nadie. */
+  historialDe(id) { return (this.historial[id] ??= {}); }
+  alCambiar(s) { if (!this.salas.has(s.codigo)) return; if (s.partida) this.almacen?.programarHistorial(() => this.historial); this.almacen?.programar(s.codigo, () => this.salas.has(s.codigo) && s.serializar()); this.eventos.cambio(s); }
   alEfecto(s, e) { this.eventos.efecto(s, e); }
   alExpulsar(s, id) { this.eventos.expulsar(s, id); }
   alAvisar(s, t) { this.eventos.avisar(s, t); }
@@ -304,14 +307,16 @@ export class GestorSalas {
     let n = 0;
     for (const d of this.almacen?.leerTodas() || []) {
       try {
+        if (this.historialNuevo) for (const [id, m] of Object.entries(d.memoria || {})) this.juegos.get(id)?.heredar?.(m, this.historialDe(id));
         const codigo = normalizarCodigo(d.codigo);
         if (!codigo || this.salas.has(codigo)) continue;
         if (Date.now() - d.actividad > this.cfg.msInactividad) { this.almacen.borrar(codigo); continue; }
         const s = new Sala(this, codigo); s.restaurar(d); this.salas.set(codigo, s); n++;
       } catch (e) { console.error(`Copia no recuperable: ${e.message}`); }
     }
+    if (this.historialNuevo) this.almacen?.guardarHistorial(this.historial);
     return n;
   }
-  guardarTodo() { this.almacen?.cancelar(); for (const s of this.salas.values()) this.almacen?.guardar(s.codigo, s.serializar()); }
+  guardarTodo() { this.almacen?.cancelar(); this.almacen?.guardarHistorial(this.historial); for (const s of this.salas.values()) this.almacen?.guardar(s.codigo, s.serializar()); }
   destruir() { clearInterval(this.limpieza); this.almacen?.cancelar(); for (const s of this.salas.values()) s.destruir(); }
 }

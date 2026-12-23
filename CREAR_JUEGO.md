@@ -62,12 +62,15 @@ Métodos opcionales:
 
 Si una fase no tiene reloj, el anfitrión ve un botón **Continuar** que llama a `onTimeout()`.
 
+También se puede exportar `heredar(memoria, historial)`, que rellena el historial con las salas guardadas la primera vez que se crea.
+
 También se puede exportar `validarContenido(contenido)`, que lanza un error si los JSON están mal.
 
 ### Lo que ofrece `ctx`
 
 - `jugadores()` y `jugador(id)`: `{ id, nombre, equipo, conectado }`.
 - `opciones`, `contenido` y `memoria` (objeto que se conserva entre partidas de la misma sala, útil para no repetir preguntas).
+- `historial`: objeto que comparten **todas las salas** de este juego y se conserva al reiniciar. No guardes en él nombres ni datos de jugadores.
 - `iniciarTiempo(ms)`, `ampliarTiempo(ms)`, `pararTiempo()` y `transcurrido()`. Hay un solo reloj por partida y la pausa ya está resuelta.
 - `cambio()`: avisa de que hay que enviar el nuevo estado.
 - `efecto({ tipo, ... })`: suceso puntual para animaciones y sonidos. Lo reciben todos: sin secretos.
