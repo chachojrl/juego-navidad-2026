@@ -34,7 +34,7 @@ export async function crearApp(extra = {}) {
   app.get('/', pagina('index.html'));
   app.get('/sala/:codigo', (req, res, next) => (normalizarCodigo(req.params.codigo) ? pagina('sala.html')(req, res) : next()));
   app.get('/pantalla/:codigo', (req, res, next) => (normalizarCodigo(req.params.codigo) ? pagina('pantalla.html')(req, res) : next()));
-  for (const p of ['privacidad', 'terminos', 'cookies']) app.get(`/${p}`, pagina(`${p}.html`));
+  for (const p of ['ruleta', 'privacidad', 'terminos', 'cookies']) app.get(`/${p}`, pagina(`${p}.html`));
   app.get('/qr/:codigo.svg', async (req, res, next) => {
     const c = normalizarCodigo(req.params.codigo);
     if (!c) return next();

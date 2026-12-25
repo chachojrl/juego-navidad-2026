@@ -111,11 +111,11 @@ test('un juego que falla en marcha devuelve a la sala', con({}, async (a, nuevo,
 }));
 test('páginas, cabeceras, 404 y archivos privados', con({}, async (a, nuevo) => {
   const h = nuevo(); const { codigo } = await h.crear('Ana'); const ver = (u, o) => fetch(a.url + u, o); const titulos = new Set();
-  for (const u of ['/', `/sala/${codigo}`, `/pantalla/${codigo}`, '/privacidad', '/terminos', '/cookies']) {
+  for (const u of ['/', `/sala/${codigo}`, `/pantalla/${codigo}`, '/ruleta', '/privacidad', '/terminos', '/cookies']) {
     const r = await ver(u); const t = await r.text(); assert.equal(r.status, 200, u); assert.match(t, /<html lang="es"/); assert.match(t, /<meta name="description" content="[^"]{30,}/, u); titulos.add(t.match(/<title>(.+?)<\/title>/)[1]);
     assert.ok(!/https?:\/\/(?!www\.w3\.org)/.test(t.replace(/<a [^>]*>/g, '')), `${u}: sin recursos externos`); const c = r.headers.get('content-security-policy'); assert.match(c, /default-src 'self'/); assert.ok(!/upgrade-insecure/.test(c)); assert.equal(r.headers.get('strict-transport-security'), null);
   }
-  assert.equal(titulos.size, 6); assert.match(await (await ver(`/qr/${codigo}.svg`)).text(), /<svg/);
+  assert.equal(titulos.size, 7); assert.match(await (await ver(`/qr/${codigo}.svg`)).text(), /<svg/);
   for (const u of ['/no-existe', '/sala/00000', '/juegos/duelo-generaciones/servidor.js', '/juegos/duelo-generaciones/contenido/pistas.json', '/juegos/duelo-generaciones/..%2fmanifest.json', '/games/duelo-generaciones/contenido/pistas.json', '/.env', '/%2e%2e/package.json', '/%E0%A4%A']) { const r = await ver(u); assert.equal(r.status, 404, u); assert.match(await r.text(), /<html lang="es"/); }
   assert.equal((await ver('/juegos/duelo-generaciones/jugador.js')).status, 200); assert.equal((await ver('/css/base.css')).headers.get('content-encoding') !== undefined, true);
 }));

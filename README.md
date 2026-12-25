@@ -173,6 +173,16 @@ Con más de 12 personas, elige 20 o 30 respuestas para que salga más gente. Las
 
 Las 581 palabras están en `games/codigo-nochebuena/contenido/palabras.json`: dan para 23 tableros sin repetir. Es mejor con la tele encendida, para que todos miren el mismo tablero.
 
+## La ruleta de los regalos
+
+Para el amigo invisible. En la portada, pulsa **La ruleta de los regalos** (o abre `http://localhost:3000/ruleta` en el ordenador).
+
+1. Escribe los nombres, uno por línea o separados por comas.
+2. Pulsa **Girar la ruleta**. Sale una persona al azar, todas con la misma probabilidad, y ya no vuelve a salir.
+3. **Devolver a...** mete otra vez a la última persona. **Empezar de cero** las mete a todas.
+
+Los nombres se guardan en ese navegador y con esa dirección, así que siguen ahí si recargas. No hace falta crear una sala.
+
 ## Configuración (.env)
 
 Es opcional; copia `.env.example` como `.env`. No hay contraseñas ni claves.

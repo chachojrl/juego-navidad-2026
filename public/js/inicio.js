@@ -1,4 +1,5 @@
 import { h, pintar } from './dom.js';
+import { avatar } from './avatares.js';
 import { conectar, sesion, limpiarCodigo } from './conexion.js';
 
 const caja = document.getElementById('inicio');
@@ -27,6 +28,7 @@ function ver() {
         h('button', { class: 'boton grande', type: 'button', onclick: ir('crear') }, 'Crear sala'),
         h('button', { class: 'boton grande claro', type: 'button', onclick: ir('unirse') }, 'Unirse')),
       h('p', { class: 'volver', 'data-k': 'pantalla' }, h('button', { class: 'enlace', type: 'button', onclick: ir('pantalla') }, 'Solo mostrar el tablero en este dispositivo, sin jugar')),
+      h('a', { class: 'a-ruleta', 'data-k': 'ruleta', href: '/ruleta' }, avatar('regalo'), h('span', null, 'La ruleta de los regalos', h('small', null, 'Para el amigo invisible: a quién le toca abrir'))),
       anterior && h('p', { class: 'volver', 'data-k': 'volver' }, h('a', { href: `/sala/${encodeURIComponent(anterior.codigo)}` }, `Volver a la sala ${anterior.codigo} como ${anterior.nombre}`)));
     return;
   }
