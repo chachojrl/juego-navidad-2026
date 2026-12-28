@@ -3,6 +3,7 @@ import { icono } from './iconos.js';
 import { sonidos } from './sonidos.js';
 import { confeti } from './confeti.js';
 import { nieve } from './nieve.js';
+import { fuegos } from './fuegos.js';
 import { sanear, anadir, quitar, sacar, devolver, quedan, azar, destino, senalado, MAX_LETRAS } from './bombo.js';
 
 const CLAVE = 'nochebuena:ruleta'; const raiz = document.getElementById('ruleta');
@@ -17,7 +18,7 @@ function rueda(l) {
   const n = l.length, seg = 360 / n, R = 188;
   return s('svg', { class: `rueda ${sale && !girando ? 'parada' : ''}`, viewBox: '-200 -200 400 400', 'aria-hidden': 'true', focusable: 'false' },
     s('circle', { r: 197, fill: '#8a5236' }), s('circle', { r: 191, fill: '#fffaf0' }),
-    s('g', { id: 'gira', transform: `rotate(${giro})` }, n === 0 && s('circle', { r: R, fill: '#17554c' }), l.map((nombre, i) => {
+    s('g', { id: 'gira', transform: `rotate(${giro})` }, n === 0 && s('circle', { r: R, class: 'rueda-vacia' }), l.map((nombre, i) => {
       const [fondo, tinta] = n % 4 === 1 && i === n - 1 && n > 1 ? EXTRA : COLORES[i % 4]; const letra = Math.max(8.5, Math.min(30, 2.4 * R * Math.sin(Math.PI / Math.max(3, n)) * 0.42, 215 / Math.max(4, nombre.length)));
       return s('g', { 'data-k': nombre, class: `sector ${nombre === sale ? 'sale' : ''}` }, n === 1 ? s('circle', { r: R, fill: fondo }) : s('path', { d: `M0 0L${punto(R, i * seg)}A${R} ${R} 0 ${seg > 180 ? 1 : 0} 1 ${punto(R, (i + 1) * seg)}Z`, fill: fondo, stroke: '#fffaf0', 'stroke-width': 1.5 }),
         s('text', { transform: `rotate(${(i + 0.5) * seg})`, x: R - 30, y: 0, 'dominant-baseline': 'central', 'text-anchor': 'end', fill: tinta, 'font-size': letra.toFixed(1) }, nombre));
@@ -57,7 +58,7 @@ function ver() {
     h('h1', null, 'La ruleta de los regalos'),
     h('div', { class: 'ruleta-rueda', 'data-k': 'rueda' }, rueda(enRueda())),
     h('div', { class: 'ruleta-lado', 'data-k': 'lado' },
-      h('div', { class: `ruleta-sale ${sale ? 'hay' : ''}`, role: 'status', 'data-k': 'sale' }, sale && h('span', null, 'Abre su regalo'), h('strong', null, texto), total > 0 && !girando && h('span', null, l.length ? `Quedan ${l.length} de ${total}` : sale ? 'Era la última persona. ¡Feliz Nochebuena!' : '¡Feliz Nochebuena!')),
+      h('div', { class: `ruleta-sale ${sale ? 'hay' : ''}`, role: 'status', 'data-k': 'sale' }, sale && h('span', null, 'Abre su regalo'), h('strong', null, texto), total > 0 && !girando && h('span', null, l.length ? `Quedan ${l.length} de ${total}` : sale ? `Era la última persona. ${globalThis.fiesta().saludo}` : globalThis.fiesta().saludo)),
       h('button', { type: 'button', class: 'boton grande', 'data-k': 'girar', disabled: girando || !l.length, onclick: girar }, sale && l.length ? 'Girar otra vez' : 'Girar la ruleta'),
       bombo.salidos.length > 0 && h('section', { class: 'ruleta-orden', 'data-k': 'orden' }, h('h2', null, 'Ya han abierto'), h('ol', null, bombo.salidos.map((n, i) => h('li', { 'data-k': n }, `${i + 1}. ${n}`))),
         h('div', { class: 'ruleta-botones' }, h('button', { type: 'button', class: 'mini', disabled: girando, onclick: cambiar((b) => devolver(b, b.salidos.at(-1))) }, `Devolver a ${bombo.salidos.at(-1)}`),
@@ -72,5 +73,5 @@ function ver() {
       document.fullscreenEnabled && h('button', { type: 'button', class: 'mini', onclick: () => { (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()).catch(() => {}); } }, document.fullscreenElement ? 'Salir de pantalla completa' : 'Pantalla completa'))));
 }
 document.addEventListener('fullscreenchange', ver);
-if (window.matchMedia('(min-width: 900px)').matches) nieve(true); // en el móvil no, por la batería
+if (window.matchMedia('(min-width: 900px)').matches) { if (globalThis.fiesta().nochevieja) fuegos(); else nieve(true); } // en el móvil no, por la batería
 ver();

@@ -125,7 +125,7 @@ function hojaAyuda() {
 let ultimoPaso = 0; // un doble toque no puede saltarse también la pantalla siguiente
 const paso = () => { if (Date.now() - ultimoPaso < 700) return; ultimoPaso = Date.now(); orden('saltar'); };
 function gala() {
-  const g = estado.sala.gala; const abajo = h('div', { class: 'continuar', 'data-k': 'abajo' }, !mando() ? h('p', { class: 'nota' }, g.boton ? 'El anfitrión va abriendo los regalos.' : '¡Feliz Nochebuena!') : g.boton ? h('button', { type: 'button', class: 'boton grande', 'data-k': 'b', onclick: () => orden('seguirGala', { paso: g.paso }) }, g.boton) : h('button', { type: 'button', class: 'boton grande claro', 'data-k': 'v', onclick: () => orden('vestibulo') }, 'Volver a la sala'));
+  const g = estado.sala.gala; const abajo = h('div', { class: 'continuar', 'data-k': 'abajo' }, !mando() ? h('p', { class: 'nota' }, g.boton ? 'El anfitrión va abriendo los regalos.' : globalThis.fiesta().saludo) : g.boton ? h('button', { type: 'button', class: 'boton grande', 'data-k': 'b', onclick: () => orden('seguirGala', { paso: g.paso }) }, g.boton) : h('button', { type: 'button', class: 'boton grande claro', 'data-k': 'v', onclick: () => orden('vestibulo') }, 'Volver a la sala'));
   return vistaGala(g, { yo: estado.yo.id, abajo });
 }
 function continuar() {

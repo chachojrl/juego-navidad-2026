@@ -1,6 +1,6 @@
-# Nochebuena 2026: juegos en familia
+# Nochebuena y Nochevieja 2026: juegos en familia
 
-Una web de juegos para la noche del 24. **Un ordenador hace de servidor** y los demás entran con el navegador del móvil, sin instalar nada. La tele puede mostrar el tablero. Una vez instalado, no necesita internet, solo la wifi de casa.
+Una web de juegos para las noches del 24 y del 31. **Un ordenador hace de servidor** y los demás entran con el navegador del móvil, sin instalar nada. La tele puede mostrar el tablero. Una vez instalado, no necesita internet, solo la wifi de casa.
 
 Quien crea la sala elige a qué se juega, y puede cambiar entre partidas sin perder el ranking de la noche:
 
@@ -210,6 +210,16 @@ Para el amigo invisible. En la portada, pulsa **La ruleta de los regalos** (o ab
 3. **Devolver a...** mete otra vez a la última persona. **Empezar de cero** las mete a todas.
 
 Los nombres se guardan en ese navegador y con esa dirección, así que siguen ahí si recargas. No hace falta crear una sala.
+
+## Nochevieja y las campanadas
+
+Del 26 de diciembre al 6 de enero la web se viste sola de Nochevieja: cielo azul, fuegos artificiales y otros saludos. Depende de la fecha de cada dispositivo y no hay que tocar nada.
+
+En la portada, **Las campanadas** (o `http://localhost:3000/campanadas`) enseña la cuenta atrás en un reloj cuyas horas son doce uvas. Suenan los cuartos, que no se comen, y después una campanada cada tres segundos. Al terminar, fuegos y feliz año.
+
+- Pulsa **Ensayar** para probarlo entero en un minuto, y activa el sonido antes de las doce.
+- En la tele de la sala está el mismo botón abajo, para abrirlas sin salir del tablero. Avisa cuando falta una hora, 30, 15 y 5 minutos, y en el último minuto las campanadas salen solas si nadie está jugando.
+- Usa la hora del ordenador. Si las sigues también por televisión, la emisión puede llegar con unos segundos de retraso: ajústalo con **−1 s** y **+1 s**, que valen hasta que cierres esa pantalla.
 
 ## Configuración (.env)
 

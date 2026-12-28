@@ -1,3 +1,4 @@
+import '../public/js/tema.js';
 import QRCode from 'qrcode';
 import { crearApp } from './app.js';
 import { direcciones, urlBase } from './red.js';
@@ -19,7 +20,7 @@ async function arrancar() {
   const principal = urlBase({ cfg: a.cfg, puerto });
   const otras = direcciones().map((d) => ({ ...d, url: `${esquema}://${d.ip}:${puerto}` })).filter((d) => d.url !== principal);
 
-  console.log('\n🎄  NOCHEBUENA 2026 — el servidor está en marcha\n');
+  console.log(`\n🎄  ${globalThis.fiesta().titulo.toUpperCase()} — el servidor está en marcha\n`);
   console.log(qrTerminal(principal));
   console.log(`   Para todos (misma wifi):   ${principal}`);
   console.log(`   En este ordenador:         ${esquema}://localhost:${puerto}`);

@@ -1,5 +1,6 @@
 import { h, pintar } from './dom.js';
 import { avatar } from './avatares.js';
+import { fuegos } from './fuegos.js';
 import { conectar, sesion, limpiarCodigo } from './conexion.js';
 
 const caja = document.getElementById('inicio');
@@ -29,6 +30,7 @@ function ver() {
         h('button', { class: 'boton grande claro', type: 'button', onclick: ir('unirse') }, 'Unirse')),
       h('p', { class: 'volver', 'data-k': 'pantalla' }, h('button', { class: 'enlace', type: 'button', onclick: ir('pantalla') }, 'Solo mostrar el tablero en este dispositivo, sin jugar')),
       h('a', { class: 'a-ruleta', 'data-k': 'ruleta', href: '/ruleta' }, avatar('regalo'), h('span', null, 'La ruleta de los regalos', h('small', null, 'Para el amigo invisible: a quién le toca abrir'))),
+      globalThis.fiesta().nochevieja && h('a', { class: 'a-ruleta', 'data-k': 'uvas', href: '/campanadas' }, avatar('estrella'), h('span', null, 'Las campanadas', h('small', null, 'Cuenta atrás y doce uvas, con ensayo'))),
       anterior && h('p', { class: 'volver', 'data-k': 'volver' }, h('a', { href: `/sala/${encodeURIComponent(anterior.codigo)}` }, `Volver a la sala ${anterior.codigo} como ${anterior.nombre}`)));
     return;
   }
@@ -43,4 +45,5 @@ function ver() {
     h('button', { class: 'boton grande', type: 'submit', disabled: ocupado }, ocupado ? 'Un momento…' : crear ? 'Crear sala' : modo === 'pantalla' ? 'Mostrar el tablero' : 'Unirse'),
     h('button', { class: 'enlace', type: 'button', onclick: ir('botones') }, 'Atrás')));
 }
+if (globalThis.fiesta().nochevieja && window.matchMedia('(min-width: 900px)').matches) fuegos(); // en el móvil no, por la batería
 ver();
