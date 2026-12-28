@@ -1,0 +1,29 @@
+{
+  "id": "la-mentira",
+  "nombre": "La mentira",
+  "descripcion": "Una pregunta rara, una respuesta verdadera y un montón de mentiras vuestras. ¿Quién pica?",
+  "minJugadores": 3,
+  "duracion": "15 a 25 minutos",
+  "ayuda": {
+    "objetivo": "Encontrar la respuesta verdadera y colar tus mentiras a los demás. Gana quien suma más puntos.",
+    "resumen": ["Sale una frase a medias, rara pero real.", "Unos cuantos se inventan un final creíble. Los demás pueden escribir el de verdad, si lo saben.", "Se mezclan las mentiras con la verdad y cada uno vota.", "Se descubre quién ha engañado a quién."],
+    "secciones": [
+      { "titulo": "Al inventar", "puntos": ["Escriben seis personas como mucho y se van turnando. Tu móvil te dice si te toca.", "Escribe algo corto y serio: lo gracioso no engaña a nadie.", "Si tu respuesta ya existe, el móvil te pide otra."] },
+      { "titulo": "Al votar", "puntos": ["Vota todo el mundo, también quien ha escrito. A ti mismo no te puedes votar.", "Puedes cambiar el voto hasta que hayan votado todos o se acabe el tiempo.", "Algunas mentiras las pone el propio juego."] },
+      { "titulo": "Puntos", "puntos": ["100 por encontrar la verdad.", "50 si la escribiste tú cuando no te tocaba mentir.", "Hasta 200 por tu mentira, según qué parte de la gente pique.", "Al ranking de la noche va la mitad de tus puntos y 150 más si ganas."] }
+    ]
+  },
+  "premios": [
+    { "id": "mentiroso", "titulo": "Mayor mentiroso de la familia", "uno": "persona engañada", "varios": "personas engañadas" },
+    { "id": "olfato", "titulo": "Mejor olfato", "uno": "verdad encontrada", "varios": "verdades encontradas" },
+    { "id": "sabelotodo", "titulo": "Sabelotodo", "uno": "respuesta que ya sabía", "varios": "respuestas que ya sabía" }
+  ],
+  "controles": [
+    { "id": "quitar", "etiqueta": "Cambiar la pregunta", "ayuda": "Sale otra y esta no cuenta" },
+    { "id": "acortar", "etiqueta": "Que sea la última", "ayuda": "La partida acaba tras esta pregunta" }
+  ],
+  "opciones": [
+    { "id": "rondas", "etiqueta": "Preguntas", "defecto": 8, "valores": [ { "valor": 5, "etiqueta": "5, partida corta" }, { "valor": 8, "etiqueta": "8" }, { "valor": 12, "etiqueta": "12, para grupos grandes" } ] },
+    { "id": "inventar", "etiqueta": "Tiempo para inventar", "defecto": 75, "valores": [ { "valor": 50, "etiqueta": "50 segundos" }, { "valor": 75, "etiqueta": "75 segundos" }, { "valor": 120, "etiqueta": "2 minutos" } ] }
+  ]
+}

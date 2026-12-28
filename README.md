@@ -8,6 +8,9 @@ Quien crea la sala elige a qué se juega, y puede cambiar entre partidas sin per
 - **El saco de palabras**: uno explica y su equipo adivina en voz alta, con frases, con una palabra y con mímica (de 4 a 30 personas, unos 25 minutos).
 - **¿Quién lo dijo?**: cada uno responde en secreto a preguntas sobre su vida y los equipos adivinan de quién es cada respuesta (de 4 a 30 personas, 15 a 25 minutos).
 - **Código Nochebuena**: el capitán da una pista de una palabra y su equipo busca las suyas en un tablero de 25, sin tocar el carbón (de 4 a 30 personas, 15 a 20 minutos por tablero).
+- **El último en pie**: verdadero o falso para todos a la vez; quien falla cae y su casa se apaga en la tele (de 3 a 30 personas, unos 5 minutos por manga).
+- **La mentira**: inventáis finales falsos para una pregunta rara y hay que encontrar el verdadero (de 3 a 30 personas, 15 a 25 minutos).
+- **Pinta y adivina**: una persona de cada equipo dibuja la misma palabra a la vez y gana el equipo que la adivine antes (de 4 a 30 personas, 15 a 25 minutos).
 
 ## Instalar (hazlo hoy, con internet)
 
@@ -172,6 +175,31 @@ Con más de 12 personas, elige 20 o 30 respuestas para que salga más gente. Las
 - En el ranking de la noche, cada persona suma 25 puntos por palabra destapada de su equipo y 250 si gana.
 
 Las 581 palabras están en `games/codigo-nochebuena/contenido/palabras.json`: dan para 23 tableros sin repetir. Es mejor con la tele encendida, para que todos miren el mismo tablero.
+
+## Cómo se juega a El último en pie
+
+1. Sale una frase y cada uno pulsa **Verdadero** o **Falso** en su móvil. La primera respuesta es la que vale.
+2. Quien falla, o no contesta a tiempo, cae. Si fallan todos, se salvan todos.
+3. Quienes han caído pueden apostar por quién ganará la manga (cuanto antes, más puntos) y tirar una bola de nieve por frase, que le tapa la pantalla un momento a alguien que aún no haya contestado.
+4. Gana la manga quien quede en pie y en la siguiente vuelven todos.
+
+Cada acierto vale 10 puntos y ganar una manga, 100. En los ajustes se eligen las mangas, las vidas, el tiempo por frase y si pasa de frase el anfitrión o sola. Hay 169 frases en `games/ultimo-en-pie/contenido/frases.json`. Es buen juego para empezar, porque no hacen falta equipos.
+
+## Cómo se juega a La mentira
+
+1. Sale una frase a medias, rara pero real. Hasta seis personas inventan un final creíble; se van turnando. Los demás pueden escribir el verdadero, si lo saben, por 50 puntos.
+2. Se mezclan las mentiras con la verdad y vota todo el mundo. Nadie puede votar la suya.
+3. Se destapan una a una: quién la escribió y quién ha picado. La verdad sale la última.
+
+Encontrar la verdad vale 100 puntos. Una mentira vale hasta 200, según qué parte de la gente pique. Las 95 preguntas están en `games/la-mentira/contenido/preguntas.json`, con sus trampas de relleno.
+
+## Cómo se juega a Pinta y adivina
+
+1. Sale una persona de cada equipo y las dos ven la misma palabra. El reloj empieza cuando ambas pulsan **Ya estoy**.
+2. Dibujan con el dedo, a la vez, y los dos dibujos se ven en directo en la tele y en los móviles. No valen letras, números ni gestos.
+3. Los demás **escriben** lo que creen que es, sin límite de intentos. La primera respuesta correcta da el punto a su equipo.
+
+Dan igual las tildes, las mayúsculas y los artículos, y si falta una letra sale «¡Casi!». En los ajustes se eligen las palabras, el tiempo y la dificultad («Fácil» va bien con niños). Hay 416 palabras en `games/pinta-y-adivina/contenido/palabras.json`. Se juega mucho mejor con la tele encendida.
 
 ## La ruleta de los regalos
 

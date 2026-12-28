@@ -53,13 +53,24 @@ export function automatizar(c, { retraso = 25 } = {}) {
   const actuar = async (e) => {
     if (cortes !== (c.cortes || 0)) { cortes = c.cortes; ultima = null; } // tras volver, repite lo que quedó a medias
     const p = e.juego, y = e.yo?.juego;
-    if (p?.continuar && p.fase !== 'revelar' && e.sala.anfitrionId === c.id && !e.sala.pausa && ultima !== p.nFase) { ultima = p.nFase; await espera(retraso); if (!c.quieto) await c.mandar('saltar'); return; } // el anfitrión da paso
+    if (p?.continuar && !['revelar', 'lapices'].includes(p.fase) && e.sala.anfitrionId === c.id && !e.sala.pausa && ultima !== p.nFase) { ultima = p.nFase; await espera(retraso); if (!c.quieto) await c.mandar('saltar'); return; } // el anfitrión da paso
+    // «El último en pie»: quien ha caído apuesta y tira nieve.
+    if (p?.fase === 'frase' && y && !y.vive && !e.sala.pausa && ultima !== p.nFase) { ultima = p.nFase; await espera(retraso * Math.random()); const v = Object.keys(p.vidas); if (c.quieto || !v.length) return; const r = [!y.apuesta && await c.jugar('apostar', { valor: uno(v) }), await c.jugar('bola', { valor: uno(v) })]; for (const x of r) if (x && !x.ok && !/ya|Ya|fase ha cambiado|pausa|sigues en pie|son para/.test(x.error)) c.errores.push(`frase: ${x.error}`); return; }
     if (!p || !y?.puede || y.hecho || e.sala.pausa) return;
     const clave = p.casillas ? `${p.nFase}:${p.n}` : `${p.fase}:${p.nFase}`; if (ultima === clave) return;
     if (p.casillas) { // «Código Nochebuena»: cada paso tiene su número y todo el equipo vota lo mismo
       ultima = `${p.nFase}:${p.n}`; const libres = p.casillas.map((_, i) => i).filter((i) => !p.casillas[i].vista);
       const [t, d] = p.fase === 'capitanes' ? ['capitan', {}] : p.fase === 'pista' ? ['pista', { texto: `Zeta${p.n}`, numero: 1 + (p.n % 3) }] : ['votar', { n: p.n, valor: libres[(p.n * 7) % libres.length] }];
       const r = await c.jugar(t, d); if (!r.ok && !/fase ha cambiado|adelantado|otro equipo|otra persona|ya no se puede|pausa|visto la clave/.test(r.error)) c.errores.push(`${p.fase}: ${r.error}`);
+      return;
+    }
+    if (p.fase === 'pintar') { // «Pinta y adivina»: uno hace garabatos y los demás prueban palabras hasta que cambia la fase
+      ultima = clave; const n = p.nFase, sigue = () => !c.quieto && c.estado.juego?.nFase === n && !c.estado.sala.pausa && c.s.connected;
+      for (let t = p.trazos[y.equipo].length, k = 0; sigue(); k++) {
+        await espera(retraso * (1 + Math.random())); if (!sigue()) return;
+        const r = y.dibuja ? (k < 40 ? await c.jugar('trazo', { n, t: t++, d: 0, c: k % 8, g: k % 3, p: Array.from({ length: 24 }, () => Math.floor(Math.random() * 750)) }) : { ok: true }) : await c.jugar('intentar', { n, texto: c.chivatazo?.(k) || `Zeta${k}` });
+        if (!r.ok && !/fase ha cambiado|ya ha pasado|pausa|No te toca|Tú dibujas/.test(r.error)) c.errores.push(`pintar: ${r.error}`);
+      }
       return;
     }
     if (p.fase === 'secretos') { ultima = clave; for (let q; (q = c.estado.juego.fase === 'secretos' && c.estado.yo.juego.hoja?.pregunta) && !c.quieto;) { const r = await c.jugar(Math.random() < 0.15 ? 'cambiar' : 'escribir', { pregunta: q.id, texto: `Secreto ${Math.floor(Math.random() * 1e9)}` }); if (!r.ok && !/ya ha pasado|Ya has contestado|fase ha cambiado|pausa/.test(r.error)) { c.errores.push(`secretos: ${r.error}`); return; } await espera(retraso / 2); } return; }
@@ -69,7 +80,8 @@ export function automatizar(c, { retraso = 25 } = {}) {
     const com = c.estado.yo.juego?.comodines?.find((x) => !x.bloqueo && x.tipo !== 'escudo');
     if (com && Math.random() < 0.3) await c.jugar('comodin', { tipo: com.tipo });
     const d = { tutorial: () => ['listo'], elegir: () => ['votar', { valor: uno(p.atacables) }], apuesta: () => ['votar', { valor: 0 }], dueloPrediccion: () => ['votar', { valor: uno(['jovenes', 'mayores']) }],
-      escribir: () => ['escribir', { palabras: Array.from({ length: y.escribe.cuantas }, () => `Cosa ${Math.floor(Math.random() * 1e6)}`) }], preparar: () => ['listo'],
+      escribir: () => ['escribir', { palabras: Array.from({ length: y.escribe.cuantas }, () => `Cosa ${Math.floor(Math.random() * 1e6)}`) }], preparar: () => ['listo'], lapices: () => ['listo', { n: p.nFase }], frase: () => ['responder', { n: p.nFase, valor: Math.random() < 0.5 }],
+      inventar: () => (y.autor || Math.random() < 0.3 ? ['escribir', { n: p.nFase, texto: `Trola ${Math.floor(Math.random() * 1e9)}` }] : ['nose', { n: p.nFase }]), picar: () => ['votar', { n: p.nFase, valor: uno(p.opciones.map((_, i) => i).filter((i) => i !== y.mia)) }],
       votar: () => ['votar', { n: p.nFase, valor: uno(p.carta.opciones.filter((o) => o.id !== c.id)).id }],
       diccEscribir: () => ['escribir', { texto: `Cosa inventada número ${Math.random()}` }], linea: () => ['ordenar', { orden: [0, 1, 2, 3, 4].sort(() => Math.random() - 0.5) }], pista: () => ['intentar', Math.random() < 0.5 ? { paso: true } : { texto: 'Turrón' }] };
     d.roboLinea = d.linea;
@@ -77,7 +89,7 @@ export function automatizar(c, { retraso = 25 } = {}) {
     let r = await c.jugar(t, x);
     // Un compañero acaba de usar el 50/50: espera al estado nuevo, como haría una persona, y elige otra.
     if (!r.ok && t === 'responder' && /opción/.test(r.error)) { await espera(80); r = await c.jugar(t, { opcion: libre() }); }
-    if (!r.ok && !/fase ha cambiado|ya ha pasado|no es para ti|pausa|Ninguna|ninguna|otro equipo|Ya has/.test(r.error)) c.errores.push(`${p.fase}: ${r.error}`);
+    if (!r.ok && !/fase ha cambiado|ya ha pasado|no es para ti|No te toca|sigues en pie|pausa|Ninguna|ninguna|otro equipo|Ya has/.test(r.error)) c.errores.push(`${p.fase}: ${r.error}`);
   };
   c.alEstado = (e) => { c.vistos.push(e.juego?.fase); const n = c.cortes; actuar(e).catch((x) => { if (n === c.cortes) c.errores.push(x.message); }); }; // un corte a propósito deja acciones sin respuesta
 }

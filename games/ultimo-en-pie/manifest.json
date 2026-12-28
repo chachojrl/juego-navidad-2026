@@ -1,0 +1,31 @@
+{
+  "id": "ultimo-en-pie",
+  "nombre": "El último en pie",
+  "descripcion": "Todos contra todos: verdadero o falso. Quien falla, cae, y desde fuera puede tirar bolas de nieve a los que siguen.",
+  "minJugadores": 3,
+  "duracion": "5 a 15 minutos",
+  "ayuda": {
+    "objetivo": "Aguantar sin fallar más que nadie. Gana quien suma más puntos al acabar las mangas.",
+    "resumen": ["Sale una frase. Cada uno decide en su móvil si es verdadera o falsa.", "Quien falla o no contesta pierde una vida. Sin vidas, se apaga su casa.", "Los que han caído apuestan por quién ganará y tiran bolas de nieve.", "Cuando solo queda una persona, empieza otra manga y vuelven todos."],
+    "secciones": [
+      { "titulo": "Si sigues en pie", "puntos": ["Tu primera respuesta es la que vale: no se puede cambiar.", "Si fallan todos a la vez, se salvan todos.", "Una manga tiene 15 frases como mucho. Si al final quedan varios, ganan todos ellos."] },
+      { "titulo": "Si has caído", "puntos": ["Apuesta por alguien. Si gana la manga, sumas 10 puntos por cada persona que quedara en pie cuando apostaste, hasta 100.", "Si cae tu apuesta, puedes elegir a otra persona.", "Tienes una bola de nieve por frase. Tapa un momento la pantalla de quien elijas."] },
+      { "titulo": "Puntos", "puntos": ["10 por cada acierto y 100 por ganar una manga.", "Tus puntos se suman tal cual al ranking de la noche."] }
+    ]
+  },
+  "premios": [
+    { "id": "racha", "titulo": "Última casa encendida", "uno": "acierto seguido", "varios": "aciertos seguidos", "mejor": true },
+    { "id": "nieve", "titulo": "Mejor puntería con la nieve", "uno": "bola lanzada", "varios": "bolas lanzadas" },
+    { "id": "vidente", "titulo": "Vidente de la noche", "uno": "apuesta acertada", "varios": "apuestas acertadas" }
+  ],
+  "controles": [
+    { "id": "quitar", "etiqueta": "Quitar esta frase", "ayuda": "Se pasa a otra y nadie pierde vidas" },
+    { "id": "acortar", "etiqueta": "Que sea la última manga", "ayuda": "La partida acaba al terminar esta" }
+  ],
+  "opciones": [
+    { "id": "mangas", "etiqueta": "Mangas", "defecto": 3, "valores": [ { "valor": 1, "etiqueta": "1, muy corta" }, { "valor": 3, "etiqueta": "3" }, { "valor": 5, "etiqueta": "5" } ] },
+    { "id": "vidas", "etiqueta": "Vidas de cada uno", "defecto": 1, "valores": [ { "valor": 1, "etiqueta": "1, a la primera" }, { "valor": 2, "etiqueta": "2, para grupos pequeños" } ] },
+    { "id": "segundos", "etiqueta": "Tiempo para contestar", "defecto": 15, "valores": [ { "valor": 10, "etiqueta": "10 segundos" }, { "valor": 15, "etiqueta": "15 segundos" }, { "valor": 25, "etiqueta": "25 segundos" } ] },
+    { "id": "ritmo", "etiqueta": "Paso a la frase siguiente", "defecto": "anfitrion", "valores": [ { "valor": "anfitrion", "etiqueta": "Cuando diga el anfitrión" }, { "valor": "solo", "etiqueta": "Solo, a los 7 segundos" } ] }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "id": "pinta-y-adivina",
+  "nombre": "Pinta y adivina",
+  "descripcion": "Una persona de cada equipo dibuja la misma palabra con el dedo, a la vez. Gana el equipo que la adivine antes.",
+  "minJugadores": 4,
+  "minPorEquipo": 2,
+  "equiposAlAzar": true,
+  "duracion": "15 a 25 minutos",
+  "equipos": [
+    { "id": "estrellas", "nombre": "Estrellas", "icono": "estrella", "color": "#ffc247" },
+    { "id": "abetos", "nombre": "Abetos", "icono": "abeto", "color": "#8fe3b0" }
+  ],
+  "ayuda": {
+    "objetivo": "Adivinar la palabra antes que el otro equipo. Cada palabra vale un punto.",
+    "resumen": ["Sale una persona de cada equipo a dibujar. Las dos tienen la misma palabra.", "Dibujan a la vez en su móvil y los dibujos salen en la tele.", "Los demás escriben en su móvil lo que creen que es, tantas veces como quieran.", "La primera respuesta correcta da el punto a su equipo."],
+    "secciones": [
+      { "titulo": "Si dibujas", "puntos": ["Nada de letras ni números, ni hablar o hacer gestos.", "El reloj empieza cuando las dos personas pulsan «Ya estoy».", "Puedes deshacer el último trazo o borrarlo todo."] },
+      { "titulo": "Si adivinas", "puntos": ["Escribe, no lo digas: si lo gritas, te lo copia el otro equipo.", "Los dos dibujos están a la vista. Fíjate también en el del rival.", "Dan igual las tildes, las mayúsculas y los artículos. Si te quedas cerca, sale «Casi»."] },
+      { "titulo": "Puntos", "puntos": ["Si se acaba el tiempo, nadie se lleva el punto.", "Si empatáis al final, ganáis los dos equipos.", "Al ranking de la noche: 50 por cada palabra que adivines tú, 50 por cada una que te adivinen y 150 si gana tu equipo."] }
+    ]
+  },
+  "premios": [
+    { "id": "vista", "titulo": "Vista de lince", "uno": "dibujo adivinado", "varios": "dibujos adivinados" },
+    { "id": "artista", "titulo": "Artista de la noche", "uno": "dibujo que se entendió", "varios": "dibujos que se entendieron" },
+    { "id": "abstracto", "titulo": "Premio de arte abstracto", "uno": "dibujo que no entendió nadie", "varios": "dibujos que no entendió nadie" }
+  ],
+  "controles": [
+    { "id": "palabra", "etiqueta": "Cambiar la palabra", "ayuda": "Antes de empezar a dibujar" },
+    { "id": "dibujantes", "etiqueta": "Cambiar quién dibuja", "ayuda": "Salen otras dos personas" },
+    { "id": "acortar", "etiqueta": "Que sea la última", "ayuda": "La partida acaba tras esta palabra" }
+  ],
+  "opciones": [
+    { "id": "rondas", "etiqueta": "Palabras", "defecto": 10, "valores": [ { "valor": 6, "etiqueta": "6, partida corta" }, { "valor": 10, "etiqueta": "10" }, { "valor": 15, "etiqueta": "15, para grupos grandes" } ] },
+    { "id": "nivel", "etiqueta": "Dificultad", "defecto": "mezcla", "valores": [ { "valor": "facil", "etiqueta": "Fácil, con niños" }, { "valor": "mezcla", "etiqueta": "Mezclada" }, { "valor": "dificil", "etiqueta": "Difícil" } ] },
+    { "id": "segundos", "etiqueta": "Tiempo para dibujar", "defecto": 90, "valores": [ { "valor": 60, "etiqueta": "60 segundos" }, { "valor": 90, "etiqueta": "90 segundos" }, { "valor": 120, "etiqueta": "2 minutos" } ] }
+  ]
+}

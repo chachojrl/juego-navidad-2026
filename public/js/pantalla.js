@@ -28,6 +28,7 @@ socket.on('aviso', (t) => { const n = h('p', { class: 'aviso' }, t); document.ge
 socket.on('fuera', () => { cerrada = true; socket.disconnect(); ver(); });
 socket.on('disconnect', () => { cortado = true; ver(); });
 alUltimosSegundos((seg) => {
+  if (estado?.juego?.sinCuenta) return; // fases de paso, demasiado cortas
   sonidos.tocar('tic'); if (menosMovimiento()) return; // el reloj de abajo ya se pone en rojo
   const n = h('div', { class: 'cuenta', 'aria-hidden': 'true' }, String(seg)); document.body.appendChild(n); setTimeout(() => n.remove(), 850);
 });
