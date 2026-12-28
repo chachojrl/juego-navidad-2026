@@ -16,8 +16,8 @@ function esfera(hora, uvas) {
     s('g', { fill: 'none' }, aguja(hs * 30, 52, 11, '#0b1433'), aguja(min * 6, 80, 7, '#0b1433'), aguja(seg * 6, 88, 3, '#d02c3c')), s('circle', { r: 8, fill: '#d02c3c' }));
 }
 
-/** Monta la pantalla de campanadas en `raiz`. Con `alSalir`, el botón de salida la cierra en vez de ir a la portada. Devuelve cómo desmontarla. */
-export function campanadas(raiz, { alSalir = null } = {}) {
+/** Monta la pantalla de campanadas en `raiz`. */
+function campanadas(raiz) {
   let ajuste = 0, ensayo = null, ultimo = null, parar = null, dibujado = ''; const caja = h('div', { class: 'campanadas' }); raiz.appendChild(caja); const vista = h('div', { class: 'campanadas-vista' }); caja.appendChild(vista);
   const objetivo = () => ensayo ?? globalThis.fiesta(new Date(Date.now() + ajuste)).medianoche;
   const cielo = (loco) => { if (parar) parar(); parar = fuegos(caja, loco ? { ritmo: 260, fuerza: 1 } : { ritmo: 2600, fuerza: 0.55 }); };
@@ -41,9 +41,8 @@ export function campanadas(raiz, { alSalir = null } = {}) {
         h('button', { type: 'button', class: 'mini', 'data-k': 'son', 'aria-pressed': String(sonidos.activo), onclick: () => { sonidos.alternar(); tic(); } }, icono(sonidos.activo ? 'sonido' : 'silencio'), sonidos.activo ? 'Con sonido' : 'Sin sonido'),
         ensayo === null && m.fase === 'espera' && [h('button', { type: 'button', class: 'mini', 'data-k': 'menos', 'aria-label': '−1 s, atrasar el reloj', onclick: cambiar(() => { ajuste -= 1000; }) }, '−1 s'), h('button', { type: 'button', class: 'mini', 'data-k': 'mas', 'aria-label': '+1 s, adelantar el reloj', onclick: cambiar(() => { ajuste += 1000; }) }, '+1 s'), ajuste !== 0 && h('span', { class: 'nota', role: 'status', 'data-k': 'aj' }, `${Math.abs(ajuste / 1000)} s ${ajuste > 0 ? 'adelantado' : 'atrasado'}`)],
         document.fullscreenEnabled && !document.fullscreenElement && h('button', { type: 'button', class: 'mini', 'data-k': 'pc', onclick: () => document.documentElement.requestFullscreen().catch(() => {}) }, 'Pantalla completa'),
-        alSalir ? h('button', { type: 'button', class: 'mini', 'data-k': 'sal', onclick: alSalir }, 'Volver al tablero') : h('a', { class: 'mini', 'data-k': 'sal', href: '/' }, 'Ir a los juegos')));
+        h('a', { class: 'mini', 'data-k': 'sal', href: '/' }, 'Ir a los juegos')));
   }
-  const marca = setInterval(tic, 100); document.addEventListener('fullscreenchange', tic); tic();
-  return () => { clearInterval(marca); document.removeEventListener('fullscreenchange', tic); if (parar) parar(); caja.remove(); };
+  setInterval(tic, 100); document.addEventListener('fullscreenchange', tic); tic();
 }
-const pagina = document.getElementById('campanadas'); if (pagina) campanadas(pagina);
+campanadas(document.getElementById('campanadas'));

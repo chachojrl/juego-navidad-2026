@@ -7,8 +7,6 @@ import { icono } from './iconos.js';
 import { avatar } from './avatares.js';
 import { nieve } from './nieve.js';
 import { fuegos } from './fuegos.js';
-import { campanadas } from './campanadas.js';
-import { momento, faltan, aviso } from './uvas.js';
 import { pueblo, presentacion } from './pueblo.js';
 import { vistaGala, efectoGala } from './gala.js';
 
@@ -27,18 +25,9 @@ socket.on('estado', (e) => {
   if (e.sala.estado !== 'jugando') { clearTimeout(presenta); presenta = null; }
   ponerTiempo(e.sala.tiempo); ver(); });
 socket.on('efecto', (e) => { if (efectoGala(e, true)) return; if (vista && vista.efecto) vista.efecto(e); });
-const avisar = (t, ms = 6000) => { const n = h('p', { class: 'aviso' }, t); document.getElementById('avisos').appendChild(n); setTimeout(() => n.remove(), ms); };
-socket.on('aviso', (t) => avisar(t));
-// En Nochevieja: fuegos en la sala de espera, avisos según se acercan las doce y las campanadas encima del tablero, sin salir de la página.
-let cohetes = null, uvas = null, dif = null, minuto = null;
+socket.on('aviso', (t) => { const n = h('p', { class: 'aviso' }, t); document.getElementById('avisos').appendChild(n); setTimeout(() => n.remove(), 6000); });
+let cohetes = null; // en Nochevieja, fuegos en vez de nieve mientras se espera
 const deFiesta = (activa) => { const f = globalThis.fiesta().nochevieja; nieve(activa && !f); if (activa && f && !cohetes) cohetes = fuegos(); if (!(activa && f) && cohetes) { cohetes(); cohetes = null; } };
-const verUvas = (si) => { if (si && !uvas) uvas = campanadas(document.body, { alSalir: () => verUvas(false) }); if (!si && uvas) { uvas(); uvas = null; } raiz.inert = !!uvas; ver(); };
-setInterval(() => {
-  const f = globalThis.fiesta(), ahora = Date.now() - f.medianoche; if (!f.nochevieja) return; const t = dif !== null && aviso(dif, ahora); if (t) { avisar(t, 15000); sonidos.tocar('cuarto'); }
-  if (dif !== null && dif < -60000 && ahora >= -60000 && momento(ahora).fase === 'espera' && estado && !estado.juego && !uvas) verUvas(true); // si nadie está jugando, salen solas en el último minuto
-  dif = ahora; const m = f.nuevo ? 'ya' : faltan(-ahora); if (m !== minuto) { minuto = m; ver(); }
-}, 1000);
-const botonUvas = () => { const f = globalThis.fiesta(); return f.nochevieja && !(f.nuevo && estado?.juego) && (!estado?.juego || f.medianoche - Date.now() < 30 * 60000) && h('button', { type: 'button', class: 'mini pie-uvas', 'data-k': 'uvas', onclick: () => verUvas(true) }, f.nuevo ? f.saludo : estado?.juego ? 'Campanadas' : `Campanadas: faltan ${faltan(f.medianoche - Date.now())}`); };
 socket.on('fuera', () => { cerrada = true; socket.disconnect(); ver(); });
 socket.on('disconnect', () => { cortado = true; ver(); });
 alUltimosSegundos((seg) => {
@@ -54,7 +43,7 @@ async function preparar(id) {
     const m = await import(`/juegos/${id}/tele.js`); vista = m.crearVista({ sonidos, confeti, menosMovimiento, repintar: ver }); vistaDe = id; ver();
   } catch (x) { console.error(x); } finally { cargando = null; }
 }
-const pie = () => h('footer', { class: 'tele-pie', 'data-k': 'pie' }, h('span', null, 'Entra en ', h('strong', null, `${url.replace(/^https?:\/\//, '')}`), ' con el código ', h('strong', { class: 'codigo' }, codigo)), reloj(), botonUvas(),
+const pie = () => h('footer', { class: 'tele-pie', 'data-k': 'pie' }, h('span', null, 'Entra en ', h('strong', null, `${url.replace(/^https?:\/\//, '')}`), ' con el código ', h('strong', { class: 'codigo' }, codigo)), reloj(),
   h('button', { type: 'button', class: 'mini', 'aria-pressed': String(sonidos.activo), onclick: () => { sonidos.alternar(); ver(); } }, icono(sonidos.activo ? 'sonido' : 'silencio'), sonidos.activo ? 'Con sonido' : 'Sin sonido'),
   document.fullscreenEnabled && !document.fullscreenElement && h('button', { type: 'button', class: 'mini', onclick: () => document.documentElement.requestFullscreen().catch(() => {}) }, 'Pantalla completa'));
 document.addEventListener('fullscreenchange', ver);

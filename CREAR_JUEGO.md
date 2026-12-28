@@ -33,6 +33,7 @@ Solo la carpeta `cliente/` es accesible desde el navegador. No pongas ahí respu
 - `ayuda` (muy recomendable): `{ "objetivo": "...", "resumen": ["..."], "secciones": [{ "titulo": "...", "puntos": ["..."] }] }`. Sale en la sala, en la tele antes de empezar y en el botón **?**.
 - `controles` (opcional): botones propios para el anfitrión, `[{ "id", "etiqueta", "ayuda" }]`. Necesitan los métodos `getHostControls` y `onHostAction`.
 - `premios` (opcional): premios para la gala final, `[{ "id", "titulo", "uno", "varios" }]`. `uno` y `varios` son la unidad («acierto», «aciertos»). Se suman los de todas las partidas; con `"mejor": true` cuenta solo la mejor. Lo que ha hecho cada persona se entrega en `getResults().meritos`.
+- `duracionCorta` (opcional): para la tarjeta del juego, como `"15-20 min"`. Si además pones un dibujo en `cliente/icono.svg` (160 × 90, con fondo), sale en la tarjeta. La sala agrupa sola los juegos: con `equipos`, en «Por equipos»; sin ellos, en «Todos contra todos».
 - `equipos` (opcional): `[{ "id", "nombre", "icono" }]`. Si existe, la sala muestra el selector de equipo y el anfitrión puede mover gente. `minPorEquipo` fija el mínimo por equipo. Los iconos están en `public/js/iconos.js`. Con `"color": "#ffc247"` (claro, porque lleva texto oscuro encima) das color a cada equipo en la sala. Con `"equiposAlAzar": true` el anfitrión puede repartirlos por sorteo.
 
 ## Contrato del servidor

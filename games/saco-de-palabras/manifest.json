@@ -6,6 +6,7 @@
   "minPorEquipo": 2,
   "equiposAlAzar": true,
   "duracion": "Unos 25 minutos",
+  "duracionCorta": "25 min",
   "equipos": [
     { "id": "estrellas", "nombre": "Estrellas", "icono": "estrella", "color": "#ffc247" },
     { "id": "abetos", "nombre": "Abetos", "icono": "abeto", "color": "#8fe3b0" }

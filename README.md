@@ -46,13 +46,13 @@ Verás un QR y varias direcciones. **No cierres esa ventana** en toda la noche.
 1. En tu móvil u ordenador, abre la dirección «Para todos» y pulsa **Crear sala**. Quien la crea es el anfitrión y elige el juego.
 2. Los demás escanean el QR de la sala o escriben la dirección y el código de 5 letras.
 3. En el ordenador o la tele, abre la misma dirección, pulsa **Solo mostrar el tablero** y escribe el código. Enseña el tablero y los resultados, pero no juega ni cuenta como jugador. Puede ser el mismo ordenador que hace de servidor (`http://localhost:3000`).
-4. Cada uno elige equipo (menos en Duelo de generaciones, el anfitrión también puede repartirlos al azar) y el anfitrión pulsa **Empezar la partida**.
+4. Cada uno elige equipo, si el juego va por equipos (menos en Duelo de generaciones, el anfitrión también puede repartirlos al azar) y el anfitrión pulsa **Empezar la partida**.
 
 El botón **?** explica el objetivo y las reglas en cualquier momento.
 
-El botón de la corona abre los controles del anfitrión: pausar, saltar fase, dar 30 segundos, los controles propios de cada juego (cambiar la pregunta, ir más despacio, acortar la partida…), mover o expulsar jugadores, dar el mando a otra persona y cerrar la sala. El anfitrión juega sin ventaja: no ve nada oculto, sus cambios se anuncian a todos y, si salta una fase en la que alguien está jugando, quedan 5 segundos para terminar.
+El botón de la corona abre los controles del anfitrión: pausar, saltar fase, dar 30 segundos, los controles propios de cada juego (cambiar la pregunta, ir más despacio, acortar la partida…), mover o expulsar jugadores, dar el mando a otra persona y cerrar la sala. En la sala de espera, lo de las personas está en **Gestionar**. El anfitrión juega sin ventaja: no ve nada oculto, sus cambios se anuncian a todos y, si salta una fase en la que alguien está jugando, quedan 5 segundos para terminar.
 
-Antes de empezar también elige los ajustes. En Duelo de generaciones son la duración, el tiempo para pensar, qué pruebas salen, si hay apuestas y el **paso entre pruebas**: automático o «Cuando diga el anfitrión», que deja las respuestas en pantalla hasta que pulse **Continuar**. El sonido empieza apagado; se activa con el altavoz.
+Los juegos salen en tarjetas, por equipos o todos contra todos; con **Cambiar de juego** se vuelven a ver. Antes de empezar también puede abrir los **Ajustes de la partida**. En Duelo de generaciones son la duración, el tiempo para pensar, qué pruebas salen, si hay apuestas y el **paso entre pruebas**: automático o «Cuando diga el anfitrión», que deja las respuestas en pantalla hasta que pulse **Continuar**. El sonido empieza apagado; se activa con el altavoz.
 
 Cada persona recibe un dibujo navideño al entrar y puede cambiarlo en la sala, en **Cambiar mi dibujo**. En la tele, cada una es una casa del pueblo nevado: la ventana se enciende mientras está conectada.
 
@@ -211,14 +211,13 @@ Para el amigo invisible. En la portada, pulsa **La ruleta de los regalos** (o ab
 
 Los nombres se guardan en ese navegador y con esa dirección, así que siguen ahí si recargas. No hace falta crear una sala.
 
-## Nochevieja y las campanadas
+## Decoración de Nochevieja
 
 Del 26 de diciembre al 6 de enero la web se viste sola de Nochevieja: cielo azul, fuegos artificiales y otros saludos. Depende de la fecha de cada dispositivo y no hay que tocar nada.
 
-En la portada, **Las campanadas** (o `http://localhost:3000/campanadas`) enseña la cuenta atrás en un reloj cuyas horas son doce uvas. Suenan los cuartos, que no se comen, y después una campanada cada tres segundos. Al terminar, fuegos y feliz año.
+Si algún día no tenéis tele para las uvas, `http://localhost:3000/campanadas` enseña la cuenta atrás en un reloj cuyas horas son doce uvas. Suenan los cuartos, que no se comen, y después una campanada cada tres segundos. Al terminar, fuegos y feliz año.
 
 - Pulsa **Ensayar** para probarlo entero en un minuto, y activa el sonido antes de las doce.
-- En la tele de la sala está el mismo botón abajo, para abrirlas sin salir del tablero. Avisa cuando falta una hora, 30, 15 y 5 minutos, y en el último minuto las campanadas salen solas si nadie está jugando.
 - Usa la hora del ordenador. Si las sigues también por televisión, la emisión puede llegar con unos segundos de retraso: ajústalo con **−1 s** y **+1 s**, que valen hasta que cierres esa pantalla.
 
 ## Configuración (.env)

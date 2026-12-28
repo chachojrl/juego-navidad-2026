@@ -4,6 +4,7 @@
   "descripcion": "Todos contra todos: verdadero o falso. Quien falla, cae, y desde fuera puede tirar bolas de nieve a los que siguen.",
   "minJugadores": 3,
   "duracion": "5 a 15 minutos",
+  "duracionCorta": "5-15 min",
   "ayuda": {
     "objetivo": "Aguantar sin fallar más que nadie. Gana quien suma más puntos al acabar las mangas.",
     "resumen": ["Sale una frase. Cada uno decide en su móvil si es verdadera o falsa.", "Quien falla o no contesta pierde una vida. Sin vidas, se apaga su casa.", "Los que han caído apuestan por quién ganará y tiran bolas de nieve.", "Cuando solo queda una persona, empieza otra manga y vuelven todos."],

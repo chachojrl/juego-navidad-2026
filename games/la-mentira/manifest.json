@@ -4,6 +4,7 @@
   "descripcion": "Una pregunta rara, una respuesta verdadera y un montón de mentiras vuestras. ¿Quién pica?",
   "minJugadores": 3,
   "duracion": "15 a 25 minutos",
+  "duracionCorta": "15-25 min",
   "ayuda": {
     "objetivo": "Encontrar la respuesta verdadera y colar tus mentiras a los demás. Gana quien suma más puntos.",
     "resumen": ["Sale una frase a medias, rara pero real.", "Unos cuantos se inventan un final creíble. Los demás pueden escribir el de verdad, si lo saben.", "Se mezclan las mentiras con la verdad y cada uno vota.", "Se descubre quién ha engañado a quién."],

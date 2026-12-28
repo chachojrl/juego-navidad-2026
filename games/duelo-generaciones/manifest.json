@@ -5,6 +5,7 @@
   "minJugadores": 2,
   "minPorEquipo": 1,
   "duracion": "35 a 45 minutos (la mitad en modo corto)",
+  "duracionCorta": "35-45 min",
   "equipos": [
     {
       "id": "jovenes",

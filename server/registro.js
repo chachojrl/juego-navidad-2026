@@ -12,6 +12,7 @@ export function validarManifiesto(m, carpeta) {
   exigir(m && typeof m === 'object', 'manifest.json no es un objeto');
   exigir(m.id === carpeta, `"id" debe coincidir con la carpeta (${carpeta})`);
   for (const c of ['nombre', 'descripcion', 'duracion']) exigir(typeof m[c] === 'string' && m[c], `falta "${c}"`);
+  exigir(m.duracionCorta === undefined || (typeof m.duracionCorta === 'string' && m.duracionCorta.length <= 14), '"duracionCorta" debe ser un texto de 14 letras como mucho');
   exigir(Number.isInteger(m.minJugadores) && m.minJugadores >= 1, '"minJugadores" debe ser un entero positivo');
   m.opciones ??= [];
   exigir(Array.isArray(m.opciones), '"opciones" debe ser una lista');
@@ -68,6 +69,7 @@ export async function cargarJuegos(dir, registrar = console) {
       for (const f of ['servidor.js', 'cliente/jugador.js', 'cliente/tele.js', 'cliente/estilos.css']) {
         exigir(fs.existsSync(path.join(base, f)), `falta ${f}`);
       }
+      manifiesto.icono = fs.existsSync(path.join(base, 'cliente/icono.svg'));
       const contenido = {};
       const dc = path.join(base, 'contenido');
       if (fs.existsSync(dc)) {
