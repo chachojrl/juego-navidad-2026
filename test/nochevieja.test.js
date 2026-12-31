@@ -6,10 +6,11 @@ const fin = (l, ms = 80000) => hasta(() => l.every((c) => c.estado?.juego?.fase 
 /** Qué no puede llegar nunca a un móvil o a la tele antes de tiempo, en cada juego. Se mira con el servidor aún en la misma fase. */
 const FUGA = {
   'ultimo-en-pie': (e) => e.juego.fase === 'frase' && (e.juego.resultado || JSON.stringify(e.juego).includes('verdad')),
+  'quien-de-nosotros': (e) => e.juego.fase === 'elige' && (e.juego.resultado || JSON.stringify([e.juego, e.yo?.juego]).includes('votos')),
   'la-mentira': (e, S, contenido) => ['inventar', 'picar'].includes(e.juego.fase) && (JSON.stringify([e.juego, e.yo?.juego]).includes(contenido.preguntas.find((p) => p.id === S.pregunta).explica) || e.juego.opciones?.some((o) => 'verdad' in o || 'autor' in o)),
   'pinta-y-adivina': (e, S, contenido) => ['lapices', 'pintar'].includes(e.juego.fase) && !e.yo?.juego.dibuja && JSON.stringify([e.juego, e.yo?.juego]).includes(`"${contenido.palabras.find((p) => p.id === S.palabra).texto}"`),
 };
-const CASOS = [['ultimo-en-pie', 3, { mangas: 3 }], ['ultimo-en-pie', 30, { mangas: 3 }], ['la-mentira', 3, { rondas: 5 }], ['la-mentira', 30, { rondas: 5 }], ['pinta-y-adivina', 4, { rondas: 6 }], ['pinta-y-adivina', 30, { rondas: 6 }]];
+const CASOS = [['quien-de-nosotros', 3, { rondas: 10 }], ['quien-de-nosotros', 30, { rondas: 10, caras: 0 }], ['quien-de-nosotros', 20, { rondas: 15 }], ['ultimo-en-pie', 3, { mangas: 3 }], ['ultimo-en-pie', 30, { mangas: 3 }], ['la-mentira', 3, { rondas: 5 }], ['la-mentira', 30, { rondas: 5 }], ['pinta-y-adivina', 4, { rondas: 6 }], ['pinta-y-adivina', 30, { rondas: 6 }]];
 describe('juegos de Nochevieja con bots', { concurrency: 3 }, () => {
 for (const [juego, n, opciones] of CASOS) test(`${juego}: partida completa con ${n} jugadores`, async () => {
   const a = await servidor({ aceleracion: 25 }); const l = await salaDe(a.url, n, { juego, opciones }); const tele = new Cliente(a.url); const fugas = [];
@@ -21,8 +22,8 @@ for (const [juego, n, opciones] of CASOS) test(`${juego}: partida completa con $
     assert.ok((await l[0].mandar('empezar')).ok); await fin(l); for (const c of l) assert.deepEqual(c.errores, []); assert.deepEqual(fugas, []); assert.equal(l[0].estado.sala.jugadas, 1); assert.ok(l[0].estado.sala.jugadores.some((j) => j.puntos > 0));
   } finally { [tele, ...l].forEach((c) => c.cortar()); await a.cerrar(); }
 });
-for (const [juego, fase] of [['ultimo-en-pie', 'veredicto'], ['la-mentira', 'picar'], ['pinta-y-adivina', 'pintar']]) test(`${juego}: reinicio del servidor y cortes a mitad`, async () => {
-  const dirDatos = carpeta(); let a = await servidor({ aceleracion: 20, dirDatos }); const l = await salaDe(a.url, 6, { juego, opciones: juego === 'ultimo-en-pie' ? {} : { rondas: juego === 'la-mentira' ? 5 : 6 } });
+for (const [juego, fase] of [['quien-de-nosotros', 'elige'], ['ultimo-en-pie', 'veredicto'], ['la-mentira', 'picar'], ['pinta-y-adivina', 'pintar']]) test(`${juego}: reinicio del servidor y cortes a mitad`, async () => {
+  const dirDatos = carpeta(); let a = await servidor({ aceleracion: 20, dirDatos }); const l = await salaDe(a.url, 6, { juego, opciones: juego === 'ultimo-en-pie' ? {} : juego === 'quien-de-nosotros' ? { rondas: 25 } : { rondas: juego === 'la-mentira' ? 5 : 6 } });
   try {
     l.forEach((c) => automatizar(c)); await l[0].mandar('empezar'); await hasta(() => l[0].estado.juego?.fase === fase);
     await a.cerrar(); a = await servidor({ aceleracion: 20, dirDatos }); assert.equal(a.recuperadas, 1); l.forEach((c) => { c.url = a.url; c.estado = null; c.cortar(); }); for (const c of l) assert.ok((await c.volver()).ok); await hasta(() => l.every((c) => c.estado?.sala.pausa === 'reinicio')); await l[0].mandar('reanudar');

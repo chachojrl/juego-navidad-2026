@@ -9,6 +9,7 @@ Quien crea la sala elige a qué se juega, y puede cambiar entre partidas sin per
 - **¿Quién lo dijo?**: cada uno responde en secreto a preguntas sobre su vida y los equipos adivinan de quién es cada respuesta (de 4 a 30 personas, 15 a 25 minutos).
 - **Código Nochebuena**: el capitán da una pista de una palabra y su equipo busca las suyas en un tablero de 25, sin tocar el carbón (de 4 a 30 personas, 15 a 20 minutos por tablero).
 - **El último en pie**: verdadero o falso para todos a la vez; quien falla cae y su casa se apaga en la tele (de 3 a 30 personas, unos 5 minutos por manga).
+- **¿Quién de nosotros?**: sale una pregunta sobre la familia y todos votan a la vez a quién le pega más; puntúa coincidir con la mayoría (de 3 a 30 personas, 5 a 10 minutos).
 - **La mentira**: inventáis finales falsos para una pregunta rara y hay que encontrar el verdadero (de 3 a 30 personas, 15 a 25 minutos).
 - **Pinta y adivina**: una persona de cada equipo dibuja la misma palabra a la vez y gana el equipo que la adivine antes (de 4 a 30 personas, 15 a 25 minutos).
 
@@ -188,6 +189,14 @@ Las 581 palabras están en `games/codigo-nochebuena/contenido/palabras.json`: da
 4. Gana la manga quien quede en pie y en la siguiente vuelven todos.
 
 Cada acierto vale 10 puntos y ganar una manga, 100. En los ajustes se eligen las mangas, las vidas, el tiempo por frase y si pasa de frase el anfitrión o sola. Hay 169 frases en `games/ultimo-en-pie/contenido/frases.json`. Es buen juego para empezar, porque no hacen falta equipos.
+
+## Cómo se juega a ¿Quién de nosotros?
+
+1. Sale una pregunta, como «¿Quién se dormiría en plena película?», y seis caras de la sala. Se van turnando.
+2. Todos votan a la vez, en unos 12 segundos. El voto es secreto: solo se ve cuántos tiene cada cara.
+3. Quien vota a la persona más votada gana 100 puntos; quien vota a la segunda, 50. La última pregunta vale doble.
+
+Al acabar, cada uno ve en su móvil para qué lo ha elegido la familia. Es el juego más rápido y luce más con las fotos de cada uno. En los ajustes se eligen las preguntas, cuántas caras salen (o todo el mundo), el tiempo y si pasa solo o cuando diga el anfitrión. Hay 118 preguntas en `games/quien-de-nosotros/contenido/preguntas.json`; puedes añadir las vuestras.
 
 ## Cómo se juega a La mentira
 

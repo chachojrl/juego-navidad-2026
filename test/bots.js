@@ -82,6 +82,7 @@ export function automatizar(c, { retraso = 25 } = {}) {
     const d = { tutorial: () => ['listo'], elegir: () => ['votar', { valor: uno(p.atacables) }], apuesta: () => ['votar', { valor: 0 }], dueloPrediccion: () => ['votar', { valor: uno(['jovenes', 'mayores']) }],
       escribir: () => ['escribir', { palabras: Array.from({ length: y.escribe.cuantas }, () => `Cosa ${Math.floor(Math.random() * 1e6)}`) }], preparar: () => ['listo'], lapices: () => ['listo', { n: p.nFase }], frase: () => ['responder', { n: p.nFase, valor: Math.random() < 0.5 }],
       inventar: () => (y.autor || Math.random() < 0.3 ? ['escribir', { n: p.nFase, texto: `Trola ${Math.floor(Math.random() * 1e9)}` }] : ['nose', { n: p.nFase }]), picar: () => ['votar', { n: p.nFase, valor: uno(p.opciones.map((_, i) => i).filter((i) => i !== y.mia)) }],
+      elige: () => ['elegir', { n: p.nFase, valor: uno(p.caras).id }],
       votar: () => ['votar', { n: p.nFase, valor: uno(p.carta.opciones.filter((o) => o.id !== c.id)).id }],
       diccEscribir: () => ['escribir', { texto: `Cosa inventada número ${Math.random()}` }], linea: () => ['ordenar', { orden: [0, 1, 2, 3, 4].sort(() => Math.random() - 0.5) }], pista: () => ['intentar', Math.random() < 0.5 ? { paso: true } : { texto: 'Turrón' }] };
     d.roboLinea = d.linea;

@@ -1,0 +1,30 @@
+{
+  "id": "quien-de-nosotros",
+  "nombre": "¿Quién de nosotros?",
+  "descripcion": "Todos contra todos: sale una pregunta sobre la familia y cada uno vota en secreto a quien le pega más. Puntúa quien coincide con la mayoría.",
+  "minJugadores": 3,
+  "duracion": "5 a 10 minutos",
+  "duracionCorta": "5-10 min",
+  "ayuda": {
+    "objetivo": "Votar a la misma persona que la mayoría. Gana quien suma más puntos.",
+    "resumen": ["Sale una pregunta, como «¿Quién se dormiría en plena película?», y unas cuantas caras.", "Vota deprisa a quien más le pegue. También te puedes votar a ti.", "Se ve quién ha salido elegido y pasáis a la siguiente."],
+    "secciones": [
+      { "titulo": "Los votos", "puntos": ["El voto es secreto: solo se ve cuántos tiene cada cara, nunca de quién son.", "Puedes cambiarlo hasta que hayan votado todos o se acabe el tiempo.", "Las caras se van turnando para que salga todo el mundo."] },
+      { "titulo": "Puntos", "puntos": ["100 si votas a la persona más votada. Si hay empate, valen todas las empatadas.", "50 si votas a la segunda, siempre que tenga al menos dos votos.", "Si no coinciden ni dos votos, no puntúa nadie.", "La última pregunta vale el doble.", "Al ranking de la noche va la mitad de tus puntos."] }
+    ]
+  },
+  "premios": [
+    { "id": "coronas", "titulo": "La cara más votada", "uno": "vez elegida", "varios": "veces elegida" },
+    { "id": "sintonia", "titulo": "Quien mejor conoce a la familia", "uno": "voto con la mayoría", "varios": "votos con la mayoría" }
+  ],
+  "controles": [
+    { "id": "quitar", "etiqueta": "Cambiar la pregunta", "ayuda": "Sale otra y esta no cuenta" },
+    { "id": "acortar", "etiqueta": "Que sea la última", "ayuda": "La partida acaba tras esta pregunta, que vale doble" }
+  ],
+  "opciones": [
+    { "id": "rondas", "etiqueta": "Preguntas", "defecto": 15, "valores": [ { "valor": 10, "etiqueta": "10" }, { "valor": 15, "etiqueta": "15" }, { "valor": 25, "etiqueta": "25" } ] },
+    { "id": "caras", "etiqueta": "Caras en cada pregunta", "defecto": 6, "valores": [ { "valor": 4, "etiqueta": "4, rapidísimo" }, { "valor": 6, "etiqueta": "6" }, { "valor": 0, "etiqueta": "Todo el mundo" } ] },
+    { "id": "segundos", "etiqueta": "Tiempo para votar", "defecto": 12, "valores": [ { "valor": 8, "etiqueta": "8 segundos" }, { "valor": 12, "etiqueta": "12 segundos" }, { "valor": 20, "etiqueta": "20 segundos" } ] },
+    { "id": "ritmo", "etiqueta": "Paso a la pregunta siguiente", "defecto": "solo", "valores": [ { "valor": "solo", "etiqueta": "Solo, a los 6 segundos" }, { "valor": "anfitrion", "etiqueta": "Cuando diga el anfitrión" } ] }
+  ]
+}
