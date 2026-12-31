@@ -9,6 +9,7 @@ Quien crea la sala elige a qué se juega, y puede cambiar entre partidas sin per
 - **¿Quién lo dijo?**: cada uno responde en secreto a preguntas sobre su vida y los equipos adivinan de quién es cada respuesta (de 4 a 30 personas, 15 a 25 minutos).
 - **Código Nochebuena**: el capitán da una pista de una palabra y su equipo busca las suyas en un tablero de 25, sin tocar el carbón (de 4 a 30 personas, 15 a 20 minutos por tablero).
 - **El último en pie**: verdadero o falso para todos a la vez; quien falla cae y su casa se apaga en la tele (de 3 a 30 personas, unos 5 minutos por manga).
+- **Bingo familiar**: cada uno lleva su cartón en el móvil y la tele saca las bolas del bombo; para todas las edades (de 2 a 30 personas, 6 a 10 minutos por cartón).
 - **¿Quién de nosotros?**: sale una pregunta sobre la familia y todos votan a la vez a quién le pega más; puntúa coincidir con la mayoría (de 3 a 30 personas, 5 a 10 minutos).
 - **La mentira**: inventáis finales falsos para una pregunta rara y hay que encontrar el verdadero (de 3 a 30 personas, 15 a 25 minutos).
 - **Pinta y adivina**: una persona de cada equipo dibuja la misma palabra a la vez y gana el equipo que la adivine antes (de 4 a 30 personas, 15 a 25 minutos).
@@ -189,6 +190,14 @@ Las 581 palabras están en `games/codigo-nochebuena/contenido/palabras.json`: da
 4. Gana la manga quien quede en pie y en la siguiente vuelven todos.
 
 Cada acierto vale 10 puntos y ganar una manga, 100. En los ajustes se eligen las mangas, las vidas, el tiempo por frase y si pasa de frase el anfitrión o sola. Hay 169 frases en `games/ultimo-en-pie/contenido/frases.json`. Es buen juego para empezar, porque no hacen falta equipos.
+
+## Cómo se juega al Bingo familiar
+
+1. Cada uno recibe un cartón de 15 números y puede cambiarlo antes de empezar.
+2. La tele saca una bola cada 7 segundos. Quien tenga el número lo toca en su móvil.
+3. Al completar una fila se pulsa **¡Línea!** (100 puntos) y al completar el cartón, **¡Bingo!** (300 puntos). El juego lo comprueba; equivocarse no penaliza.
+
+Con **Que se marque solo**, el cartón se rellena sin ayuda, pero hay que cantar. El anfitrión puede ir más despacio o más deprisa desde la corona. Si en la tele activas el sonido, el ordenador canta los números en voz alta cuando tiene una voz en español instalada. En `games/bingo/contenido/apodos.json` se cambian los apodos, como «los dos patitos».
 
 ## Cómo se juega a ¿Quién de nosotros?
 

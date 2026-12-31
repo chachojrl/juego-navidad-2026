@@ -56,6 +56,13 @@ export function automatizar(c, { retraso = 25 } = {}) {
     if (p?.continuar && !['revelar', 'lapices'].includes(p.fase) && e.sala.anfitrionId === c.id && !e.sala.pausa && ultima !== p.nFase) { ultima = p.nFase; await espera(retraso); if (!c.quieto) await c.mandar('saltar'); return; } // el anfitrión da paso
     // «El último en pie»: quien ha caído apuesta y tira nieve.
     if (p?.fase === 'frase' && y && !y.vive && !e.sala.pausa && ultima !== p.nFase) { ultima = p.nFase; await espera(retraso * Math.random()); const v = Object.keys(p.vidas); if (c.quieto || !v.length) return; const r = [!y.apuesta && await c.jugar('apostar', { valor: uno(v) }), await c.jugar('bola', { valor: uno(v) })]; for (const x of r) if (x && !x.ok && !/ya|Ya|fase ha cambiado|pausa|sigues en pie|son para/.test(x.error)) c.errores.push(`frase: ${x.error}`); return; }
+    // «Bingo»: la mitad deja que se marque solo; todos cantan en cuanto pueden.
+    if (['bola', 'cantado'].includes(p?.fase) && y?.carton && !e.sala.pausa) {
+      const k = `${p.nFase}:${y.marcas.length}:${y.solo}`; if (ultima === k) return; ultima = k; await espera(retraso * Math.random()); if (c.quieto) return; const r = p.ronda; const tiene = (l) => l.every((n) => y.marcas.includes(n)); const falta = y.carton.flat().find((n) => p.salidas.includes(n) && !y.marcas.includes(n));
+      const que = tiene(y.carton.flat()) ? 'bingo' : !p.hayLinea && y.carton.some(tiene) ? 'linea' : null; c.manual ??= Math.random() < 0.5;
+      const x = !y.solo && !c.manual ? await c.jugar('solo', { r, si: true }) : falta ? await c.jugar('marcar', { r, numero: falta, si: true }) : que && !y.hasCantado && (!p.canto || p.canto.tipo === que) ? await c.jugar('cantar', { r, que }) : { ok: true };
+      if (!x.ok && !/fase ha cambiado|ya ha pasado|pausa|ya está cantada|Espera un momento|Ya la has/.test(x.error)) c.errores.push(`bingo: ${x.error}`); return;
+    }
     if (!p || !y?.puede || y.hecho || e.sala.pausa) return;
     const clave = p.casillas ? `${p.nFase}:${p.n}` : `${p.fase}:${p.nFase}`; if (ultima === clave) return;
     if (p.casillas) { // «Código Nochebuena»: cada paso tiene su número y todo el equipo vota lo mismo
@@ -82,6 +89,7 @@ export function automatizar(c, { retraso = 25 } = {}) {
     const d = { tutorial: () => ['listo'], elegir: () => ['votar', { valor: uno(p.atacables) }], apuesta: () => ['votar', { valor: 0 }], dueloPrediccion: () => ['votar', { valor: uno(['jovenes', 'mayores']) }],
       escribir: () => ['escribir', { palabras: Array.from({ length: y.escribe.cuantas }, () => `Cosa ${Math.floor(Math.random() * 1e6)}`) }], preparar: () => ['listo'], lapices: () => ['listo', { n: p.nFase }], frase: () => ['responder', { n: p.nFase, valor: Math.random() < 0.5 }],
       inventar: () => (y.autor || Math.random() < 0.3 ? ['escribir', { n: p.nFase, texto: `Trola ${Math.floor(Math.random() * 1e9)}` }] : ['nose', { n: p.nFase }]), picar: () => ['votar', { n: p.nFase, valor: uno(p.opciones.map((_, i) => i).filter((i) => i !== y.mia)) }],
+      reparto: () => ['listo', { r: p.ronda }],
       elige: () => ['elegir', { n: p.nFase, valor: uno(p.caras).id }],
       votar: () => ['votar', { n: p.nFase, valor: uno(p.carta.opciones.filter((o) => o.id !== c.id)).id }],
       diccEscribir: () => ['escribir', { texto: `Cosa inventada número ${Math.random()}` }], linea: () => ['ordenar', { orden: [0, 1, 2, 3, 4].sort(() => Math.random() - 0.5) }], pista: () => ['intentar', Math.random() < 0.5 ? { paso: true } : { texto: 'Turrón' }] };

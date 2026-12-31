@@ -1,0 +1,31 @@
+{
+  "id": "bingo",
+  "nombre": "Bingo familiar",
+  "descripcion": "Para todas las edades: cada uno lleva su cartón en el móvil y la tele saca las bolas del bombo. Hay que cantar línea y bingo.",
+  "minJugadores": 2,
+  "duracion": "6 a 10 minutos por cartón",
+  "duracionCorta": "6-10 min",
+  "ayuda": {
+    "objetivo": "Completar tu cartón y cantar bingo antes que nadie. Gana quien suma más puntos.",
+    "resumen": ["Cada uno tiene un cartón con 15 números en su móvil.", "La tele va sacando bolas. Toca los números que tengas.", "Al completar una fila, pulsa ¡Línea! Al completar todo, pulsa ¡Bingo!"],
+    "secciones": [
+      { "titulo": "El cartón", "puntos": ["Antes de empezar puedes cambiarlo por otro las veces que quieras.", "Si te cuesta seguir las bolas, activa «Que se marque solo». Aun así, tendrás que cantar tú.", "Si marcas uno por error, tócalo otra vez."] },
+      { "titulo": "Cantar", "puntos": ["El juego comprueba tu cartón. Si te has equivocado, te dice qué número falta por salir y sigues jugando.", "Cuando alguien canta hay unos segundos por si alguien más lo tiene. Todos ganan lo mismo.", "Solo hay una línea por cartón. Con el bingo se acaba."] },
+      { "titulo": "Puntos", "puntos": ["100 por la línea y 300 por el bingo.", "5 por cada número que tengas marcado al final, así que todos suman algo.", "Tus puntos se suman tal cual al ranking de la noche."] }
+    ]
+  },
+  "premios": [
+    { "id": "bingos", "titulo": "Quien canta los bingos", "uno": "bingo", "varios": "bingos" },
+    { "id": "lineas", "titulo": "Quien canta las líneas", "uno": "línea", "varios": "líneas" }
+  ],
+  "controles": [
+    { "id": "despacio", "etiqueta": "Más despacio", "ayuda": "Dos segundos más entre bola y bola" },
+    { "id": "deprisa", "etiqueta": "Más deprisa", "ayuda": "Dos segundos menos entre bola y bola" },
+    { "id": "acortar", "etiqueta": "Que sea el último cartón", "ayuda": "La partida acaba con este bingo" }
+  ],
+  "opciones": [
+    { "id": "cartones", "etiqueta": "Cartones seguidos", "defecto": 1, "valores": [ { "valor": 1, "etiqueta": "1" }, { "valor": 2, "etiqueta": "2" }, { "valor": 3, "etiqueta": "3" } ] },
+    { "id": "ritmo", "etiqueta": "Una bola cada", "defecto": 7, "valores": [ { "valor": 5, "etiqueta": "5 segundos" }, { "valor": 7, "etiqueta": "7 segundos" }, { "valor": 9, "etiqueta": "9 segundos" }, { "valor": 0, "etiqueta": "Cuando diga el anfitrión" } ] },
+    { "id": "bolas", "etiqueta": "Bolas en el bombo", "defecto": 90, "valores": [ { "valor": 90, "etiqueta": "90, como siempre" }, { "valor": 60, "etiqueta": "60, más corto" } ] }
+  ]
+}
