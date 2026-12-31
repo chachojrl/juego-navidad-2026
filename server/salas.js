@@ -32,12 +32,22 @@ export class Sala {
   cambio() { this.actividad = Date.now(); this.gestor.alCambiar(this); }
 
   // ---------- Jugadores ----------
-  entrar(nombreCrudo) {
-    const nombre = limpiarTexto(nombreCrudo, MAX_NOMBRE);
+  #nombreValido(crudo, salvo = null) {
+    const nombre = limpiarTexto(crudo, MAX_NOMBRE);
     const k = clave(nombre);
     exigir(k.length > 0, 'Escribe un nombre con alguna letra o número.');
-    exigir(![...this.jugadores.values()].some((j) => clave(j.nombre) === k),
+    exigir(![...this.jugadores.values()].some((j) => j.id !== salvo && clave(j.nombre) === k),
       'Ya hay alguien con ese nombre en la sala. Prueba con otro o añade un apodo.');
+    return nombre;
+  }
+  /** Solo antes del primer juego: después, el ranking y los premios ya van con ese nombre. */
+  cambiarNombre(id, crudo) {
+    const j = this.jugadores.get(id); exigir(j, 'Ya no estás en la sala.');
+    exigir(!this.partida && !this.jugadas && !this.gala, 'El nombre solo se puede cambiar antes del primer juego.');
+    j.nombre = this.#nombreValido(crudo, id); this.cambio(); return j.nombre;
+  }
+  entrar(nombreCrudo) {
+    const nombre = this.#nombreValido(nombreCrudo);
     const token = randomBytes(24).toString('hex');
     const j = {
       id: randomBytes(5).toString('hex'), nombre, tokenHash: resumen(token), equipo: null, avatar: avatarLibre([...this.jugadores.values()]), puntos: 0, victorias: 0,

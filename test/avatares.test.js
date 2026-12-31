@@ -16,3 +16,16 @@ test('cada persona cambia solo su dibujo, se valida y se conserva tras un reinic
     await a.cerrar(); a = await servidor({ dirDatos }); x.url = a.url; x.estado = null; x.cortar(); assert.ok((await x.volver()).ok); await hasta(() => x.estado); assert.equal(de(x), 'turron');
   } finally { [x, y].forEach((c) => c.cortar()); await a.cerrar(); }
 });
+test('el nombre se cambia antes del primer juego, se valida y después queda fijo', async () => {
+  const dirDatos = carpeta(); let a = await servidor({ dirDatos }); const l = [new Cliente(a.url), new Cliente(a.url), new Cliente(a.url)]; const [x, y, z] = l;
+  try {
+    await x.crear('Ana'); await y.unirse(x.codigo, 'Leo'); await z.unirse(x.codigo, 'Eva'); await hasta(() => x.estado?.sala.jugadores.length === 3); const de = (c) => x.estado.sala.jugadores.find((j) => j.id === c.id).nombre;
+    const r = await y.pedir('sala:nombre', { nombre: '  Leonardo ' }); assert.equal(r.nombre, 'Leonardo'); await hasta(() => de(y) === 'Leonardo'); assert.equal(de(x), 'Ana');
+    for (const m of ['', '  ', 'ANA', 'eva', null, {}, 3]) assert.equal((await y.pedir('sala:nombre', { nombre: m })).ok, false, String(m));
+    assert.ok((await y.pedir('sala:nombre', { nombre: 'LEONARDO' })).ok, 'se puede retocar el propio'); assert.ok((await z.pedir('sala:nombre', { nombre: 'Leo' })).ok, 'el nombre antiguo queda libre');
+    assert.ok((await z.pedir('sala:nombre', { nombre: 'x'.repeat(60) })).nombre.length <= 16);
+    await a.cerrar(); a = await servidor({ dirDatos }); for (const c of l) { c.url = a.url; c.estado = null; c.cortar(); assert.ok((await c.volver()).ok); } await hasta(() => x.estado); assert.equal(de(y), 'LEONARDO');
+    assert.ok((await x.pedir('anfitrion', { orden: 'juego', id: 'ultimo-en-pie' })).ok); assert.ok((await x.pedir('anfitrion', { orden: 'empezar' })).ok); assert.equal((await y.pedir('sala:nombre', { nombre: 'Otro' })).ok, false);
+    const sala = a.gestor.salas.get(x.codigo); sala.partida.destruir(); sala.partida = null; sala.jugadas = 1; assert.match((await y.pedir('sala:nombre', { nombre: 'Otro' })).error, /primer juego/); assert.equal(sala.jugadores.get(y.id).nombre, 'LEONARDO');
+  } finally { l.forEach((c) => c.cortar()); await a.cerrar(); }
+});

@@ -76,7 +76,16 @@ function ranking() {
   return h('section', { class: 'bloque', 'data-k': 'ranking' }, h('h2', null, 'Ranking de la noche'), h('ol', { class: 'ranking' }, l.map((j) => h('li', { 'data-k': j.id }, h('span', null, avatar(j.avatar), j.nombre), h('strong', null, cifra(j.puntos), ' puntos')))));
 }
 function cambiarVarias(o, v) { const l = estado.sala.opciones[o.id]; orden('opcion', { id: o.id, valor: l.includes(v) ? l.filter((x) => x !== v) : [...l, v] }); }
-const misDibujos = () => h('details', { class: 'dibujos', 'data-k': 'dibujos' }, h('summary', null, avatar(yo().avatar), h('span', null, 'Cambiar mi dibujo')), h('div', { class: 'dibujos-todos' }, Object.entries(AVATARES).map(([id, a]) => h('button', { type: 'button', 'data-k': id, class: yo().avatar === id ? 'elegido' : '', 'aria-pressed': String(yo().avatar === id), 'aria-label': a[0], title: a[0], onclick: () => { sonidos.tocar('toque'); mandar('sala:avatar', { avatar: id }); } }, avatar(id)))));
+let avisoNombre = { t: '', mal: false };
+async function cambiarNombre(e) {
+  e.preventDefault(); const campo = e.currentTarget.elements.nombre; const r = await pedir('sala:nombre', { nombre: campo.value });
+  avisoNombre = r.ok ? { t: `Hecho. Ahora te llamas ${r.nombre}.`, mal: false } : { t: r.error, mal: true };
+  if (r.ok) { campo.value = r.nombre; sesion.guardar(codigo, { ...sesion.leer(codigo), nombre: r.nombre }); } else campo.focus();
+  ver();
+}
+const miNombre = () => h('form', { class: 'mi-nombre', 'data-k': 'nombre', onsubmit: cambiarNombre, novalidate: true }, h('label', null, 'Mi nombre', h('input', { name: 'nombre', maxlength: 16, autocomplete: 'nickname', value: yo().nombre, 'aria-describedby': 'aviso-nombre' })), h('button', { class: 'boton claro', type: 'submit' }, 'Guardar'),
+  h('p', { id: 'aviso-nombre', class: avisoNombre.mal ? 'error' : 'nota', role: 'status' }, avisoNombre.t || 'Se puede cambiar hasta que empiece el primer juego.'));
+const misDibujos = () => h('details', { class: 'dibujos', 'data-k': 'dibujos' }, h('summary', null, avatar(yo().avatar), h('span', null, estado.sala.jugadas ? 'Cambiar mi dibujo' : 'Cambiar mi nombre o mi dibujo')), !estado.sala.jugadas && miNombre(), h('div', { class: 'dibujos-todos' }, Object.entries(AVATARES).map(([id, a]) => h('button', { type: 'button', 'data-k': id, class: yo().avatar === id ? 'elegido' : '', 'aria-pressed': String(yo().avatar === id), 'aria-label': a[0], title: a[0], onclick: () => { sonidos.tocar('toque'); mandar('sala:avatar', { avatar: id }); } }, avatar(id)))));
 // ---------- Elegir juego: tarjetas por grupos y, una vez elegido, solo ese ----------
 let eligiendo = false;
 const dibujo = (j) => (j.icono ? h('img', { class: 'juego-dibujo', src: `/juegos/${j.id}/icono.svg`, alt: '', width: 160, height: 90 }) : h('span', { class: 'juego-dibujo', 'aria-hidden': 'true' }, j.nombre.replace(/[^\p{L}\p{N}]/gu, '').charAt(0)));

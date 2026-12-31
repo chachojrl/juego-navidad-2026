@@ -54,7 +54,7 @@ El botón de la corona abre los controles del anfitrión: pausar, saltar fase, d
 
 Los juegos salen en tarjetas, por equipos o todos contra todos; con **Cambiar de juego** se vuelven a ver. Antes de empezar también puede abrir los **Ajustes de la partida**. En Duelo de generaciones son la duración, el tiempo para pensar, qué pruebas salen, si hay apuestas y el **paso entre pruebas**: automático o «Cuando diga el anfitrión», que deja las respuestas en pantalla hasta que pulse **Continuar**. El sonido empieza apagado; se activa con el altavoz.
 
-Cada persona recibe un dibujo navideño al entrar y puede cambiarlo en la sala, en **Cambiar mi dibujo**. En la tele, cada una es una casa del pueblo nevado: la ventana se enciende mientras está conectada.
+Cada persona recibe un dibujo navideño al entrar y puede cambiarlo en la sala, en **Cambiar mi nombre o mi dibujo**. El nombre se puede cambiar hasta que empiece el primer juego; después ya no, porque el ranking va con él. En la tele, cada una es una casa del pueblo nevado: la ventana se enciende mientras está conectada.
 
 Para cerrar la noche, el anfitrión pulsa **Empezar la gala** en la sala (o **Acabar la noche con la gala** al terminar una partida). Va abriendo regalos: los premios de los juegos a los que habéis jugado y después el tercer, segundo y primer puesto. Al acabar se puede volver a la sala y seguir jugando.
 
