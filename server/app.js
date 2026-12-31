@@ -10,6 +10,7 @@ import { crearConfig, RAIZ } from './config.js';
 import { cargarJuegos } from './registro.js';
 import { Almacen } from './persistencia.js';
 import { GestorSalas, ErrorSala, normalizarCodigo } from './salas.js';
+import { Fotos } from './fotos.js';
 import { cabeceras, Limite, Cubo } from './seguridad.js';
 import { urlBase } from './red.js';
 
@@ -42,6 +43,8 @@ export async function crearApp(extra = {}) {
     try { res.type('svg').set('Cache-Control', 'no-cache').send(await QRCode.toString(url, { type: 'svg', margin: 2, errorCorrectionLevel: 'M' })); }
     catch (e) { next(e); }
   });
+  const fotos = new Fotos(cfg.dirDatos);
+  app.get('/fotos/:id.jpg', (req, res, next) => { const f = fotos.leer(req.params.id); if (!f) return next(); return res.type('jpeg').set('Cache-Control', 'private, max-age=3600').send(f); });
   const estatico = { index: false, setHeaders: (res) => res.set('Cache-Control', 'no-cache') };
   for (const j of juegos.values()) app.use(`/juegos/${j.id}`, express.static(j.dirCliente, estatico));
   app.use(express.static(publico, { ...estatico, extensions: false }));
@@ -54,7 +57,7 @@ export async function crearApp(extra = {}) {
 
   // ---------- Tiempo real ----------
   const io = new Server(servidor, {
-    maxHttpBufferSize: 16_384, pingInterval: 10_000, pingTimeout: 12_000, serveClient: true, perMessageDeflate: false,
+    maxHttpBufferSize: 65_536, pingInterval: 10_000, pingTimeout: 12_000, serveClient: true, perMessageDeflate: false,
     allowRequest: (req, cb) => { // solo páginas servidas por este mismo servidor
       const o = req.headers.origin;
       let vale = !o;
@@ -76,11 +79,11 @@ export async function crearApp(extra = {}) {
     io.to(`${canal(sala)}:tele`).emit('estado', { sala: base, juego });
     for (const j of sala.jugadores.values()) {
       const s = enchufes.get(j.id);
-      if (s) s.emit('estado', { sala: base, juego, yo: { id: j.id, juego: sala.partida?.privado(j.id) ?? null } });
+      if (s) s.emit('estado', { sala: base, juego, yo: { id: j.id, dibujo: j.avatar, foto: !!j.foto, juego: sala.partida?.privado(j.id) ?? null } });
     }
   };
   const gestor = new GestorSalas({
-    cfg, juegos, almacen,
+    cfg, juegos, almacen, fotos,
     eventos: {
       cambio: (s) => { if (!pendientes.has(s.codigo)) pendientes.set(s.codigo, setTimeout(() => emitir(s), 25)); },
       efecto: (s, e) => io.to(canal(s)).emit('efecto', e),
@@ -178,6 +181,7 @@ export async function crearApp(extra = {}) {
     oir('sala:equipo', (d) => { const { sala, jugador } = aqui(); sala.elegirEquipo(jugador.id, d.equipo); });
     oir('sala:nombre', (d) => { const { sala, jugador } = aqui(); return { nombre: sala.cambiarNombre(jugador.id, d.nombre) }; });
     oir('sala:avatar', (d) => { const { sala, jugador } = aqui(); sala.elegirAvatar(jugador.id, d.avatar); });
+    oir('sala:foto', (d) => { const { sala, jugador } = aqui(); sala.ponerFoto(jugador.id, d.foto ?? null); });
     oir('sala:salir', () => { const { sala, jugador } = aqui(); soltar(socket); sala.quitar(jugador.id); });
     oir('anfitrion', (d) => { const { sala, jugador } = aqui(); sala.ordenar(jugador.id, d.orden, d); });
     oir('juego:accion', (d) => {

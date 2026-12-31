@@ -5,6 +5,7 @@ import { sonidos } from './sonidos.js';
 import { confeti } from './confeti.js';
 import { icono } from './iconos.js';
 import { AVATARES, avatar } from './avatares.js';
+import { encuadrar } from './foto.js';
 import { vistaGala, efectoGala } from './gala.js';
 
 const codigo = codigoDeRuta(); const raiz = document.getElementById('sala'); const avisos = document.getElementById('avisos');
@@ -62,6 +63,7 @@ function lista({ control = false, mover = true } = {}) {
     control && h('span', { class: 'gente-control' },
       mover && eq.filter((e) => e.id !== j.equipo).map((e) => h('button', { class: 'mini', type: 'button', 'data-k': e.id, onclick: () => orden('mover', { jugador: j.id, equipo: e.id }), 'aria-label': `Pasar a ${j.nombre} a ${e.nombre}` }, `A ${e.nombre}`)),
       j.id !== estado.yo.id && j.conectado && h('button', { class: 'mini', type: 'button', 'data-k': 'm', onclick: () => pedirConfirmacion(`¿Dar el mando a ${j.nombre}? Dejarás de ser el anfitrión.`, 'Dar el mando', () => orden('ceder', { jugador: j.id })), 'aria-label': `Dar el mando a ${j.nombre}` }, 'Dar el mando'),
+      j.id !== estado.yo.id && /^foto:/.test(j.avatar) && !estado.sala.gala && h('button', { class: 'mini', type: 'button', 'data-k': 'f', onclick: () => orden('quitarFoto', { jugador: j.id }), 'aria-label': `Quitar foto de ${j.nombre}` }, 'Quitar foto'),
       j.id !== estado.yo.id && h('button', { class: 'mini peligro', type: 'button', 'data-k': 'x', onclick: () => pedirConfirmacion(`¿Expulsar a ${j.nombre}?`, 'Expulsar', () => orden('expulsar', { jugador: j.id })), 'aria-label': `Expulsar a ${j.nombre}` }, 'Expulsar')))));
 }
 /** Solo caras y nombres: con treinta personas, la lista con botones ocupa media sala. */
@@ -85,7 +87,16 @@ async function cambiarNombre(e) {
 }
 const miNombre = () => h('form', { class: 'mi-nombre', 'data-k': 'nombre', onsubmit: cambiarNombre, novalidate: true }, h('label', null, 'Mi nombre', h('input', { name: 'nombre', maxlength: 16, autocomplete: 'nickname', value: yo().nombre, 'aria-describedby': 'aviso-nombre' })), h('button', { class: 'boton claro', type: 'submit' }, 'Guardar'),
   h('p', { id: 'aviso-nombre', class: avisoNombre.mal ? 'error' : 'nota', role: 'status' }, avisoNombre.t || 'Se puede cambiar hasta que empiece el primer juego.'));
-const misDibujos = () => h('details', { class: 'dibujos', 'data-k': 'dibujos' }, h('summary', null, avatar(yo().avatar), h('span', null, estado.sala.jugadas ? 'Cambiar mi dibujo' : 'Cambiar mi nombre o mi dibujo')), !estado.sala.jugadas && miNombre(), h('div', { class: 'dibujos-todos' }, Object.entries(AVATARES).map(([id, a]) => h('button', { type: 'button', 'data-k': id, class: yo().avatar === id ? 'elegido' : '', 'aria-pressed': String(yo().avatar === id), 'aria-label': a[0], title: a[0], onclick: () => { sonidos.tocar('toque'); mandar('sala:avatar', { avatar: id }); } }, avatar(id)))));
+// ---------- Fotos ----------
+async function elegirFoto(e) {
+  const campo = e.currentTarget, archivo = campo.files[0]; campo.value = ''; if (!archivo) return;
+  try { await encuadrar(archivo, async (foto) => { const r = await pedir('sala:foto', { foto }); if (r.ok) avisar('Foto puesta.'); return r.ok ? '' : r.error; }); } catch { avisar('Esa foto no se puede abrir. Prueba con otra.'); }
+}
+const botonFoto = (texto, extra) => h('label', { class: 'boton claro', 'data-k': texto }, texto, h('input', { type: 'file', accept: 'image/*', class: 'solo-lector', onchange: elegirFoto, ...extra }));
+const miFoto = () => h('section', { class: 'bloque mi-foto', 'data-k': 'foto' }, h('div', { class: 'mi-foto-cara' }, avatar(yo().avatar), h('div', null, h('h2', null, estado.yo.foto ? 'Tu foto' : 'Ponte cara'), h('p', { class: 'nota' }, estado.yo.foto ? 'Así te ven los demás y sales en la tele.' : 'Hazte una foto y sal en los juegos y en la tele. Si no quieres, sales con tu dibujo.'))),
+  h('div', { class: 'juego-botones' }, botonFoto('Hacerme una foto', { capture: 'user' }), botonFoto('Elegir una del móvil')), estado.yo.foto && h('button', { type: 'button', class: 'enlace', onclick: () => mandar('sala:foto', { foto: null }) }, 'Quitar mi foto'));
+const tipoCaras = () => h('fieldset', { class: 'opcion bloque', 'data-k': 'caras-tipo' }, h('legend', null, 'Qué se ve de cada persona'), h('div', { class: 'opcion-valores' }, [['dibujos', 'Dibujos'], ['fotos', 'Fotos de cada uno']].map(([t, n]) => h('button', { type: 'button', 'data-k': t, 'aria-pressed': String(estado.sala.caras === t), class: `pestana ${estado.sala.caras === t ? 'elegido' : ''}`, onclick: () => orden('caras', { tipo: t }) }, n))));
+const misDibujos = () => h('details', { class: 'dibujos', 'data-k': 'dibujos' }, h('summary', null, avatar(estado.yo.dibujo), h('span', null, estado.sala.jugadas ? 'Cambiar mi dibujo' : 'Cambiar mi nombre o mi dibujo')), !estado.sala.jugadas && miNombre(), h('div', { class: 'dibujos-todos' }, Object.entries(AVATARES).map(([id, a]) => h('button', { type: 'button', 'data-k': id, class: estado.yo.dibujo === id ? 'elegido' : '', 'aria-pressed': String(estado.yo.dibujo === id), 'aria-label': a[0], title: a[0], onclick: () => { sonidos.tocar('toque'); mandar('sala:avatar', { avatar: id }); } }, avatar(id)))));
 // ---------- Elegir juego: tarjetas por grupos y, una vez elegido, solo ese ----------
 let eligiendo = false;
 const dibujo = (j) => (j.icono ? h('img', { class: 'juego-dibujo', src: `/juegos/${j.id}/icono.svg`, alt: '', width: 160, height: 90 }) : h('span', { class: 'juego-dibujo', 'aria-hidden': 'true' }, j.nombre.replace(/[^\p{L}\p{N}]/gu, '').charAt(0)));
@@ -103,11 +114,12 @@ const resumenAjustes = (m) => m.opciones.filter((o) => o.tipo !== 'varias').slic
 let gestionar = false;
 function vestibulo() {
   const m = manifiesto(), s = estado.sala, a = mando(); const eq = (m && m.equipos) || [];
-  return h('main', { class: 'vestibulo', 'data-k': 'vestibulo' },
+  return h('main', { class: `vestibulo ${s.caras === 'fotos' ? 'con-fotos' : ''}`, 'data-k': 'vestibulo' },
     h('section', { class: 'invita', 'data-k': 'invita' },
       h('div', null, h('h1', null, 'Sala ', h('span', { class: 'codigo' }, s.codigo)), h('p', null, 'Escanead el código o abrid ', h('strong', { class: 'direccion' }, `${url}/sala/${s.codigo}`)),
         h('p', null, h('a', { class: 'enlace-tele', href: `/pantalla/${s.codigo}`, target: '_blank', rel: 'noopener' }, icono('tele'), 'Abrir el tablero en otra pestaña')), h('p', { class: 'nota' }, 'En el ordenador o la tele, abrid la misma dirección y pulsad «Solo mostrar el tablero».')),
       h('img', { class: 'qr', src: `/qr/${s.codigo}.svg`, alt: `Código QR para entrar en la sala ${s.codigo}`, width: 132, height: 132 })),
+    s.caras === 'fotos' && miFoto(),
     a && (!m || eligiendo) && elegirJuego(m),
     m && !(a && eligiendo) ? juegoElegido(m, a) : !m && !a && h('p', { class: 'bloque', 'data-k': 'juego' }, 'El anfitrión está eligiendo juego.'),
     eq.length > 0 && !(a && eligiendo) && h('section', { class: 'bloque', 'data-k': 'equipos' }, h('h2', null, yo().equipo ? 'Tu equipo' : 'Elige tu equipo'),
@@ -115,6 +127,7 @@ function vestibulo() {
         icono(e.icono), h('strong', null, e.nombre), h('span', null, `${s.jugadores.filter((j) => j.equipo === e.id).length} dentro`)))),
       a && m.equiposAlAzar && s.jugadores.length > 1 && h('button', { type: 'button', class: 'boton claro', 'data-k': 'azar', onclick: () => orden('repartir') }, 'Repartir equipos al azar')),
     misDibujos(),
+    a && tipoCaras(),
     a && m && !eligiendo && m.opciones.length > 0 && h('details', { class: 'ajustes', 'data-k': 'opciones' }, h('summary', null, h('strong', null, 'Ajustes de la partida'), h('span', { class: 'nota' }, resumenAjustes(m))), m.opciones.map((o) => h('fieldset', { class: 'opcion', 'data-k': o.id }, h('legend', null, o.etiqueta),
       h('div', { class: 'opcion-valores' }, o.valores.map((v) => { const varias = o.tipo === 'varias', si = varias ? s.opciones[o.id].includes(v.valor) : s.opciones[o.id] === v.valor; return h('button', { type: 'button', 'data-k': String(v.valor), 'aria-pressed': String(si), class: `pestana ${varias ? 'varias' : ''} ${si ? 'elegido' : ''}`, onclick: () => (varias ? cambiarVarias(o, v.valor) : orden('opcion', { id: o.id, valor: v.valor })) }, v.etiqueta); }))))),
     a ? m && !eligiendo && h('div', { class: 'empezar', 'data-k': 'empezar' }, s.impedimento && h('p', null, s.impedimento), h('button', { class: 'boton grande', type: 'button', disabled: !!s.impedimento, onclick: () => orden('empezar') }, 'Empezar la partida'))

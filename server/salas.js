@@ -2,6 +2,7 @@ import { randomInt, randomBytes, createHash, timingSafeEqual } from 'node:crypto
 import { limpiarTexto, clave } from './texto.js';
 import { Partida } from './partida.js';
 import { AVATARES, avatarLibre } from './avatares.js';
+import { limpiarJpeg } from './fotos.js';
 import { sumarMeritos, montarGala, seguirGala, verGala, galaValida } from './gala.js';
 
 export const ALFABETO = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'; // sin 0/O ni 1/I/L
@@ -22,7 +23,7 @@ export class Sala {
     this.jugadores = new Map();
     this.propietarioId = null; this.anfitrionId = null;
     this.juegoId = null; this.opciones = {}; this.memoria = {}; this.partida = null; this.jugadas = 0;
-    this.meritos = {}; this.gala = null;
+    this.meritos = {}; this.gala = null; this.caras = 'dibujos';
     this.relevo = null;
   }
   get cfg() { return this.gestor.cfg; }
@@ -111,6 +112,7 @@ export class Sala {
     const j = this.jugadores.get(id);
     if (!j) return;
     clearTimeout(j.gracia);
+    this.gestor.fotos?.quitar(j.foto);
     this.jugadores.delete(id);
     this.partida?.sale(id, true);
     if (id === this.propietarioId) this.propietarioId = null;
@@ -126,6 +128,16 @@ export class Sala {
   elegirAvatar(id, avatar) {
     const j = this.jugadores.get(id); exigir(j && AVATARES.includes(avatar), 'Ese dibujo no existe.');
     if (j.avatar !== avatar) { j.avatar = avatar; this.cambio(); }
+  }
+  /** Lo que se ve de cada persona: su foto, si el anfitrión ha elegido fotos y la tiene, o su dibujo. */
+  cara(j) { return this.caras === 'fotos' && j.foto ? `foto:${j.foto}` : j.avatar; }
+  /** `bytes` es la foto ya recortada, o null para quitarla. */
+  ponerFoto(id, bytes) {
+    const j = this.jugadores.get(id); exigir(j, 'Ya no estás en la sala.'); exigir(!this.gala, 'En la gala no se pueden cambiar las fotos.');
+    if (bytes === null) { this.gestor.fotos.quitar(j.foto); j.foto = null; this.cambio(); return; }
+    exigir(this.caras === 'fotos', 'El anfitrión ha elegido dibujos.');
+    const foto = limpiarJpeg(bytes); exigir(foto, 'Esa foto no vale. Prueba con otra.');
+    this.gestor.fotos.quitar(j.foto); j.foto = this.gestor.fotos.poner(foto); this.cambio();
   }
   elegirEquipo(id, equipo, { porAnfitrion = false } = {}) {
     const j = this.jugadores.get(id);
@@ -161,6 +173,10 @@ export class Sala {
         exigir(o && vale(d.valor), 'Esa opción no es válida.');
         this.opciones[o.id] = d.valor; break;
       }
+      case 'caras':
+        exigir(!p && !this.gala, 'Eso se cambia en la sala, entre juego y juego.'); exigir(['dibujos', 'fotos'].includes(d.tipo), 'Esa opción no es válida.');
+        if (this.caras !== d.tipo) { this.caras = d.tipo; this.#anunciar(d.tipo === 'fotos' ? 'Ahora salen las fotos de cada uno. Ponte la tuya.' : 'Ahora salen los dibujos.'); } break;
+      case 'quitarFoto': exigir(this.jugadores.get(d.jugador)?.foto, 'Esa persona no tiene foto.'); this.ponerFoto(d.jugador, null); break;
       case 'empezar': this.empezar(); break;
       case 'pausar': exigir(p && !p.terminada && !p.motivoPausa, 'No hay nada que pausar.'); p.pausar('anfitrion'); break;
       case 'reanudar': exigir(p?.motivoPausa, 'La partida no está en pausa.'); p.reanudar(); break;
@@ -276,23 +292,23 @@ export class Sala {
   publico() {
     const p = this.partida, gala = this.gala && verGala(this.gala); const callar = gala && gala.tipo !== 'final'; // en la gala, los puntos no se saben hasta el podio
     return {
-      gala, codigo: this.codigo, estado: this.estado, anfitrionId: this.anfitrionId, juegoId: this.juegoId, opciones: this.opciones,
+      gala, codigo: this.codigo, estado: this.estado, anfitrionId: this.anfitrionId, juegoId: this.juegoId, opciones: this.opciones, caras: this.caras,
       impedimento: p ? null : this.impedimento(), jugadas: this.jugadas,
-      jugadores: [...this.jugadores.values()].map(({ id, nombre, equipo, avatar, puntos, victorias, conectado }) => ({ id, nombre, equipo, avatar, puntos: callar ? null : puntos, victorias: callar ? null : victorias, conectado })),
+      jugadores: [...this.jugadores.values()].map((j) => ({ ...j, avatar: this.cara(j) })).map(({ id, nombre, equipo, avatar, puntos, victorias, conectado }) => ({ id, nombre, equipo, avatar, puntos: callar ? null : puntos, victorias: callar ? null : victorias, conectado })),
       pausa: p?.motivoPausa || null, tiempo: p ? p.tiempo.estado() : null, controles: p ? p.controles() : [],
     };
   }
   serializar() {
     return {
       version: 1, codigo: this.codigo, creada: this.creada, actividad: this.actividad, propietarioId: this.propietarioId,
-      anfitrionId: this.anfitrionId, juegoId: this.juegoId, opciones: this.opciones, memoria: this.memoria, jugadas: this.jugadas, meritos: this.meritos, gala: this.gala,
+      anfitrionId: this.anfitrionId, juegoId: this.juegoId, opciones: this.opciones, memoria: this.memoria, jugadas: this.jugadas, meritos: this.meritos, gala: this.gala, caras: this.caras,
       jugadores: [...this.jugadores.values()].map(({ gracia, conectado, presente, ...j }) => j),
       partida: this.partida?.serializar() || null,
     };
   }
   restaurar(d) {
-    Object.assign(this, { creada: d.creada, actividad: d.actividad, propietarioId: d.propietarioId, anfitrionId: d.anfitrionId, memoria: d.memoria || {}, jugadas: d.jugadas || 0, meritos: d.meritos || {}, gala: galaValida(d.gala) ? d.gala : null });
-    for (const j of d.jugadores) this.jugadores.set(j.id, { ...j, avatar: AVATARES.includes(j.avatar) ? j.avatar : avatarLibre([...this.jugadores.values()]), conectado: false, presente: false, gracia: null });
+    Object.assign(this, { creada: d.creada, actividad: d.actividad, propietarioId: d.propietarioId, anfitrionId: d.anfitrionId, memoria: d.memoria || {}, jugadas: d.jugadas || 0, meritos: d.meritos || {}, gala: galaValida(d.gala) ? d.gala : null, caras: d.caras === 'fotos' ? 'fotos' : 'dibujos' });
+    for (const j of d.jugadores) this.jugadores.set(j.id, { ...j, avatar: AVATARES.includes(j.avatar) ? j.avatar : avatarLibre([...this.jugadores.values()]), foto: this.gestor.fotos?.recuperar(j.foto) ? j.foto : null, conectado: false, presente: false, gracia: null });
     if (this.gestor.juegos.has(d.juegoId)) { this.fijarJuego(d.juegoId); Object.assign(this.opciones, d.opciones); }
     if (d.partida && this.juego) {
       try { const p = this.#nuevaPartida(); p.restaurar(d.partida); this.partida = p; }
@@ -308,8 +324,8 @@ export class Sala {
 }
 
 export class GestorSalas {
-  constructor({ cfg, juegos, almacen, eventos = {} }) {
-    this.cfg = cfg; this.juegos = juegos; this.almacen = almacen; this.salas = new Map();
+  constructor({ cfg, juegos, almacen, fotos = null, eventos = {} }) {
+    this.cfg = cfg; this.juegos = juegos; this.almacen = almacen; this.fotos = fotos; this.salas = new Map();
     const h = almacen?.leerHistorial() ?? null; this.historial = h || {}; this.historialNuevo = !h;
     const nada = () => {};
     this.eventos = { cambio: nada, efecto: nada, expulsar: nada, avisar: nada, cerrar: nada, ...eventos };
@@ -334,7 +350,7 @@ export class GestorSalas {
   }
   buscar(codigo) { const c = normalizarCodigo(codigo); return (c && this.salas.get(c)) || null; }
   cerrar(sala, motivo) {
-    this.salas.delete(sala.codigo); sala.destruir(); this.almacen?.borrar(sala.codigo); this.eventos.cerrar(sala, motivo);
+    this.salas.delete(sala.codigo); for (const j of sala.jugadores.values()) this.fotos?.quitar(j.foto); sala.destruir(); this.almacen?.borrar(sala.codigo); this.eventos.cerrar(sala, motivo);
   }
   limpiar(ahora = Date.now()) {
     for (const s of [...this.salas.values()]) if (ahora - s.actividad > this.cfg.msInactividad) this.cerrar(s, 'inactividad');
@@ -350,6 +366,7 @@ export class GestorSalas {
         const s = new Sala(this, codigo); s.restaurar(d); this.salas.set(codigo, s); n++;
       } catch (e) { console.error(`Copia no recuperable: ${e.message}`); }
     }
+    this.fotos?.limpiar();
     if (this.historialNuevo) this.almacen?.guardarHistorial(this.historial);
     return n;
   }

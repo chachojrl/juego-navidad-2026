@@ -15,7 +15,7 @@ export function sumarMeritos(sala, juego, meritos) {
 
 /** Prepara todos los pasos de una vez: si alguien se va a media gala, su premio sigue en pie. */
 export function montarGala(sala) {
-  const l = [...sala.jugadores.values()]; const pasos = [];
+  const l = [...sala.jugadores.values()].map((j) => ({ ...j, avatar: sala.cara?.(j) ?? j.avatar })); const pasos = [];
   const premio = (titulo, juego, valor, uno, varios) => {
     const max = Math.max(0, ...l.map(valor)); const gente = l.filter((j) => valor(j) === max);
     if (max > 0 && (gente.length < l.length || l.length === 1)) pasos.push({ tipo: 'premio', titulo, juego, gente: gente.map(persona), detalle: cuantos(max, uno, varios) }); // si ganan todos, no es un premio

@@ -25,4 +25,8 @@ export const AVATARES = {
   turron: ['Turrón', '#f7b9b0', () => [p('M6 13l22-5 6 5v16l-22 5-6-5z', '#d9a463'), p('M6 13l22-5 6 5-22 5z', '#f1cf98'), c(17, 24, 1.900, N), c(27, 17, 1.700, N), c(30, 25, 1.900, N), c(22, 29, 1.600, N), ojos(21, 3.500, 22), risa(25, 22)]],
   pandereta: ['Pandereta', '#ffe3a3', () => [c(20, 20, 15, R), c(20, 20, 10.500, N), c(20, 6.500, 2.400, O), c(33, 16, 2.400, O), c(28.500, 31, 2.400, O), c(11.500, 31, 2.400, O), c(7, 16, 2.400, O), ojos(18, 3.500), risa(23)]],
 };
-export const avatar = (id, clase = '', props = {}) => { const a = AVATARES[id]; return a ? s('svg', { viewBox: '0 0 40 40', class: `avatar ${clase}`, 'aria-hidden': 'true', focusable: 'false', ...props }, c(20, 20, 20, a[1]), a[2]()) : null; };
+/** `id` es un dibujo o, si en la sala se ven fotos, «foto:identificador». Debajo de la foto va una silueta por si no carga. */
+export const avatar = (id, clase = '', props = {}) => {
+  if (/^foto:[0-9a-f]{32}$/.test(id || '')) return s('svg', { viewBox: '0 0 40 40', class: `avatar foto ${clase}`, 'aria-hidden': 'true', focusable: 'false', ...props }, s('defs', null, s('clipPath', { id: 'cara-redonda' }, s('circle', { cx: 20, cy: 20, r: 20 }))), s('g', { 'clip-path': 'url(#cara-redonda)' }, c(20, 20, 20, '#9fd3ee'), c(20, 16, 7, N), c(20, 39, 14, N), s('image', { href: `/fotos/${id.slice(5)}.jpg`, x: 0, y: 0, width: 40, height: 40, preserveAspectRatio: 'xMidYMid slice' })));
+  const a = AVATARES[id]; return a ? s('svg', { viewBox: '0 0 40 40', class: `avatar ${clase}`, 'aria-hidden': 'true', focusable: 'false', ...props }, c(20, 20, 20, a[1]), a[2]()) : null;
+};
